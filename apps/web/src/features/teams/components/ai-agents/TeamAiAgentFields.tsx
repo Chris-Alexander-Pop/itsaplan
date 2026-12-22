@@ -23,6 +23,7 @@ import AgentAccessSection from './AgentAccessSection';
 import AgentProjectsSection from './AgentProjectsSection';
 import AgentTokenSection from './AgentTokenSection';
 import AgentModelSection from './AgentModelSection';
+import AgentHarnessModelSection from './AgentHarnessModelSection';
 import AgentActionsSection from './AgentActionsSection';
 import AgentTriggersSection from './AgentTriggersSection';
 import { AgentInstructionsField } from './AgentInstructionsField';
@@ -226,6 +227,16 @@ export default function TeamAiAgentFields({
     />
   );
 
+  const harnessModelSection = (
+    <AgentHarnessModelSection
+      key="harness-model"
+      {...sectionProps('harness-model')}
+      value={value}
+      onChange={onChange}
+      models={agent?.harnessModels ?? []}
+    />
+  );
+
   const actionsSection = (
     <AgentActionsSection
       key="actions"
@@ -390,6 +401,7 @@ export default function TeamAiAgentFields({
           basicsSection,
           projectsSection,
           tokenSection,
+          harnessModelSection,
           accessSection,
           triggersSection,
           toolsSection,

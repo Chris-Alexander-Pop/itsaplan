@@ -141,6 +141,7 @@ function configFields(v: AgentFormValue) {
   if (v.kind === 'external') {
     return {
       ...common,
+      model: v.model.trim() || null,
       runnerScope: v.runnerScope,
       invocationUrl: v.delivery === 'url' ? v.invocationUrl.trim() : null,
     };

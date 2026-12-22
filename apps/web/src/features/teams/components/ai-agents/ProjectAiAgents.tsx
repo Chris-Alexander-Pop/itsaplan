@@ -1,4 +1,4 @@
-import { MessageSquarePlus, Shield } from 'lucide-react';
+import { MessageSquarePlus, Shield, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useProjectAgents } from '@/hooks/useProjectAgents';
 import { useShell } from '@/context/shellContext';
@@ -106,6 +106,9 @@ export default function ProjectAiAgents() {
                   ) : (
                     <div className="flex flex-col items-start gap-1">
                       <AgentRunnerStatus agent={agent} />
+                      <AgentMetaChip icon={Sparkles}>
+                        {agent.model ?? tTeam('harnessDefault')}
+                      </AgentMetaChip>
                       <AgentMetaChip icon={Shield}>
                         {agent.runnerScope === 'owner'
                           ? tTeam('runnerScopeOwner')

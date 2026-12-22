@@ -17,6 +17,9 @@ export function AgentConfigSummary({
     return (
       <div className="flex min-w-0 flex-col items-start gap-1">
         <AgentRunnerStatus agent={agent} />
+        <span className="truncate text-xs text-muted-foreground">
+          {agent.model ? <span dir="ltr">{agent.model}</span> : t('harnessDefault')}
+        </span>
         {agent.apiKeyStart && (
           <span className="truncate text-xs text-muted-foreground">
             {t('apiKeyValue', { start: agent.apiKeyStart })}
