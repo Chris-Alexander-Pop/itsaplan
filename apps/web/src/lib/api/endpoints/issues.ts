@@ -46,6 +46,8 @@ export interface Issue {
   cycle: CycleRef | null;
   assigneeUserId: string | null;
   delegateUserId: string | null;
+  // The harness model chosen for the delegate. Null leaves the harness default.
+  delegateModel: string | null;
   // Who created the issue, or null when the author has no account here.
   createdByUserId: string | null;
   columnId: number;
@@ -290,6 +292,7 @@ export interface NewIssueInput {
   cycleId?: number | null;
   assigneeUserId?: string | null;
   delegateUserId?: string | null;
+  delegateModel?: string | null;
   columnId: number;
   parentId?: number | null;
   title: string;
@@ -311,6 +314,7 @@ export interface BulkIssuePatch {
   cycleId?: number | null;
   assigneeUserId?: string | null;
   delegateUserId?: string | null;
+  delegateModel?: string | null;
   priority?: string | null;
   estimatePoints?: number | null;
   estimateMinutes?: number | null;
@@ -327,6 +331,7 @@ export interface IssuePatch {
   cycleId?: number | null;
   assigneeUserId?: string | null;
   delegateUserId?: string | null;
+  delegateModel?: string | null;
   title?: string;
   description?: string;
   priority?: string | null;
@@ -574,6 +579,7 @@ export interface IssueAgentRun {
   executionState: 'queued' | 'running' | 'success' | 'failed' | 'canceled';
   trigger: AgentRunTrigger;
   prompt: string;
+  model: string | null;
   output: string | null;
   attempts: number;
   lastError: string | null;

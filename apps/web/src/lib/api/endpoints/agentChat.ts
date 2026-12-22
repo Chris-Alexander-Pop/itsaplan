@@ -78,7 +78,7 @@ const chatBase = (projectKey: string | null) =>
 export async function* streamAiAgentRun(
   projectKey: string | null,
   agentId: number,
-  input: { prompt: string; threadId?: string | null },
+  input: { prompt: string; threadId?: string | null; model?: string | null },
   signal?: AbortSignal,
 ): AsyncGenerator<AgentRunEvent> {
   const body = input.threadId
@@ -106,12 +106,14 @@ export async function* streamAiAgentRun(
 export async function* streamAiAgentChat(
   projectKey: string | null,
   agentId: number,
-  input: { prompt: string; threadId?: string | null },
+  input: { prompt: string; threadId?: string | null; model?: string | null },
   signal?: AbortSignal,
 ): AsyncGenerator<AgentRunEvent> {
-  const body = input.threadId
-    ? { prompt: input.prompt, threadId: input.threadId }
-    : { prompt: input.prompt };
+  const body = {
+    prompt: input.prompt,
+    ...(input.threadId ? { threadId: input.threadId } : {}),
+    ...(input.model !== undefined ? { model: input.model } : {}),
+  };
   const sent = await request<{ threadId: string; messageId: number }>(
     `${chatBase(projectKey)}/${agentId}/chat`,
     { method: 'POST', body: JSON.stringify(body) },

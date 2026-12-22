@@ -47,6 +47,9 @@ export interface AiAgent {
   // The integration_credential (kind 'llm') the model runs on, or null.
   modelCredentialId: number | null;
   model: string | null;
+  // Model ids an external agent's runner last published. Empty until a runner
+  // reports them, and always empty for an internal agent.
+  harnessModels: string[];
   instructions: string | null;
   tools: string[];
   temperature: number | null;
@@ -116,6 +119,8 @@ export interface AgentRun {
   initiativeId: number | null;
   initiativeTitle: string | null;
   prompt: string;
+  // The model this run asked for. Null left the harness or the internal default.
+  model: string | null;
   attempts: number;
   lastError: string | null;
   output: string | null;
@@ -295,6 +300,7 @@ export type ChatAgent = Pick<
   | 'image'
   | 'kind'
   | 'model'
+  | 'harnessModels'
   | 'modelProvider'
   | 'chatEnabled'
   | 'memoryEnabled'

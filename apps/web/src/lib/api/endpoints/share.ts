@@ -11,7 +11,10 @@ export type PublicScaffold = Omit<
   ProjectScaffold,
   'viewer' | 'permissions' | 'assignees' | 'sharingEnabled'
 > & {
-  assignees: Omit<Assignee, 'email' | 'username' | 'canReadWorkItems' | 'canAssign'>[];
+  assignees: Omit<
+    Assignee,
+    'email' | 'username' | 'canReadWorkItems' | 'canAssign' | 'model' | 'harnessModels'
+  >[];
 };
 
 export interface SharedIssueBundle {

@@ -60,7 +60,12 @@ export const boardIssuesQuery = (projectKey: string) => ({
 
 // The board scaffold (columns, types, labels, custom fields, viewer), without the issues.
 export function useProjectQuery(projectKey: string | null) {
-  return useQuery({ ...projectQuery(projectKey ?? ''), enabled: projectKey != null });
+  return useQuery({
+    ...projectQuery(projectKey ?? ''),
+    enabled: projectKey != null,
+    // Assignees carry each external agent's published model catalog.
+    refetchInterval: 30_000,
+  });
 }
 
 // The work items of several projects in one request. It fills each project's own scaffold,

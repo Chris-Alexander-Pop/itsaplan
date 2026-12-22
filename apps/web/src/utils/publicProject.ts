@@ -24,6 +24,8 @@ export function toPublicProjectDetail(
       email: '',
       username: null,
       canReadWorkItems: false,
+      model: null,
+      harnessModels: [],
       canAssign: true,
     })),
     customFields: scaffold.customFields,

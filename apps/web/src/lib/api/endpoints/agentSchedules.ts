@@ -63,6 +63,7 @@ export interface AgentScheduleRun {
   executionState: AgentRun['executionState'];
   trigger: 'schedule' | 'manual' | 'status' | 'event';
   prompt: string;
+  model: string | null;
   attempts: number;
   lastError: string | null;
   output: string | null;

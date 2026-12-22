@@ -88,6 +88,10 @@ export interface Assignee {
   // Whether this person may read issues and can therefore receive watcher
   // notifications without leaking work-item content.
   canReadWorkItems: boolean;
+  // The agent's default model, and the harness catalog an external runner published.
+  // Null and empty for a person.
+  model: string | null;
+  harnessModels: string[];
   // False for a deactivated account: still listed so existing assignments, filters,
   // member fields and mentions keep resolving, while assignee pickers leave it out.
   canAssign: boolean;
