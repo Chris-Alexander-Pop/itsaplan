@@ -108,6 +108,7 @@ export const IssueResponse = t.Object({
   cycle: t.Nullable(t.Object({ id: t.Number(), name: t.String(), status: t.String() })),
   assigneeUserId: t.Nullable(t.String()),
   delegateUserId: t.Nullable(t.String()),
+  delegateModel: t.Nullable(t.String()),
   // Who created the issue, or null when the author has no account here. Read-only.
   createdByUserId: t.Nullable(t.String()),
   columnId: t.Number(),
@@ -568,6 +569,14 @@ export const createIssueBody = t.Object({
       }),
     ),
   ),
+  delegateModel: t.Optional(
+    t.Nullable(
+      t.String({
+        description:
+          'Model id for the delegated agent. Omitted, the agent default is stored. Null leaves the harness default.',
+      }),
+    ),
+  ),
   columnId: t.Integer({ description: 'Column id from get_project.columns.' }),
   parentId: t.Optional(
     t.Nullable(
@@ -837,6 +846,14 @@ export const updateIssueBody = t.Object({
   delegateUserId: t.Optional(
     t.Nullable(t.String({ description: 'AI agent user id, or null to remove.' })),
   ),
+  delegateModel: t.Optional(
+    t.Nullable(
+      t.String({
+        description:
+          'Model id for the delegated agent. Omitted, a new delegate stores the agent default. Null leaves the harness default.',
+      }),
+    ),
+  ),
   title: t.Optional(t.String({ minLength: 1 })),
   description: t.Optional(t.String({ maxLength: ISSUE_TEXT_LIMIT })),
   onlyIfDescription: t.Optional(
@@ -863,6 +880,7 @@ export const bulkUpdateIssuesBody = t.Object({
     'cycleId',
     'assigneeUserId',
     'delegateUserId',
+    'delegateModel',
     'priority',
     'estimatePoints',
     'estimateMinutes',
@@ -990,6 +1008,7 @@ export const IssueAgentRunPageResponse = t.Object({
       executionState: agentExecutionState,
       trigger: t.String(),
       prompt: t.String(),
+      model: t.Nullable(t.String()),
       output: t.Nullable(t.String()),
       attempts: t.Number(),
       lastError: t.Nullable(t.String()),

@@ -19,6 +19,7 @@ export async function listIssueAgentRuns(
       executionState,
       trigger: agentRun.trigger,
       prompt: agentRun.prompt,
+      model: agentRun.model,
       output: agentRun.output,
       attempts: agentRun.attempts,
       lastError: agentRun.lastError,

@@ -2,6 +2,7 @@ import {
   db,
   project as projectTable,
   issue,
+  agentRun,
   issueStatus,
   issueLabel,
   label,
@@ -92,6 +93,7 @@ import {
   getMembership,
 } from '#modules/members/service';
 import { enqueueAgentRun } from '#modules/agents/core/run-queue';
+import { defaultModelForAgentUser, normalizeModelId } from '#modules/agents/core/run-model';
 import { runOrigin } from '#modules/agents/core/run-initiator';
 import { deleteThreadsWhere } from '#modules/agents/core/runtime/memory';
 import { queueStatusRuns } from '#modules/agents/schedules/issue-runs';
@@ -133,6 +135,7 @@ export interface IssueRow {
   cycle: { id: number; name: string; status: CycleStatus } | null;
   assigneeUserId: string | null;
   delegateUserId: string | null;
+  delegateModel: string | null;
   createdByUserId: string | null;
   columnId: number;
   // The issue this one is a subtask of, or null when it stands on its own.
@@ -216,6 +219,7 @@ export function toIssueRow({
     },
     assigneeUserId: row.assigneeUserId,
     delegateUserId: row.delegateUserId,
+    delegateModel: row.delegateModel,
     createdByUserId: row.createdByUserId,
     columnId: row.columnId,
     parentId: row.parentId,
@@ -871,7 +875,9 @@ export async function restoreIssue(
 // against.
 async function loadSnapshot(
   id: number,
-): Promise<(IssueSnapshot & { projectId: number; parentId: number | null }) | null> {
+): Promise<
+  (IssueSnapshot & { projectId: number; parentId: number | null; delegateModel: string | null }) | null
+> {
   const rows = await db
     .select({
       id: issue.id,
@@ -885,6 +891,7 @@ async function loadSnapshot(
       cycleId: issue.cycleId,
       assigneeUserId: issue.assigneeUserId,
       delegateUserId: issue.delegateUserId,
+      delegateModel: issue.delegateModel,
       priority: issue.priority,
       estimatePoints: issue.estimatePoints,
       estimateMinutes: issue.estimateMinutes,
@@ -954,6 +961,7 @@ export interface NewIssueInput {
   cycleId?: number | null;
   assigneeUserId?: string | null;
   delegateUserId?: string | null;
+  delegateModel?: string | null;
   columnId: number;
   parentId?: number | null;
   title: string;
@@ -983,6 +991,35 @@ async function resolveIssueAssignee(
 async function assertDelegate(projectId: number, userId?: string | null): Promise<void> {
   if (userId && !(await isProjectAgent(projectId, userId)))
     throw new HttpError(400, 'Delegate must be an agent of this project');
+}
+
+// The model stored on a delegated issue. A named model is kept as given. Omitted,
+// the agent's default is snapshotted. Clearing the delegate clears the model.
+async function resolveDelegateModel(
+  delegateUserId: string | null,
+  requested: string | null | undefined,
+  requestedPresent: boolean,
+): Promise<string | null> {
+  if (!delegateUserId) return null;
+  if (requestedPresent) return normalizeModelId(requested);
+  return defaultModelForAgentUser(delegateUserId);
+}
+
+// A model change on an issue whose delegate has not picked the run up yet updates
+// that waiting run. A run already received keeps the model it started with.
+async function refreshQueuedDelegateModel(issueId: number, model: string | null): Promise<void> {
+  await db
+    .update(agentRun)
+    .set({ model })
+    .where(
+      and(
+        eq(agentRun.issueId, issueId),
+        eq(agentRun.trigger, 'delegation'),
+        eq(agentRun.status, 'pending'),
+        isNull(agentRun.receivedAt),
+        isNull(agentRun.executionStartedAt),
+      ),
+    );
 }
 
 // Enforces that a linked initiative is one the issue's project reaches for the person
@@ -1165,6 +1202,11 @@ export async function createIssue(
         cycleId: input.cycleId ?? null,
         assigneeUserId,
         delegateUserId: input.delegateUserId ?? null,
+        delegateModel: await resolveDelegateModel(
+          input.delegateUserId ?? null,
+          input.delegateModel,
+          input.delegateModel !== undefined,
+        ),
         createdByUserId: actorUserId ?? null,
         columnId: input.columnId,
         parentId: input.parentId ?? null,
@@ -1340,6 +1382,7 @@ export interface IssuePatch {
   cycleId?: number | null;
   assigneeUserId?: string | null;
   delegateUserId?: string | null;
+  delegateModel?: string | null;
   title?: string;
   description?: string;
   priority?: string | null;
@@ -1420,7 +1463,16 @@ export async function updateIssue(
   if (patch.cycleId !== undefined) set.cycleId = patch.cycleId;
   if (requestedAssignee !== undefined) set.assigneeUserId = requestedAssignee;
   else if (autoAssignee) set.assigneeUserId = autoAssignee;
-  if (patch.delegateUserId !== undefined) set.delegateUserId = patch.delegateUserId;
+  if (patch.delegateUserId !== undefined) {
+    set.delegateUserId = patch.delegateUserId;
+    set.delegateModel = await resolveDelegateModel(
+      patch.delegateUserId,
+      patch.delegateModel,
+      patch.delegateModel !== undefined,
+    );
+  } else if (patch.delegateModel !== undefined) {
+    set.delegateModel = before.delegateUserId ? normalizeModelId(patch.delegateModel) : null;
+  }
   if (patch.title !== undefined) set.title = patch.title;
   if (patch.description !== undefined) set.description = patch.description;
   if (patch.priority !== undefined) set.priority = patch.priority;
@@ -1463,6 +1515,12 @@ export async function updateIssue(
       if (before.assigneeUserId !== after.assigneeUserId)
         await emitIssueEvent('issue.assigned', after, actor);
       if (before.delegateUserId !== after.delegateUserId) await enqueueDelegateRun(after, actor);
+      else if (
+        before.delegateUserId &&
+        before.delegateModel !== after.delegateModel
+      ) {
+        await refreshQueuedDelegateModel(after.id, after.delegateModel);
+      }
       if (before.columnId !== after.columnId) {
         await emitIssueEvent('issue.state_changed', after, actor);
         await queueStatusRuns([id], after.columnId, actorId(actor));
@@ -1491,6 +1549,7 @@ async function enqueueDelegateRun(after: IssueRow, actor?: ActivityActor): Promi
     ...(await runOrigin(actorId(actor))),
     prompt: `Work item ${after.identifier}: "${after.title}" has been delegated to you. Review it and take the appropriate next step.`,
     delaySeconds: agent.delegationDelaySec,
+    model: after.delegateModel,
   });
 }
 

@@ -75,6 +75,7 @@ export async function moveIssue(
       initiativeId: issue.initiativeId,
       assigneeUserId: issue.assigneeUserId,
       delegateUserId: issue.delegateUserId,
+      delegateModel: issue.delegateModel,
       columnName: projectColumn.name,
       stateType: projectColumn.stateType,
       typeName: issueType.name,
@@ -218,6 +219,7 @@ export async function moveIssue(
           initiativeId: keptInitiative(p.initiativeId),
           assigneeUserId: member(p.assigneeUserId),
           delegateUserId: member(p.delegateUserId),
+          delegateModel: member(p.delegateUserId) ? p.delegateModel : null,
           position: Number(posRow.pos),
           updatedAt: sql`now()`,
         })
