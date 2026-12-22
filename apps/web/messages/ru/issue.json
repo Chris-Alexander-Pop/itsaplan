@@ -40,7 +40,8 @@
     "groupCustom": "Поля проекта",
     "groupSummary": "Сводка",
     "empty": "Пусто",
-    "openInNewTab": "Открыть в новой вкладке"
+    "openInNewTab": "Открыть в новой вкладке",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "Предпросмотр",
@@ -69,7 +70,9 @@
     "noInitiative": "Без инициативы",
     "noCycle": "Без цикла",
     "copyFailed": "Не удалось скопировать",
-    "promptCopied": "Промпт скопирован"
+    "promptCopied": "Промпт скопирован",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "Посмотреть задачу",
@@ -94,7 +97,10 @@
     "archive": "Архивировать задачу",
     "delete": "Удалить задачу",
     "promptCopied": "Промпт скопирован",
-    "shortLinkCopied": "Короткая ссылка скопирована"
+    "shortLinkCopied": "Короткая ссылка скопирована",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "Завтра",
@@ -499,7 +505,9 @@
     "labels": "Метки",
     "noMember": "Не задано",
     "pickMember": "Выбрать…",
-    "noCandidates": "Некого выбрать."
+    "noCandidates": "Некого выбрать.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "Следить",
@@ -606,7 +614,8 @@
       "runner": "Раннер",
       "delivery": "Доставка",
       "context": "Контекст",
-      "run": "Запуск"
+      "run": "Запуск",
+      "model": "Model"
     },
     "details": "Подробности",
     "groupRun": "Запуск",
@@ -650,7 +659,8 @@
     "attemptNumber": "Попытка {number}",
     "attemptNotRecorded": "Для этой попытки шаги не записаны.",
     "contextTokens": "{size} токенов",
-    "tokensSplit": "{input} вход · {output} выход"
+    "tokensSplit": "{input} вход · {output} выход",
+    "model": "Model"
   },
   "hiddenParents": "Другие родительские задачи"
 }

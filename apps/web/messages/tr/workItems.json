@@ -103,7 +103,8 @@
     "noInitiative": "Girişim yok",
     "noCycle": "Döngü yok",
     "archive": "Arşivle",
-    "clearSelection": "Seçimi temizle"
+    "clearSelection": "Seçimi temizle",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {

@@ -103,7 +103,8 @@
     "noInitiative": "Без ініціативи",
     "noCycle": "Без циклу",
     "archive": "Архівувати",
-    "clearSelection": "Зняти вибір"
+    "clearSelection": "Зняти вибір",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {

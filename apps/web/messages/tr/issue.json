@@ -40,7 +40,8 @@
     "groupCustom": "Proje alanları",
     "groupSummary": "Özet",
     "empty": "Boş",
-    "openInNewTab": "Yeni sekmede aç"
+    "openInNewTab": "Yeni sekmede aç",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "Önizle",
@@ -69,7 +70,9 @@
     "noInitiative": "Girişim yok",
     "noCycle": "Döngü yok",
     "copyFailed": "Panoya kopyalanamadı",
-    "promptCopied": "Prompt panoya kopyalandı"
+    "promptCopied": "Prompt panoya kopyalandı",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "İşi önizle",
@@ -94,7 +97,10 @@
     "archive": "İşi arşivle",
     "delete": "İşi sil",
     "promptCopied": "Prompt panoya kopyalandı",
-    "shortLinkCopied": "Kısa bağlantı kopyalandı"
+    "shortLinkCopied": "Kısa bağlantı kopyalandı",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "Yarın",
@@ -499,7 +505,9 @@
     "labels": "Etiketler",
     "noMember": "Belirlenmemiş",
     "pickMember": "Birini seçin…",
-    "noCandidates": "Seçilecek kimse yok."
+    "noCandidates": "Seçilecek kimse yok.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "Takip et",
@@ -606,7 +614,8 @@
       "runner": "Runner",
       "delivery": "Teslimat",
       "context": "Bağlam",
-      "run": "Çalıştırma"
+      "run": "Çalıştırma",
+      "model": "Model"
     },
     "details": "Ayrıntılar",
     "groupRun": "Çalıştırma",
@@ -650,7 +659,8 @@
     "attemptNumber": "Deneme {number}",
     "attemptNotRecorded": "Bu deneme için hiç adım kaydedilmedi.",
     "contextTokens": "{size} token",
-    "tokensSplit": "{input} girdi · {output} çıktı"
+    "tokensSplit": "{input} girdi · {output} çıktı",
+    "model": "Model"
   },
   "hiddenParents": "Diğer ana işler"
 }
