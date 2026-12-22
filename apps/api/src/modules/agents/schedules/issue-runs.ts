@@ -3,6 +3,7 @@ import { and, eq, inArray, ne, notInArray, sql } from 'drizzle-orm';
 import { emitRunsCanceled } from '../core/run-finished';
 import { runOrigin } from '../core/run-initiator';
 import { rootRunOf } from '../core/run-queue';
+import { defaultModelsForAgents } from '../core/run-model';
 import { runThreadId } from '../core/runtime/thread-ids';
 import { filterScheduleIssues, isScheduleSupported, type ScheduleForExtension } from './extension';
 
@@ -137,6 +138,7 @@ export async function queueScheduleRunsOnNone(
   const schedules = rows.filter(isScheduleSupported);
   if (schedules.length === 0) return;
   const { startedByUserId, parentRunId } = await runOrigin(actorUserId);
+  const models = await defaultModelsForAgents(schedules.map((schedule) => schedule.agentId));
   await db.insert(agentRun).values(
     schedules.map((schedule) => ({
       agentId: schedule.agentId,
@@ -149,6 +151,7 @@ export async function queueScheduleRunsOnNone(
       parentRunId,
       rootRunId: rootRunOf(parentRunId),
       prompt: issueRunPrompt(lead, schedule.prompt),
+      model: models.get(schedule.agentId) ?? null,
       nextAttemptAt: sql`now() + make_interval(secs => ${schedule.delaySec})`,
     })),
   );
@@ -173,6 +176,7 @@ async function insertIssueRuns(
   const schedules = all.filter(isScheduleSupported);
   if (schedules.length === 0) return;
   const { startedByUserId, parentRunId } = await runOrigin(actorUserId);
+  const models = await defaultModelsForAgents(schedules.map((schedule) => schedule.agentId));
   const issues = await db
     .select({
       id: issue.id,
@@ -207,6 +211,7 @@ async function insertIssueRuns(
           parentRunId,
           rootRunId: rootRunOf(parentRunId),
           prompt: issueRunPrompt(schedule.lead(row), schedule.prompt),
+          model: models.get(schedule.agentId) ?? null,
           nextAttemptAt: sql`now() + make_interval(secs => ${schedule.delaySec})`,
         }));
     }),

@@ -170,6 +170,7 @@ export const ScheduleRunResponse = t.Object({
   executionState: agentExecutionState,
   trigger: t.String(),
   prompt: t.String(),
+  model: t.Nullable(t.String()),
   attempts: t.Number(),
   lastError: t.Nullable(t.String()),
   output: t.Nullable(t.String()),

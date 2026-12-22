@@ -73,7 +73,7 @@ function assertExternal(agent: AiAgentRow | null): AiAgentRow {
 async function sendChat(
   agent: AiAgentRow,
   userId: string,
-  body: { prompt: string; threadId?: string },
+  body: { prompt: string; threadId?: string; model?: string | null },
 ) {
   assertChatEnabled(agent);
   if (!isTriggerableBy(agent, userId)) {
@@ -84,6 +84,8 @@ async function sendChat(
     userId,
     prompt: body.prompt,
     threadId: body.threadId,
+    model: body.model,
+    agentModel: agent.model,
   });
   if (!sent) throw new HttpError(404, 'Thread not found');
   return sent;

@@ -21,6 +21,14 @@ export const sendChatBody = t.Object({
   threadId: t.Optional(
     t.String({ description: 'Thread id of an earlier message, to continue that conversation.' }),
   ),
+  model: t.Optional(
+    t.Nullable(
+      t.String({
+        description:
+          'Model id for this turn. Omitted, the agent default is used. Null leaves the harness default.',
+      }),
+    ),
+  ),
 });
 
 // What the caller needs to follow the answer: the thread it belongs to and the id of
@@ -74,6 +82,12 @@ export const ClaimChatResponse = t.Object({
           description:
             "The coding agent session this thread is bound to on the runner's machine. " +
             'Null when there is none yet: start a fresh one and report the id it got.',
+        }),
+      ),
+      model: t.Nullable(
+        t.String({
+          description:
+            'The model this turn asked for. Null leaves the harness default. An older runner ignores it.',
         }),
       ),
     }),

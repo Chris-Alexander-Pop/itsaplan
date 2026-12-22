@@ -28,6 +28,7 @@ import type { ChatMessagePage, ChatPart } from '../model';
 import { newChatThreadId } from '../core/runtime/thread-ids';
 import { assertRunnerDrained, touchRunner, type RunnerAgent } from '../runner/service';
 import type { AgUiEventBody, ChatMessageStatus } from './model';
+import { normalizeModelId } from '../core/run-model';
 
 // Chat with an external agent. The answer is produced by a runner on the operator's
 // machine, so it cannot be generated in this process the way an internal agent's is:
@@ -208,8 +209,12 @@ export async function sendMessage(input: {
   userId: string;
   prompt: string;
   threadId?: string;
+  model?: string | null;
+  agentModel?: string | null;
 }): Promise<{ threadId: string; messageId: number } | null> {
   const { agentId, userId, prompt } = input;
+  const model =
+    input.model !== undefined ? normalizeModelId(input.model) : normalizeModelId(input.agentModel);
   return db.transaction(async (tx) => {
     let threadId = input.threadId;
     if (threadId) {
@@ -237,10 +242,10 @@ export async function sendMessage(input: {
     }
     await tx
       .insert(agentChatMessage)
-      .values({ threadId, agentId, role: 'user', content: prompt, status: 'success' });
+      .values({ threadId, agentId, role: 'user', content: prompt, status: 'success', model });
     const answer = await tx
       .insert(agentChatMessage)
-      .values({ threadId, agentId, role: 'assistant' })
+      .values({ threadId, agentId, role: 'assistant', model })
       .returning({ id: agentChatMessage.id });
     return { threadId, messageId: answer[0].id };
   });
@@ -254,6 +259,7 @@ export interface ClaimedChat {
   systemPrompt: string;
   attempts: number;
   sessionId: string | null;
+  model: string | null;
 }
 
 // The claim's raw row: the answer plus what the prompts are built from.
@@ -265,6 +271,7 @@ interface ClaimedRow {
   requesterName: string | null;
   requesterUsername: string | null;
   sessionId: string | null;
+  model: string | null;
 }
 
 // Fails answers handed out too many times without a result, so a chat whose runner
@@ -388,7 +395,8 @@ async function claimMessage(agent: RunnerAgent, chat: ChatJobs): Promise<Claimed
            WHERE t.id = m.thread_id) AS "requesterName",
         (SELECT u.username FROM agent_chat_thread t JOIN "user" u ON u.id = t.user_id
            WHERE t.id = m.thread_id) AS "requesterUsername",
-        (SELECT cli_session_id FROM agent_chat_thread t WHERE t.id = m.thread_id) AS "sessionId"
+        (SELECT cli_session_id FROM agent_chat_thread t WHERE t.id = m.thread_id) AS "sessionId",
+        m.model
     `);
     const row = (updated as unknown as ClaimedRow[])[0];
     if (!row) return null;
@@ -444,6 +452,7 @@ async function claimMessage(agent: RunnerAgent, chat: ChatJobs): Promise<Claimed
         }),
     attempts: row.attempts,
     sessionId: row.sessionId,
+    model: row.model,
   };
 }
 

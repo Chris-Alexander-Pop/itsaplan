@@ -27,6 +27,7 @@ import { runOrigin } from '../core/run-initiator';
 import { emitRunsCanceled } from '../core/run-finished';
 import { deleteThreadsWhere } from '../core/runtime/memory';
 import { runThreadId } from '../core/runtime/thread-ids';
+import { defaultModelForAgent } from '../core/run-model';
 
 export type AgentScheduleStatus = 'active' | 'paused';
 // 'cron', 'status', or a type an extension adds (./extension).
@@ -412,6 +413,7 @@ export async function enqueueManualScheduleRun(
       parentRunId,
       rootRunId: rootRunOf(parentRunId),
       prompt: schedule.prompt,
+      model: await defaultModelForAgent(schedule.agentId),
     })
     .returning({ id: agentRun.id });
   return run.id;
@@ -462,6 +464,7 @@ export interface ScheduleRunRow {
   executionState: 'queued' | 'running' | 'success' | 'failed' | 'canceled';
   trigger: string;
   prompt: string;
+  model: string | null;
   attempts: number;
   lastError: string | null;
   output: string | null;
@@ -496,6 +499,7 @@ export async function listScheduleRuns(
     executionState: row.executionState,
     trigger: row.trigger,
     prompt: row.prompt,
+    model: row.model,
     attempts: row.attempts,
     lastError: row.lastError,
     output: row.output,

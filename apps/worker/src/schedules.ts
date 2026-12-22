@@ -12,15 +12,17 @@ type DueSchedule = {
   prompt: string;
   cron: string;
   nextRunAt: string;
+  model: string | null;
 };
 
 export async function enqueueDueSchedules(): Promise<void> {
   await db.transaction(async (tx) => {
     const rows = (await tx.execute(sql`
       SELECT s.id, s.agent_id AS "agentId", s.project_id AS "projectId", s.prompt, s.cron,
-             s.next_run_at AS "nextRunAt"
+             s.next_run_at AS "nextRunAt", a.model
       FROM agent_schedule s
       JOIN project p ON p.id = s.project_id
+      JOIN ai_agent a ON a.id = s.agent_id
       WHERE s.type = 'cron' AND s.status = 'active' AND s.next_run_at <= now()
         AND p.archived_at IS NULL
       ORDER BY s.next_run_at, s.id
@@ -54,6 +56,7 @@ export async function enqueueDueSchedules(): Promise<void> {
           threadId: `schedule:${row.id}`,
           scheduledFor,
           prompt: row.prompt,
+          model: row.model,
         })
         .onConflictDoNothing();
       await tx
