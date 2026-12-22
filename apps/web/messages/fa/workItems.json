@@ -103,7 +103,8 @@
     "noInitiative": "بدون ابتکار",
     "noCycle": "بدون سیکل",
     "archive": "بایگانی",
-    "clearSelection": "پاک کردن انتخاب"
+    "clearSelection": "پاک کردن انتخاب",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {

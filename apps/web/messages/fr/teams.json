@@ -791,7 +791,10 @@
       "loadFailedHint": "Vérifiez votre connexion et réessayez.",
       "noMatch": "Aucun agent trouvé",
       "noMatchHint": "Essayez une autre recherche ou modifiez les filtres."
-    }
+    },
+    "harnessModelHint": "The harness model this agent uses unless a dispatch picks another",
+    "harnessDefault": "Harness default",
+    "harnessModelsEmpty": "The runner has not published its models yet. You can still type a model id."
   },
   "members": {
     "roleSaved": "{name} est maintenant {role}",

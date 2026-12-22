@@ -103,7 +103,8 @@
     "noInitiative": "Aucune initiative",
     "noCycle": "Aucun cycle",
     "archive": "Archiver",
-    "clearSelection": "Annuler la sélection"
+    "clearSelection": "Annuler la sélection",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {

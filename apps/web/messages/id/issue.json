@@ -40,7 +40,8 @@
     "groupCustom": "Bidang proyek",
     "groupSummary": "Ringkasan",
     "empty": "Kosong",
-    "openInNewTab": "Buka di tab baru"
+    "openInNewTab": "Buka di tab baru",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "Pratinjau",
@@ -69,7 +70,9 @@
     "noInitiative": "Tanpa inisiatif",
     "noCycle": "Tanpa cycle",
     "copyFailed": "Gagal menyalin ke papan klip",
-    "promptCopied": "Prompt disalin ke papan klip"
+    "promptCopied": "Prompt disalin ke papan klip",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "Pratinjau issue",
@@ -94,7 +97,10 @@
     "archive": "Arsipkan issue",
     "delete": "Hapus issue",
     "promptCopied": "Prompt disalin ke papan klip",
-    "shortLinkCopied": "Tautan singkat disalin"
+    "shortLinkCopied": "Tautan singkat disalin",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "Besok",
@@ -499,7 +505,9 @@
     "labels": "Label",
     "noMember": "Belum diatur",
     "pickMember": "Pilih anggota…",
-    "noCandidates": "Tidak ada yang dapat dipilih."
+    "noCandidates": "Tidak ada yang dapat dipilih.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "Ikuti",
@@ -606,7 +614,8 @@
       "runner": "Runner",
       "delivery": "Pengiriman",
       "context": "Konteks",
-      "run": "Eksekusi"
+      "run": "Eksekusi",
+      "model": "Model"
     },
     "details": "Detail",
     "groupRun": "Eksekusi",
@@ -650,7 +659,8 @@
     "attemptNumber": "Percobaan {number}",
     "attemptNotRecorded": "Tidak ada langkah yang tercatat untuk percobaan ini.",
     "contextTokens": "{size} token",
-    "tokensSplit": "{input} masuk · {output} keluar"
+    "tokensSplit": "{input} masuk · {output} keluar",
+    "model": "Model"
   },
   "hiddenParents": "Induk lainnya"
 }

@@ -791,7 +791,10 @@
       "loadFailedHint": "اتصال خود را بررسی کنید و دوباره تلاش کنید.",
       "noMatch": "ایجنتی پیدا نشد",
       "noMatchHint": "جستجوی دیگری امتحان کنید یا فیلترها را تغییر دهید."
-    }
+    },
+    "harnessModelHint": "The harness model this agent uses unless a dispatch picks another",
+    "harnessDefault": "Harness default",
+    "harnessModelsEmpty": "The runner has not published its models yet. You can still type a model id."
   },
   "members": {
     "roleSaved": "{name} اکنون {role} است",

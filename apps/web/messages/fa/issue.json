@@ -40,7 +40,8 @@
     "groupCustom": "فیلدهای پروژه",
     "groupSummary": "خلاصه",
     "empty": "خالی",
-    "openInNewTab": "باز کردن در تب جدید"
+    "openInNewTab": "باز کردن در تب جدید",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "پیش‌نمایش",
@@ -69,7 +70,9 @@
     "noInitiative": "بدون ابتکار",
     "noCycle": "بدون سیکل",
     "copyFailed": "کپی در کلیپ‌بورد ممکن نشد",
-    "promptCopied": "پرامپت در کلیپ‌بورد کپی شد"
+    "promptCopied": "پرامپت در کلیپ‌بورد کپی شد",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "پیش‌نمایش تسک",
@@ -94,7 +97,10 @@
     "archive": "بایگانی تسک",
     "delete": "حذف تسک",
     "promptCopied": "پرامپت در کلیپ‌بورد کپی شد",
-    "shortLinkCopied": "لینک کوتاه کپی شد"
+    "shortLinkCopied": "لینک کوتاه کپی شد",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "فردا",
@@ -499,7 +505,9 @@
     "labels": "برچسب‌ها",
     "noMember": "تنظیم نشده",
     "pickMember": "یک نفر انتخاب کنید…",
-    "noCandidates": "کسی برای انتخاب وجود ندارد."
+    "noCandidates": "کسی برای انتخاب وجود ندارد.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "دنبال کردن",
@@ -606,7 +614,8 @@
       "runner": "رانر",
       "delivery": "تحویل",
       "context": "زمینه",
-      "run": "اجرا"
+      "run": "اجرا",
+      "model": "Model"
     },
     "details": "جزئیات",
     "groupRun": "اجرا",
@@ -650,7 +659,8 @@
     "attemptNumber": "تلاش {number}",
     "attemptNotRecorded": "هیچ گامی برای این تلاش ثبت نشد.",
     "contextTokens": "{size} توکن",
-    "tokensSplit": "{input} ورودی · {output} خروجی"
+    "tokensSplit": "{input} ورودی · {output} خروجی",
+    "model": "Model"
   },
   "hiddenParents": "والدهای بیشتر"
 }

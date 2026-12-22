@@ -40,7 +40,8 @@
     "groupCustom": "Champs du projet",
     "groupSummary": "Résumé",
     "empty": "Vide",
-    "openInNewTab": "Ouvrir dans un nouvel onglet"
+    "openInNewTab": "Ouvrir dans un nouvel onglet",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "Aperçu",
@@ -69,7 +70,9 @@
     "noInitiative": "Aucune initiative",
     "noCycle": "Aucun cycle",
     "copyFailed": "Impossible de copier dans le presse-papiers",
-    "promptCopied": "Prompt copié dans le presse-papiers"
+    "promptCopied": "Prompt copié dans le presse-papiers",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "Aperçu du ticket",
@@ -94,7 +97,10 @@
     "archive": "Archiver le ticket",
     "delete": "Supprimer le ticket",
     "promptCopied": "Prompt copié dans le presse-papiers",
-    "shortLinkCopied": "Lien court copié"
+    "shortLinkCopied": "Lien court copié",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "Demain",
@@ -499,7 +505,9 @@
     "labels": "Étiquettes",
     "noMember": "Non défini",
     "pickMember": "Choisir quelqu'un…",
-    "noCandidates": "Personne à choisir."
+    "noCandidates": "Personne à choisir.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "Suivre",
@@ -606,7 +614,8 @@
       "runner": "Runner",
       "delivery": "Livraison",
       "context": "Contexte",
-      "run": "Exécution"
+      "run": "Exécution",
+      "model": "Model"
     },
     "details": "Détails",
     "groupRun": "Exécution",
@@ -650,7 +659,8 @@
     "attemptNumber": "Tentative {number}",
     "attemptNotRecorded": "Aucune étape n'a été enregistrée pour cette tentative.",
     "contextTokens": "{size} tokens",
-    "tokensSplit": "{input} en entrée · {output} en sortie"
+    "tokensSplit": "{input} en entrée · {output} en sortie",
+    "model": "Model"
   },
   "hiddenParents": "Autres parents"
 }

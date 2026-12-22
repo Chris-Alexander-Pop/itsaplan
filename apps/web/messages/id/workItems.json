@@ -103,7 +103,8 @@
     "noInitiative": "Tanpa inisiatif",
     "noCycle": "Tanpa cycle",
     "archive": "Arsipkan",
-    "clearSelection": "Hapus pilihan"
+    "clearSelection": "Hapus pilihan",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {
