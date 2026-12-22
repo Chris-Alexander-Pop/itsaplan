@@ -41,6 +41,8 @@ export interface RunnerConfig {
   // it prints; the others read one CLI's own event stream, which also carries the tool
   // calls it makes and the session it started.
   outputFormat: OutputFormat;
+  // When true, issue runs in a bound Beads repo pull, claim, prime, and push.
+  beadsMode?: boolean;
 }
 
 const OUTPUT_FORMATS = [
@@ -101,6 +103,15 @@ function agentFrom(value: unknown): PresetName | undefined {
     throw new Error(`agent must be one of ${PRESET_NAMES.join(', ')}`);
   }
   return name;
+}
+
+function boolFrom(value: unknown, fallback: boolean): boolean {
+  if (value === true || value === 1) return true;
+  if (value === false || value === 0) return false;
+  const text = textOf(value)?.toLowerCase();
+  if (text === '1' || text === 'true' || text === 'yes' || text === 'on') return true;
+  if (text === '0' || text === 'false' || text === 'no' || text === 'off') return false;
+  return fallback;
 }
 
 function portFrom(value: unknown): number | undefined {
@@ -237,6 +248,7 @@ function configFrom(fields: Fields, name: string, extraArgs: string[]): RunnerCo
     outputFormat: outputFormatFrom(fields.outputFormat, presetOf({ agent, command })),
     listen,
     signingSecret,
+    beadsMode: boolFrom(fields.beadsMode, false),
   };
 }
 
@@ -274,6 +286,7 @@ function sharedFields(file: Fields, overrides: ConfigOverrides): Fields {
     outputFormat: env.ITSAPLAN_OUTPUT_FORMAT,
     listen: env.ITSAPLAN_LISTEN,
     signingSecret: env.ITSAPLAN_SIGNING_SECRET,
+    beadsMode: env.ITSAPLAN_BEADS_MODE,
   };
   // A variable that is not set says nothing about the field, so it must not overwrite it.
   for (const [field, value] of Object.entries(outside)) {

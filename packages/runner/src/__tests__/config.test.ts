@@ -54,6 +54,16 @@ describe('one agent', () => {
     const [config] = await load({ ...base, apiKey: 'key-a', cwd: '~/work/repo' });
     expect(config.cwd).toBe(`${homedir()}/work/repo`);
   });
+
+  it('leaves beadsMode off unless the file or ITSAPLAN_BEADS_MODE turns it on', async () => {
+    const [off] = await load({ ...base, apiKey: 'key-a' });
+    expect(off.beadsMode).toBe(false);
+    const [on] = await load({ ...base, apiKey: 'key-a', beadsMode: true });
+    expect(on.beadsMode).toBe(true);
+    process.env.ITSAPLAN_BEADS_MODE = '1';
+    const [fromEnv] = await load({ ...base, apiKey: 'key-a' });
+    expect(fromEnv.beadsMode).toBe(true);
+  });
 });
 
 describe('several agents', () => {

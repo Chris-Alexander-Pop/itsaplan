@@ -1,4 +1,5 @@
 import { AnswerStream, UsageReader } from './agui';
+import { beadsActorOf, prepareIssueBeads, pushIssueBeads } from './beads';
 import { isTransientEventError, type Client, type Run } from './client';
 import type { RunnerConfig } from './config';
 import { execute } from './execute';
@@ -35,17 +36,30 @@ export async function runTask(
     void stream.flush().catch(() => {});
   }, 500);
   try {
+    const beads =
+      config.beadsMode === true
+        ? prepareIssueBeads({
+            cwd: config.cwd ?? process.cwd(),
+            issueId: run.issueId,
+            issueIdentifier: run.issueIdentifier,
+            prompt: run.prompt,
+            systemPrompt: run.systemPrompt,
+            actor: beadsActorOf(config.name),
+          })
+        : null;
+    const prompt = beads?.prompt ?? run.prompt;
+    const systemPrompt = beads?.systemPrompt ?? run.systemPrompt;
     const outcome = await execute(
       config,
       {
-        prompt: run.prompt,
-        systemPrompt: run.systemPrompt,
+        prompt,
+        systemPrompt,
         sessionId: run.sessionId ?? null,
         model: run.model ?? null,
         env: {
           ITSAPLAN_RUN_ID: String(run.id),
           ITSAPLAN_TRIGGER: run.trigger,
-          ITSAPLAN_SYSTEM_PROMPT: run.systemPrompt,
+          ITSAPLAN_SYSTEM_PROMPT: systemPrompt,
           ITSAPLAN_ISSUE: run.issueIdentifier ?? '',
           ITSAPLAN_ISSUE_ID: run.issueId == null ? '' : String(run.issueId),
         },
@@ -76,6 +90,15 @@ export async function runTask(
       }
     }
     if (stop.signal.aborted) return outcome;
+    if (beads && outcome.status === 'success') {
+      try {
+        pushIssueBeads(beads.cwd);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        outcome.status = 'failed';
+        outcome.error = message;
+      }
+    }
     // Sent whole: the instance's answer limit decides how much of it is saved. The session
     // is reported so a later run of the same thread can resume it.
     const sessionId = usableSession(stream.startedSession() ?? run.sessionId);
