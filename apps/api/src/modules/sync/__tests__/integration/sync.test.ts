@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'bun:test';
-import { api, authedApi, type Api, createProject } from '#tests/helpers/app';
+import { api, authedApi, ownWorkspaceId, type Api, createProject } from '#tests/helpers/app';
 import { signUpTestUser } from '#tests/helpers/auth';
 import { resetDb } from '#tests/helpers/db';
 import { createRole } from '#tests/helpers/roles';
@@ -127,6 +127,26 @@ describe('sync', () => {
       const { asOwner, projectId } = await setup();
       const scopes = Array.from({ length: 21 }, () => `board:${projectId}`).join(',');
       const res = await asOwner.sync.rev.get({ query: { scopes } });
+      expect(res.status).toBe(400);
+    });
+
+    it('reads the workspace Command Center marker and hides it from outsiders', async () => {
+      const { asOwner, columnId } = await setup();
+      const workspaceId = await ownWorkspaceId(asOwner);
+      const scope = `dev-intel:${workspaceId}`;
+      const before = await rev(asOwner, scope);
+
+      await createIssue(asOwner, columnId);
+      expect(await rev(asOwner, scope)).not.toBe(before);
+
+      const outsider = await signUpTestUser();
+      expect(await rev(authedApi(outsider.cookie), scope)).toBe('0');
+      expect(await rev(asOwner, 'dev-intel:999999')).toBe('0');
+    });
+
+    it('rejects the draft workspace scope name', async () => {
+      const { asOwner } = await setup();
+      const res = await asOwner.sync.rev.get({ query: { scopes: 'dev-intel:workspace' } });
       expect(res.status).toBe(400);
     });
   });

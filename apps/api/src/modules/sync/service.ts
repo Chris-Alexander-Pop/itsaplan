@@ -1,12 +1,13 @@
-import { db, initiative, project, projectMember, teamRole, revision } from '@repo/db';
+import { db, initiative, project, projectMember, team, teamRole, revision } from '@repo/db';
 import { and, eq, inArray, isNotNull, isNull, like, or, sql } from 'drizzle-orm';
 import { getSpaceAccess, teamSpaceOf, workspaceSpaceOf } from '#modules/documents/space';
 import { escapeLike } from '#shared/lib';
 import { seesInitiativeOf } from '#modules/initiatives/access';
 import { toMemberContext, type MemberRole } from '#modules/members/service';
-import { reachedProjectIds } from '#shared/access';
+import { reachedProjectIds, readableProjectIds } from '#shared/access';
 import { hasPermission, type PermissionResource } from '#shared/permissions';
 import { projectAccess, type ProjectGrant } from '#shared/workspace-roles';
+import { seesWorkspace } from '#modules/workspaces/service';
 
 // The revision engine's read side. The counters themselves are written by the
 // triggers in migration 0070 — no application code bumps them, so a write moves
@@ -37,6 +38,8 @@ const scopeKind: Record<string, ScopeKind> = {
   },
   agentRuns: { key: (projectId) => `runner-queue:${projectId}`, resource: 'ai_agents' },
   inbox: { key: (projectId, userId) => `inbox:${projectId}:${userId}`, resource: null },
+  // Portfolio Command Center: the marker has no project, so it is read through devIntelRevs.
+  'dev-intel': { key: (workspaceId) => `dev-intel:${workspaceId}`, resource: 'work_items' },
 };
 
 let extensionKinds: Record<string, ScopeKind> = {};
@@ -122,7 +125,39 @@ export async function readRevs(
     }
     out[row.scope] = String(row.rev);
   }
-  Object.assign(out, await initiativeRevs(wanted, userId), await spaceRevs(wanted, userId));
+  Object.assign(
+    out,
+    await initiativeRevs(wanted, userId),
+    await spaceRevs(wanted, userId),
+    await devIntelRevs(wanted, userId),
+  );
+  return out;
+}
+
+// The Command Center marker has no project. Whoever sees the workspace and can read
+// work items on at least one of its projects reads it.
+async function devIntelRevs(wanted: ScopeRead[], userId: string): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const { key } of wanted) {
+    const match = /^dev-intel:(\d+)$/.exec(key);
+    if (!match) continue;
+    const workspaceId = Number(match[1]);
+    if (!(await seesWorkspace(workspaceId, userId))) continue;
+    const readable = await readableProjectIds(userId, [['work_items', 'read']]);
+    if (readable.length === 0) continue;
+    const [held] = await db
+      .select({ id: project.id })
+      .from(project)
+      .innerJoin(team, eq(team.id, project.teamId))
+      .where(and(eq(team.workspaceId, workspaceId), inArray(project.id, readable)))
+      .limit(1);
+    if (!held) continue;
+    const [row] = await db
+      .select({ rev: revision.rev })
+      .from(revision)
+      .where(and(eq(revision.scope, key), isNull(revision.projectId)));
+    out[key] = row ? String(row.rev) : NO_REV;
+  }
   return out;
 }
 

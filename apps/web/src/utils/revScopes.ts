@@ -20,4 +20,5 @@ export const revScope = {
   documents: (projectId: number) => `documents:${projectId}`,
   teamDocuments: (teamId: number) => `teamDocuments:${teamId}`,
   workspaceDocuments: (workspaceId: number) => `workspaceDocuments:${workspaceId}`,
+  devIntel: (workspaceId: number) => `dev-intel:${workspaceId}`,
 };
