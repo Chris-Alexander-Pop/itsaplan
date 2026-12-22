@@ -634,6 +634,7 @@ export const aiAgentRoutes = new Elysia({ name: 'ai-agents', detail: { tags: ['A
         project.id,
         body.prompt,
         requireUser(user).id,
+        body.model,
       );
       set.status = 202;
       return { runId, status: 'queued' as const, retryAfterSeconds: QUEUED_POLL_SECONDS };

@@ -35,8 +35,10 @@ const username = t.String({
 // The reasoning effort levels the provider SDKs share (see runtime/index.ts).
 const reasoningEffort = t.Union([t.Literal('low'), t.Literal('medium'), t.Literal('high')]);
 
-// Internal-agent model configuration, all optional so a config can be filled in
-// over time. Ignored (stored as null/empty) for an external agent.
+// Model configuration, all optional so a config can be filled in over time.
+// An internal agent needs a credential and a model id. An external agent stores
+// the harness model its runner should pass; the credential and the other
+// internal-only fields are ignored for it.
 const configFields = {
   modelCredentialId: t.Optional(
     t.Nullable(
@@ -50,7 +52,9 @@ const configFields = {
   model: t.Optional(
     t.Nullable(
       t.String({
-        description: "Model id from list_provider_models, such as 'claude-sonnet-5'.",
+        description:
+          "Model id. For an internal agent, from list_provider_models, such as 'claude-sonnet-5'. " +
+          'For an external agent, the harness model id its runner should pass. Null leaves the default.',
       }),
     ),
   ),
@@ -159,6 +163,10 @@ export const AiAgentResponse = t.Object({
   kind: t.Union([t.Literal('external'), t.Literal('internal')]),
   modelCredentialId: t.Nullable(t.Number()),
   model: t.Nullable(t.String()),
+  harnessModels: t.Array(t.String(), {
+    description:
+      "Model ids an external agent's runner last published. Empty until a runner reports them.",
+  }),
   instructions: t.Nullable(t.String()),
   tools: t.Array(t.String()),
   temperature: t.Nullable(t.Number()),
@@ -204,6 +212,14 @@ export const RegenerateKeyResponse = t.Object({ apiKey: t.String() });
 
 export const apiRunBody = t.Object({
   prompt: t.String({ minLength: 1, description: 'The task for the agent.' }),
+  model: t.Optional(
+    t.Nullable(
+      t.String({
+        description:
+          'Model id for this run. Omitted, the agent default is used. Null leaves the harness default.',
+      }),
+    ),
+  ),
 });
 
 export const QueuedApiRunResponse = t.Object({
@@ -226,6 +242,7 @@ export const AgentRunResponse = t.Object({
   initiativeId: t.Nullable(t.Number()),
   initiativeTitle: t.Nullable(t.String()),
   prompt: t.String(),
+  model: t.Nullable(t.String()),
   attempts: t.Number(),
   lastError: t.Nullable(t.String()),
   output: t.Nullable(t.String()),
@@ -325,6 +342,7 @@ export const HomeChatAgentListResponse = t.Array(
       'image',
       'kind',
       'model',
+      'harnessModels',
       'modelProvider',
       'chatEnabled',
       'memoryEnabled',

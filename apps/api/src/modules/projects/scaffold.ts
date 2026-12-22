@@ -48,6 +48,8 @@ function loadSetups(projectIds: number[]) {
               ownerUserId: true,
               runnerScope: true,
               triggerOnMention: true,
+              model: true,
+              harnessModels: true,
             },
           },
         },
@@ -77,6 +79,8 @@ function assignees(members: Setup['members']) {
             ownerUserId: agent.ownerUserId,
             runnerScope: agent.runnerScope,
             triggerOnMention: agent.triggerOnMention,
+            model: agent.model,
+            harnessModels: agent.harnessModels,
           },
         ]
       : [],

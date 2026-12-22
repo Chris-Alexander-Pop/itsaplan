@@ -214,6 +214,8 @@ const AssigneeCandidateResponse = t.Object({
   restrictedToUserId: t.Nullable(t.String()),
   respondsToMention: t.Nullable(t.Boolean()),
   canReadWorkItems: t.Boolean(),
+  model: t.Nullable(t.String()),
+  harnessModels: t.Array(t.String()),
   // False for a deactivated account: it holds the issues it had, but is not offered
   // for new assignments and the API refuses it as a new assignee.
   canAssign: t.Boolean(),

@@ -30,6 +30,20 @@ export const RunnerRunResponse = t.Object({
         'Null starts a new session.',
     }),
   ),
+  model: t.Nullable(
+    t.String({
+      description:
+        'The model this run asked for. Null leaves the harness default. An older runner ignores it.',
+    }),
+  ),
+});
+
+export const publishModelsBody = t.Object({
+  models: t.Array(t.String({ minLength: 1, maxLength: 200 }), { maxItems: 1000 }),
+});
+
+export const PublishModelsResponse = t.Object({
+  models: t.Array(t.String()),
 });
 
 // The claim result. The run is wrapped so an empty queue is an explicit null rather

@@ -35,6 +35,7 @@ import { getCredentialById } from '../integrations/service';
 import { findIntegration, integrationKind } from '../integrations/catalog';
 import { encryptSecret, decryptSecret } from '@repo/crypto';
 import { alwaysOnKeys, normalizeToolKeys, toolMeta } from './runtime/tools/catalog';
+import { harnessModelsOf, normalizeModelId } from './run-model';
 import { listAgentMemberFieldIds } from '#modules/custom-fields/service';
 import { runsTeam, teamIdsWithPermission, type TeamStanding } from '#modules/teams/service';
 import {
@@ -118,6 +119,9 @@ export interface AiAgentRow {
   kind: AgentKind;
   modelCredentialId: number | null;
   model: string | null;
+  // The harness models an external agent's runner last published. Empty until a
+  // runner reports them, and always empty for an internal agent.
+  harnessModels: string[];
   instructions: string | null;
   tools: string[];
   temperature: number | null;
@@ -175,6 +179,7 @@ function mapAgent(row: {
   kind: string;
   modelCredentialId: number | null;
   model: string | null;
+  harnessModels: unknown;
   instructions: string | null;
   tools: unknown;
   temperature: number | null;
@@ -211,6 +216,7 @@ function mapAgent(row: {
     kind: row.kind as AgentKind,
     modelCredentialId: row.modelCredentialId,
     model: row.model,
+    harnessModels: row.kind === 'external' ? harnessModelsOf(row.harnessModels) : [],
     instructions: row.instructions,
     tools,
     temperature: row.temperature,
@@ -253,6 +259,7 @@ const agentColumns = {
   kind: aiAgent.kind,
   modelCredentialId: aiAgent.modelCredentialId,
   model: aiAgent.model,
+  harnessModels: aiAgent.harnessModels,
   instructions: aiAgent.instructions,
   tools: aiAgent.tools,
   temperature: aiAgent.temperature,
@@ -763,6 +770,7 @@ export async function queueApiRun(
   projectId: number,
   prompt: string,
   callerUserId: string,
+  model?: string | null,
 ): Promise<number> {
   const agent = await getAgentInProject(agentId, projectId);
   if (!agent) throw new HttpError(404, 'Agent not found');
@@ -788,6 +796,7 @@ export async function queueApiRun(
     ...origin,
     prompt,
     trigger: 'api',
+    ...(model !== undefined ? { model } : {}),
   });
 }
 
@@ -824,11 +833,12 @@ export async function getAssignTriggerAgent(
   projectId: number,
   userId: string,
   actorUserId: string | null,
-): Promise<{ id: number; delegationDelaySec: number } | null> {
+): Promise<{ id: number; delegationDelaySec: number; model: string | null } | null> {
   const rows = await db
     .select({
       id: aiAgent.id,
       delegationDelaySec: aiAgent.delegationDelaySec,
+      model: aiAgent.model,
       ...triggerScopeColumns,
     })
     .from(aiAgent)
@@ -836,7 +846,7 @@ export async function getAssignTriggerAgent(
     .limit(1);
   const row = rows[0];
   if (!row || !isTriggerableBy(row, actorUserId)) return null;
-  return { id: row.id, delegationDelaySec: row.delegationDelaySec };
+  return { id: row.id, delegationDelaySec: row.delegationDelaySec, model: row.model };
 }
 
 // The agent working in the project whose bot user is userId and that reacts to being
@@ -1068,7 +1078,7 @@ export async function createAgent(
           username: input.username,
           kind: input.kind,
           modelCredentialId: isInternal ? (input.modelCredentialId ?? null) : null,
-          model: isInternal ? (input.model ?? null) : null,
+          model: normalizeModelId(input.model),
           instructions: input.instructions ?? null,
           tools: isInternal ? normalizeToolKeys(input.tools) : [],
           temperature: isInternal ? (input.temperature ?? null) : null,
@@ -1271,7 +1281,7 @@ export async function updateAgent(
     set.username = patch.username;
   }
   if (patch.modelCredentialId !== undefined) set.modelCredentialId = patch.modelCredentialId;
-  if (patch.model !== undefined) set.model = patch.model;
+  if (patch.model !== undefined) set.model = normalizeModelId(patch.model);
   if (patch.instructions !== undefined) set.instructions = patch.instructions;
   if (patch.tools !== undefined) set.tools = normalizeToolKeys(patch.tools, agent.tools);
   if (patch.temperature !== undefined) set.temperature = patch.temperature;

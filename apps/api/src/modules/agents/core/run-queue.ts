@@ -36,6 +36,7 @@ import type { Conversation } from './conversations';
 import { emitRunsFinished } from './run-finished';
 import { runThreadId } from './runtime/thread-ids';
 import { actorText } from '#modules/git/providers';
+import { defaultModelForAgent, normalizeModelId } from './run-model';
 
 // The agent_run outbox: data access for triggered runs and run history. The api's
 // run poller claims pending rows, runs them, and records the outcome.
@@ -184,6 +185,9 @@ export async function enqueueAgentRun(
     initiativeId?: number;
     prompt: string;
     trigger?: AgentRunTrigger;
+    // The model this run should use. Omitted, the agent's default is snapshotted.
+    // Null leaves the harness or the internal runtime default.
+    model?: string | null;
     // The conversation the run goes on in; by default its issue's, its document's, its
     // initiative's or its own.
     conversation?: Conversation;
@@ -194,6 +198,10 @@ export async function enqueueAgentRun(
   executor: DbExecutor = db,
 ): Promise<number> {
   const delay = Math.max(0, Math.trunc(input.delaySeconds ?? 0));
+  const model =
+    input.model !== undefined
+      ? normalizeModelId(input.model)
+      : await defaultModelForAgent(input.agentId, executor);
   const [run] = await executor
     .insert(agentRun)
     .values({
@@ -209,6 +217,7 @@ export async function enqueueAgentRun(
       sourceDocumentCommentId: input.sourceDocumentCommentId,
       initiativeId: input.initiativeId,
       prompt: input.prompt,
+      model,
       threadId:
         input.conversation?.id ??
         runThreadId({
@@ -234,6 +243,7 @@ export interface ClaimedRun {
   scheduleId: number | null;
   trigger: AgentRunTrigger;
   prompt: string;
+  model: string | null;
   // The conversation the run recalls, and whether it recalls it without the agent's memory.
   threadId: string;
   continuesThread: boolean;
@@ -346,6 +356,7 @@ export async function claimDueRuns(): Promise<ClaimedRun[]> {
         r.schedule_id AS "scheduleId",
         r.trigger,
         r.prompt,
+        r.model,
         r.thread_id AS "threadId",
         r.continues_thread AS "continuesThread",
         r.attempts,
@@ -697,6 +708,7 @@ export interface AgentRunRow {
   initiativeId: number | null;
   initiativeTitle: string | null;
   prompt: string;
+  model: string | null;
   attempts: number;
   lastError: string | null;
   // What the run produced: the runtime's reply, or whatever the runner's command
@@ -751,6 +763,7 @@ export async function listAgentRuns(
       initiativeId: agentRun.initiativeId,
       initiativeTitle: initiative.title,
       prompt: agentRun.prompt,
+      model: agentRun.model,
       attempts: agentRun.attempts,
       lastError: agentRun.lastError,
       output: agentRun.output,
@@ -794,6 +807,7 @@ export async function listAgentRuns(
       initiativeId: r.initiativeId,
       initiativeTitle: r.initiativeTitle,
       prompt: r.prompt,
+      model: r.model,
       attempts: r.attempts,
       lastError: r.lastError,
       output: r.output,

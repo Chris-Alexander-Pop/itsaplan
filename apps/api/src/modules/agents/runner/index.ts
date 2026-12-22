@@ -6,13 +6,15 @@ import { runnerAuth } from '../runner-auth';
 import {
   ClaimResponse,
   heartbeatBody,
+  publishModelsBody,
+  PublishModelsResponse,
   resultBody,
   RunAckResponse,
   runParams,
   runEventsBody,
   RunEventsAck,
 } from './model';
-import { claimRunnerRun, finishRun, heartbeatRun } from './service';
+import { claimRunnerRun, finishRun, heartbeatRun, publishHarnessModels } from './service';
 import { appendRunEvents } from './run-events';
 
 // The queue an external agent's runner drains, authenticated with the agent's own
@@ -22,6 +24,22 @@ export const agentRunnerRoutes = new Elysia({
   detail: { tags: ['Agent Runner'] },
 })
   .use(runnerAuth)
+
+  .post(
+    '/agent-runs/models',
+    async ({ agent, body }) => ({ models: await publishHarnessModels(agent.id, body.models) }),
+    {
+      runnerAgent: true,
+      body: publishModelsBody,
+      response: { 200: PublishModelsResponse, ...errors(401, 403, 409) },
+      detail: {
+        summary: 'Publish harness models',
+        description:
+          "Replace the calling agent's harness model catalog with the ids its runner can start. " +
+          'The plan UI offers these when a member dispatches the agent.',
+      },
+    },
+  )
 
   .post('/agent-runs/claim', async ({ agent }) => ({ run: await claimRunnerRun(agent) }), {
     runnerAgent: true,

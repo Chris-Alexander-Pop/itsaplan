@@ -267,6 +267,10 @@ export interface AssigneeCandidate {
   canReadWorkItems: boolean;
   // Existing assignments and filters still resolve candidates that cannot take new work.
   canAssign: boolean;
+  // The agent's default model, and the harness catalog an external runner published.
+  // Null/empty for a person.
+  model: string | null;
+  harnessModels: string[];
 }
 
 export async function listAssigneeCandidates(projectId: number): Promise<AssigneeCandidate[]> {
@@ -303,6 +307,8 @@ export async function listAssigneeCandidates(projectId: number): Promise<Assigne
         ownerUserId: aiAgent.ownerUserId,
         runnerScope: aiAgent.runnerScope,
         triggerOnMention: aiAgent.triggerOnMention,
+        model: aiAgent.model,
+        harnessModels: aiAgent.harnessModels,
       })
       .from(aiAgent)
       .innerJoin(user, eq(user.id, aiAgent.userId))
@@ -340,6 +346,8 @@ export function toAssigneeCandidates(
     ownerUserId: string | null;
     runnerScope: string;
     triggerOnMention: boolean;
+    model: string | null;
+    harnessModels: unknown;
   })[],
 ): AssigneeCandidate[] {
   const members: AssigneeCandidate[] = memberRows.map((r) => {
@@ -359,6 +367,8 @@ export function toAssigneeCandidates(
       respondsToMention: null,
       canReadWorkItems:
         context.role === 'owner' || hasPermission(context.permissions, 'work_items', 'read'),
+      model: null,
+      harnessModels: [],
     };
   });
   const agents: AssigneeCandidate[] = agentRows.map((r) => ({
@@ -375,6 +385,10 @@ export function toAssigneeCandidates(
     restrictedToUserId: r.runnerScope === 'owner' ? r.ownerUserId : null,
     respondsToMention: r.triggerOnMention,
     canReadWorkItems: false,
+    model: r.model,
+    harnessModels: Array.isArray(r.harnessModels)
+      ? r.harnessModels.filter((id): id is string => typeof id === 'string')
+      : [],
   }));
   return [...members, ...agents].sort((a, b) => a.name.localeCompare(b.name));
 }

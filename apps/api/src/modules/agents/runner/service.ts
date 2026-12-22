@@ -25,6 +25,7 @@ import { limitAnswer, limitError } from '../core/answer-limit';
 import { agentRunStarted, recordAgentRunFinished } from '../core/run-activity';
 import { emitRunsFinished } from '../core/run-finished';
 import { runAdmissionDelay } from '../core/run-admission';
+import { normalizeHarnessModels } from '../core/run-model';
 import { runRefusal } from '../core/run-refusal';
 import { closeAttempts, countsExternalWork } from './external-trace';
 import type { AgentKind } from '../core/service';
@@ -117,6 +118,8 @@ export interface RunnerRun {
   // The session to resume: the one the runner reported for an earlier run of the thread,
   // for a run that continues its thread. Null starts a new session.
   sessionId: string | null;
+  // The model this run asked for. Null leaves the harness default.
+  model: string | null;
 }
 
 // The claim's raw row, before framing. The extra people columns exist only to build
@@ -148,6 +151,17 @@ type ClaimedRow = Omit<
 // The chat feed calls it too: both queues are drained by the same runner.
 export async function touchRunner(agentId: number): Promise<void> {
   await db.update(aiAgent).set({ lastSeenAt: new Date() }).where(eq(aiAgent.id, agentId));
+}
+
+// The catalog an external agent's runner can start. Published by the runner so the
+// plan UI can offer those ids without reaching the operator's machine.
+export async function publishHarnessModels(agentId: number, models: unknown): Promise<string[]> {
+  const harnessModels = normalizeHarnessModels(models);
+  await db
+    .update(aiAgent)
+    .set({ harnessModels, lastSeenAt: new Date() })
+    .where(eq(aiAgent.id, agentId));
+  return harnessModels;
 }
 
 // Fails runs that were handed out too many times without a result, so a run whose
@@ -257,6 +271,7 @@ export async function takeNextRun(agent: RunnerAgent): Promise<RunnerRun | null>
       r.id,
       r.trigger,
       r.prompt,
+      r.model,
       r.attempts,
       r.issue_id AS "issueId",
       r.schedule_id AS "scheduleId",
@@ -334,6 +349,7 @@ export async function takeNextRun(agent: RunnerAgent): Promise<RunnerRun | null>
     issueId: row.issueId,
     issueIdentifier: row.issueIdentifier,
     sessionId: row.sessionId,
+    model: row.model,
   };
   if (!(await markRunExecuting(row.id, row.attempts))) return null;
   return result;
