@@ -876,7 +876,8 @@ export async function restoreIssue(
 async function loadSnapshot(
   id: number,
 ): Promise<
-  (IssueSnapshot & { projectId: number; parentId: number | null; delegateModel: string | null }) | null
+  | (IssueSnapshot & { projectId: number; parentId: number | null; delegateModel: string | null })
+  | null
 > {
   const rows = await db
     .select({
@@ -1153,6 +1154,7 @@ export async function createIssue(
     skipUnavailableAssignee?: boolean;
     skipWipLimit?: boolean;
     skipStatusRuns?: boolean;
+    suppressAutomation?: boolean;
     headers?: Headers;
   },
 ): Promise<IssueRow> {
@@ -1167,7 +1169,7 @@ export async function createIssue(
   await assertInitiative(project.id, input.initiativeId, actor, opts?.headers);
   await assertCycle(project.id, input.cycleId);
   await assertColumn(project.id, input.columnId);
-  if (!opts?.skipWipLimit) await assertWipLimit(input.columnId);
+  if (!opts?.skipWipLimit && !opts?.suppressAutomation) await assertWipLimit(input.columnId);
   await assertIssueType(project.id, input.typeId);
   if (input.parentId != null) await assertProjectFeature(project.id, 'subtasks');
   assertDateOrder(input.startDate, input.dueDate);
@@ -1177,7 +1179,9 @@ export async function createIssue(
   const hasImportAssignee = opts?.skipUnavailableAssignee && input.assigneeUserId !== undefined;
   const assigneeUserId =
     requestedAssignee ??
-    (hasImportAssignee ? null : await columnAutoAssignee(project.id, input.columnId));
+    (hasImportAssignee || opts?.suppressAutomation
+      ? null
+      : await columnAutoAssignee(project.id, input.columnId));
   const { id: issueId, createdAt } = await db.transaction(async (tx) => {
     if (input.parentId != null) {
       await lockAndCheckParent(tx, project.id, null, input.parentId);
@@ -1255,8 +1259,9 @@ export async function createIssue(
   await emitIssueEvent('issue.created', created, actor);
   // An issue created already delegated to an agent enqueues a run, the same as
   // delegating one later does.
-  await enqueueDelegateRun(created, actor);
-  if (!opts?.skipStatusRuns) await queueStatusRuns([issueId], input.columnId, actorUserId);
+  if (!opts?.suppressAutomation) await enqueueDelegateRun(created, actor);
+  if (!opts?.skipStatusRuns && !opts?.suppressAutomation)
+    await queueStatusRuns([issueId], input.columnId, actorUserId);
   // An issue created already assigned to a member notifies them, the same as
   // assigning one later does.
   if (created.assigneeUserId) {
@@ -1411,6 +1416,7 @@ export async function updateIssue(
     onlyIfDescription?: string;
     skipIfMoveRefused?: boolean;
     skipAutoAssignee?: boolean;
+    suppressAutomation?: boolean;
     // Appended with every issue the subtask automations move because of this update.
     automationMoves?: AutomationMove[];
     headers?: Headers;
@@ -1438,7 +1444,7 @@ export async function updateIssue(
     patch.columnId !== undefined && patch.columnId !== before.columnId ? patch.columnId : null;
   // Only a move into a different column consumes capacity, so re-saving an issue
   // that already sits in a full column is never refused.
-  if (movedToColumnId !== null) {
+  if (movedToColumnId !== null && !opts?.suppressAutomation) {
     const breach =
       (await wipLimitBreach(movedToColumnId)) ??
       (await checklistGateBreach(before.projectId, [id], movedToColumnId));
@@ -1450,7 +1456,10 @@ export async function updateIssue(
 
   // Saved actions resolve automatic assignment before checking the confirmed effect.
   const autoAssignee =
-    !opts?.skipAutoAssignee && movedToColumnId !== null && patch.assigneeUserId === undefined
+    !opts?.skipAutoAssignee &&
+    !opts?.suppressAutomation &&
+    movedToColumnId !== null &&
+    patch.assigneeUserId === undefined
       ? await columnAutoAssignee(before.projectId, movedToColumnId)
       : null;
 
@@ -1514,18 +1523,18 @@ export async function updateIssue(
       // Granular events fire in addition to issue.updated when their field changed.
       if (before.assigneeUserId !== after.assigneeUserId)
         await emitIssueEvent('issue.assigned', after, actor);
-      if (before.delegateUserId !== after.delegateUserId) await enqueueDelegateRun(after, actor);
-      else if (
-        before.delegateUserId &&
-        before.delegateModel !== after.delegateModel
-      ) {
+      if (before.delegateUserId !== after.delegateUserId && !opts?.suppressAutomation)
+        await enqueueDelegateRun(after, actor);
+      else if (before.delegateUserId && before.delegateModel !== after.delegateModel) {
         await refreshQueuedDelegateModel(after.id, after.delegateModel);
       }
       if (before.columnId !== after.columnId) {
         await emitIssueEvent('issue.state_changed', after, actor);
-        await queueStatusRuns([id], after.columnId, actorId(actor));
-        await applySubtaskAutomation(after, actor, opts?.automationMoves ?? []);
-        await pushLinkedIssueState(id, after.columnId);
+        if (!opts?.suppressAutomation) {
+          await queueStatusRuns([id], after.columnId, actorId(actor));
+          await applySubtaskAutomation(after, actor, opts?.automationMoves ?? []);
+          await pushLinkedIssueState(id, after.columnId);
+        }
       }
     }
   }
