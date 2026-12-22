@@ -35,7 +35,10 @@
     "db:studio": "bun --filter='@repo/db' run db:studio",
     "auth:generate": "bun --filter='@repo/auth' run auth:generate",
     "web-push:keys": "bun scripts/web-push-keys.ts",
-    "prepare": "lefthook install || true"
+    "prepare": "lefthook install || true",
+    "beads:init": "bun packages/beads-bridge/src/cli.ts init",
+    "beads:sync": "bun packages/beads-bridge/src/cli.ts sync",
+    "beads:daemon": "bun packages/beads-bridge/src/cli.ts daemon"
   },
   "workspaces": [
     "apps/*",
