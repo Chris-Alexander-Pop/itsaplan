@@ -44,6 +44,8 @@ function mapBinding(binding: BindingRow, projectKey: string) {
     lastSyncStatus: binding.lastSyncStatus,
     lastSyncError: binding.lastSyncError,
     lastBeadsSyncAt: binding.lastBeadsSyncAt ? iso(binding.lastBeadsSyncAt) : null,
+    lastGitCursor: binding.lastGitCursor ?? {},
+    lastCommitScannedAt: binding.lastCommitScannedAt ? iso(binding.lastCommitScannedAt) : null,
   };
 }
 

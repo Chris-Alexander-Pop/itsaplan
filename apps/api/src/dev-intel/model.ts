@@ -53,6 +53,31 @@ export const pushBody = t.Object({
   beads: t.Array(pushBeadBody),
 });
 
+export const telemetryEventBody = t.Object({
+  eventType: t.String({ minLength: 1 }),
+  externalKey: t.String({ minLength: 1 }),
+  occurredAt: t.String({ minLength: 1 }),
+  summary: t.Optional(t.Union([t.String(), t.Null()])),
+  branch: t.Optional(t.Union([t.String(), t.Null()])),
+  filesChanged: t.Optional(t.Union([t.Integer(), t.Null()])),
+  insertions: t.Optional(t.Union([t.Integer(), t.Null()])),
+  deletions: t.Optional(t.Union([t.Integer(), t.Null()])),
+  beadId: t.Optional(t.Union([t.String(), t.Null()])),
+  actorKind: t.Optional(t.Union([t.Literal('human'), t.Literal('agent'), t.Literal('system')])),
+  actorName: t.Optional(t.Union([t.String(), t.Null()])),
+  payload: t.Optional(t.Record(t.String(), t.Unknown())),
+});
+
+export const telemetryBody = t.Object({
+  events: t.Array(telemetryEventBody),
+  lastGitCursor: t.Optional(t.Record(t.String(), t.Unknown())),
+});
+
+export const TelemetryResponse = t.Object({
+  inserted: t.Number(),
+  skipped: t.Number(),
+});
+
 export const pullQuery = t.Object({
   sinceRev: t.Optional(t.String()),
 });
@@ -74,6 +99,8 @@ export const BindingResponse = t.Object({
   lastSyncStatus: t.String(),
   lastSyncError: t.Union([t.String(), t.Null()]),
   lastBeadsSyncAt: t.Union([t.String(), t.Null()]),
+  lastGitCursor: t.Record(t.String(), t.Unknown()),
+  lastCommitScannedAt: t.Union([t.String(), t.Null()]),
 });
 
 export const PushResultResponse = t.Array(

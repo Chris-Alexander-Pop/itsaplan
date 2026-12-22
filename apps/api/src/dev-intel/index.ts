@@ -6,12 +6,14 @@ import {
   BindingResponse,
   PullResponse,
   PushResultResponse,
+  TelemetryResponse,
   bindingParams,
   pullQuery,
   pushBody,
+  telemetryBody,
   upsertBindingBody,
 } from './model';
-import { getBinding, pullBeads, pushBeads, upsertBinding } from './service';
+import { getBinding, ingestTelemetry, pullBeads, pushBeads, upsertBinding } from './service';
 
 export { metricsRoutes } from './metrics-routes';
 
@@ -49,6 +51,20 @@ export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: 
         summary: "Push local Beads into It's a Plan",
         description:
           'Upsert beads with a server-side 3-way merge, project edges, and recompute Ready Queue fields.',
+      },
+    },
+  )
+  .post(
+    '/beads/telemetry/:bindingId',
+    async ({ params, body, user }) => ingestTelemetry(params.bindingId, requireUser(user).id, body),
+    {
+      params: bindingParams,
+      body: telemetryBody,
+      response: { 200: TelemetryResponse, ...commonErrors },
+      detail: {
+        summary: 'Ingest Beads repository telemetry',
+        description:
+          'Insert commit and related telemetry events for a binding. Duplicate keys are skipped.',
       },
     },
   )
