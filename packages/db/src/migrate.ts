@@ -12,6 +12,7 @@ import {
   recordMigrationRun,
   writeBackup,
 } from './backup';
+import { applyDevIntelMigrations } from './dev-intel/migrate';
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
@@ -94,6 +95,7 @@ if (pending.length > 0 && !skipBackup) {
 console.log('⏳ Running migrations...');
 await migrate(db, { migrationsFolder });
 if (buildFolder) await migrate(db, { migrationsFolder: buildFolder, migrationsTable: BUILD_TABLE });
+await applyDevIntelMigrations(migrationClient);
 if (pending.length > 0) await recordMigrationRun(migrationClient, pending);
 if (backup) await recordBackup(migrationClient, backup);
 const removed = await pruneBackups();

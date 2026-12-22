@@ -31,6 +31,7 @@
     "db:generate": "bun --filter='@repo/db' run db:generate",
     "db:migrate": "bun --filter='@repo/db' run db:migrate",
     "db:migrate:test": "SKIP_PRE_MIGRATION_BACKUP=1 bun --env-file=.env.test packages/db/src/migrate.ts",
+    "db:migrate:dev-intel": "bun --env-file=.env packages/db/src/dev-intel/migrate.ts",
     "db:studio": "bun --filter='@repo/db' run db:studio",
     "auth:generate": "bun --filter='@repo/auth' run auth:generate",
     "web-push:keys": "bun scripts/web-push-keys.ts",
