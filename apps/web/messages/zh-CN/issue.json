@@ -40,7 +40,8 @@
     "groupCustom": "项目字段",
     "groupSummary": "概要",
     "empty": "空",
-    "openInNewTab": "在新标签页中打开"
+    "openInNewTab": "在新标签页中打开",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "预览",
@@ -69,7 +70,9 @@
     "noInitiative": "无计划",
     "noCycle": "无周期",
     "copyFailed": "无法复制到剪贴板",
-    "promptCopied": "提示词已复制到剪贴板"
+    "promptCopied": "提示词已复制到剪贴板",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "预览工作项",
@@ -94,7 +97,10 @@
     "archive": "归档工作项",
     "delete": "删除工作项",
     "promptCopied": "提示词已复制到剪贴板",
-    "shortLinkCopied": "短链接已复制"
+    "shortLinkCopied": "短链接已复制",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "明天",
@@ -499,7 +505,9 @@
     "labels": "标签",
     "noMember": "未设置",
     "pickMember": "选择…",
-    "noCandidates": "没有可选对象。"
+    "noCandidates": "没有可选对象。",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "关注",
@@ -606,7 +614,8 @@
       "runner": "运行器",
       "delivery": "接收方式",
       "context": "上下文",
-      "run": "运行"
+      "run": "运行",
+      "model": "Model"
     },
     "details": "详情",
     "groupRun": "运行",
@@ -650,7 +659,8 @@
     "attemptNumber": "第 {number} 次尝试",
     "attemptNotRecorded": "此次尝试没有记录步骤。",
     "contextTokens": "{size} Token",
-    "tokensSplit": "输入 {input} · 输出 {output}"
+    "tokensSplit": "输入 {input} · 输出 {output}",
+    "model": "Model"
   },
   "hiddenParents": "更多父工作项"
 }

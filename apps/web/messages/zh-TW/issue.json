@@ -40,7 +40,8 @@
     "groupCustom": "專案欄位",
     "groupSummary": "摘要",
     "empty": "空",
-    "openInNewTab": "在新標籤頁中開啟"
+    "openInNewTab": "在新標籤頁中開啟",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "預覽",
@@ -69,7 +70,9 @@
     "noInitiative": "無計畫",
     "noCycle": "無週期",
     "copyFailed": "無法複製到剪貼簿",
-    "promptCopied": "提示詞已複製到剪貼簿"
+    "promptCopied": "提示詞已複製到剪貼簿",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "預覽工作項目",
@@ -94,7 +97,10 @@
     "archive": "封存工作項目",
     "delete": "刪除工作項目",
     "promptCopied": "提示詞已複製到剪貼簿",
-    "shortLinkCopied": "短連結已複製"
+    "shortLinkCopied": "短連結已複製",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "明天",
@@ -499,7 +505,9 @@
     "labels": "標籤",
     "noMember": "未設定",
     "pickMember": "選擇…",
-    "noCandidates": "沒有可選擇的對象。"
+    "noCandidates": "沒有可選擇的對象。",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "關注",
@@ -606,7 +614,8 @@
       "runner": "執行器",
       "delivery": "接收方式",
       "context": "上下文",
-      "run": "執行"
+      "run": "執行",
+      "model": "Model"
     },
     "details": "詳細資訊",
     "groupRun": "執行",
@@ -650,7 +659,8 @@
     "attemptNumber": "第 {number} 次嘗試",
     "attemptNotRecorded": "此次嘗試沒有記錄步驟。",
     "contextTokens": "{size} Token",
-    "tokensSplit": "輸入 {input} · 輸出 {output}"
+    "tokensSplit": "輸入 {input} · 輸出 {output}",
+    "model": "Model"
   },
   "hiddenParents": "更多父工作項目"
 }

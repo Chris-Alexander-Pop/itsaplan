@@ -103,7 +103,8 @@
     "noInitiative": "無計畫",
     "noCycle": "無週期",
     "archive": "封存",
-    "clearSelection": "清除選擇"
+    "clearSelection": "清除選擇",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {

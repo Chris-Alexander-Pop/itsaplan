@@ -791,7 +791,10 @@
       "loadFailedHint": "请检查连接后重试。",
       "noMatch": "未找到代理",
       "noMatchHint": "请尝试其他搜索或更改筛选条件。"
-    }
+    },
+    "harnessModelHint": "The harness model this agent uses unless a dispatch picks another",
+    "harnessDefault": "Harness default",
+    "harnessModelsEmpty": "The runner has not published its models yet. You can still type a model id."
   },
   "members": {
     "roleSaved": "{name} 现在是{role}",
