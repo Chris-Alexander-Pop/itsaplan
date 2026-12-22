@@ -6,6 +6,7 @@ import auth from '../../messages/en/auth.json';
 import common from '../../messages/en/common.json';
 import cycles from '../../messages/en/cycles.json';
 import dashboards from '../../messages/en/dashboards.json';
+import devIntel from '../../messages/en/devIntel.json';
 import discussions from '../../messages/en/discussions.json';
 import display from '../../messages/en/display.json';
 import documents from '../../messages/en/documents.json';
@@ -67,6 +68,7 @@ const coreMessages = {
   members,
   cycles,
   dashboards,
+  devIntel,
   initiatives,
   notes,
   account,

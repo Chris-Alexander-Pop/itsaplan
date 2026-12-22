@@ -21,6 +21,16 @@ export const qk = {
   runningRuns: (projectRef: string | null) => ['runnerQueue', 'running', projectRef] as const,
   workingRuns: ['runnerQueue', 'working'] as const,
   issueAgentRuns: (issueId: number) => ['issueAgentRuns', issueId] as const,
+  issueBead: (issueId: number) => ['issueBead', issueId] as const,
+  devIntelReady: (workspaceId: number, params: unknown) =>
+    ['devIntel', workspaceId, 'ready', params] as const,
+  devIntelMomentum: (workspaceId: number, params: unknown) =>
+    ['devIntel', workspaceId, 'momentum', params] as const,
+  devIntelFlow: (workspaceId: number, params: unknown) =>
+    ['devIntel', workspaceId, 'flow', params] as const,
+  devIntelAgents: (workspaceId: number, params: unknown) =>
+    ['devIntel', workspaceId, 'agents', params] as const,
+  devIntel: (workspaceId: number) => ['devIntel', workspaceId] as const,
   runTrace: (runId: number) => ['runTrace', runId] as const,
   projects: ['projects'] as const,
   teams: ['teams'] as const,
