@@ -186,6 +186,15 @@ describe('dev_intel schema', () => {
     expect(afterDelete).toBeGreaterThan(afterUpdate);
   });
 
+  it('advances the dev-intel workspace revision when an upstream issue changes', async () => {
+    const fixture = await makeFixture();
+    const before = await revOf(fixture.workspaceId);
+
+    await sql`UPDATE issue SET title = 'Renamed bead' WHERE id = ${fixture.issueId}`;
+
+    expect(await revOf(fixture.workspaceId)).toBeGreaterThan(before);
+  });
+
   it('rejects an invalid bead priority and sync mode', async () => {
     const fixture = await makeFixture();
     await expect(
