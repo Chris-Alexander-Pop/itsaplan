@@ -33,6 +33,7 @@ import NewIssueBody from './NewIssueBody';
 import AssigneeSelect from '@/components/common/fields/AssigneeSelect';
 import DatePill from '@/components/common/fields/DatePill';
 import DelegateSelect from '@/components/common/fields/DelegateSelect';
+import DelegateModelSelect from '@/components/common/fields/DelegateModelSelect';
 import LabelsSelect from '@/components/common/fields/LabelsSelect';
 import PrioritySelect from '@/components/common/fields/PrioritySelect';
 import StatusSelect from '@/components/common/fields/StatusSelect';
@@ -100,6 +101,7 @@ export default function NewIssueModal({
   const [delegateUserId, setDelegateUserId] = useState<string | null>(
     initial.delegateUserId ?? null,
   );
+  const [delegateModel, setDelegateModel] = useState<string | null | undefined>(undefined);
   const [priority, setPriority] = useState(initial.priority ?? '');
   const [estimatePoints, setEstimatePoints] = useState<number | null>(null);
   const [estimateMinutes, setEstimateMinutes] = useState<number | null>(null);
@@ -256,6 +258,7 @@ export default function NewIssueModal({
           cycleId: cycle?.id ?? null,
           assigneeUserId,
           delegateUserId,
+          ...(delegateUserId && delegateModel !== undefined ? { delegateModel } : {}),
           priority: priority || null,
           estimatePoints,
           estimateMinutes,
@@ -416,8 +419,24 @@ export default function NewIssueModal({
             <DelegateSelect
               assignees={project.assignees}
               value={delegateUserId}
-              onChange={setDelegateUserId}
+              onChange={(userId) => {
+                setDelegateUserId(userId);
+                setDelegateModel(undefined);
+              }}
               placeholder={tFields('delegate')}
+            />
+          )}
+
+          {delegateUserId && (
+            <DelegateModelSelect
+              assignees={project.assignees}
+              delegateUserId={delegateUserId}
+              value={
+                delegateModel !== undefined
+                  ? delegateModel
+                  : (project.assignees.find((a) => a.userId === delegateUserId)?.model ?? null)
+              }
+              onChange={setDelegateModel}
             />
           )}
 

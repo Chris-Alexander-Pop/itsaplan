@@ -49,6 +49,7 @@ import { useDueDatePresetLabel } from './useDueDatePresetLabel';
 import { buildIssuePrompt } from '../utils/issuePrompt';
 import { writeClipboardText } from '../utils/clipboard';
 import { delegatableAgents } from '../utils/delegates';
+import { harnessModelChoices } from '@/features/ai-chat/utils/agentModelLabel';
 import { assignableMembers } from '@/utils/project';
 import { projectOfIssue } from '@/utils/mergedProjects';
 
@@ -248,6 +249,38 @@ export function useIssueCommands(
           ],
         },
       });
+      const delegated = agents.find((a) => a.userId === issue.delegateUserId);
+      if (delegated) {
+        const models = harnessModelChoices(
+          delegated.harnessModels,
+          delegated.model,
+          issue.delegateModel,
+        );
+        items.push({
+          id: 'issue.delegate-model',
+          label: t('delegateModel'),
+          icon: <Bot />,
+          keywords: 'model harness',
+          submenu: {
+            heading: t('delegateModel'),
+            placeholder: t('delegateModelPlaceholder'),
+            items: [
+              {
+                id: 'issue.delegate-model.default',
+                label: t('harnessDefault'),
+                checked: issue.delegateModel == null,
+                run: () => patch({ delegateModel: null }),
+              },
+              ...models.map((model) => ({
+                id: `issue.delegate-model.${model}`,
+                label: model,
+                checked: issue.delegateModel === model,
+                run: () => patch({ delegateModel: model }),
+              })),
+            ],
+          },
+        });
+      }
     }
 
     items.push({

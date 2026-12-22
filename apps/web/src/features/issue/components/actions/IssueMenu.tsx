@@ -39,6 +39,7 @@ import { DeleteIssueDialog } from './DeleteIssueDialog';
 import { buildIssueBranchName, buildIssuePrompt } from '../../utils/issuePrompt';
 import { writeClipboardText } from '../../utils/clipboard';
 import { delegatableAgents } from '../../utils/delegates';
+import { harnessModelChoices } from '@/features/ai-chat/utils/agentModelLabel';
 import { assignableMembers } from '@/utils/project';
 import { useSession } from '@/lib/auth-client';
 import { calendarSystem, toDateStr } from '@/utils/dates';
@@ -253,6 +254,40 @@ export default function IssueMenu({
                 </ContextMenuSubContent>
               </ContextMenuSub>
             )}
+
+            {issue.delegateUserId &&
+              (() => {
+                const delegated = agents.find((a) => a.userId === issue.delegateUserId);
+                if (!delegated) return null;
+                const models = harnessModelChoices(
+                  delegated.harnessModels,
+                  delegated.model,
+                  issue.delegateModel,
+                );
+                return (
+                  <ContextMenuSub>
+                    <ContextMenuSubTrigger>
+                      <Bot />
+                      {t('delegateModel')}
+                    </ContextMenuSubTrigger>
+                    <ContextMenuSubContent className="w-56">
+                      <ContextMenuItem onSelect={() => patch({ delegateModel: null })}>
+                        <span className="flex-1">{t('harnessDefault')}</span>
+                        <SelectedCheck selected={issue.delegateModel == null} />
+                      </ContextMenuItem>
+                      {models.map((model) => (
+                        <ContextMenuItem
+                          key={model}
+                          onSelect={() => patch({ delegateModel: model })}
+                        >
+                          <span className="flex-1 truncate font-mono text-xs">{model}</span>
+                          <SelectedCheck selected={issue.delegateModel === model} />
+                        </ContextMenuItem>
+                      ))}
+                    </ContextMenuSubContent>
+                  </ContextMenuSub>
+                );
+              })()}
 
             {project.project.initiativesEnabled &&
               (issue.initiative ? (

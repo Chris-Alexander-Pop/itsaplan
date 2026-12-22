@@ -75,5 +75,10 @@ function BuiltinValue({ column, issue, maps }: { column: TableColumn; issue: Iss
     return <TableBuiltinCell column={column} issue={issue} maps={maps} />;
   }
   const personId = column === 'assignee' ? issue.assigneeUserId : issue.delegateUserId;
-  return <PersonValue person={personId != null ? maps.assigneeById.get(personId) : undefined} />;
+  return (
+    <PersonValue
+      person={personId != null ? maps.assigneeById.get(personId) : undefined}
+      detail={column === 'delegate' ? issue.delegateModel : null}
+    />
+  );
 }

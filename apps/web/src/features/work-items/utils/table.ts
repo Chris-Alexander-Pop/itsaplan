@@ -26,7 +26,7 @@ export const COLUMN_META: Record<TableColumn, { width: string }> = {
   priority: { width: '88px' },
   type: { width: '120px' },
   assignee: { width: '88px' },
-  delegate: { width: '88px' },
+  delegate: { width: 'minmax(88px,160px)' },
   initiative: { width: 'minmax(140px,220px)' },
   cycle: { width: 'minmax(120px,180px)' },
   labels: { width: 'minmax(120px,220px)' },

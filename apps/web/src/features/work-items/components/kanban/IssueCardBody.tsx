@@ -228,12 +228,19 @@ export const IssueCardBody = memo(function IssueCardBody({
               overlap; the ring in the card color keeps them separated. */}
           <div className="flex items-center -space-x-1.5">
             {has('delegate') && delegate && (
-              <DelegateAvatar
-                name={delegate.name}
-                image={delegate.image}
-                working={delegateWorking}
-                className="ring-2 ring-[var(--kanban-card)]"
-              />
+              <span className="flex items-center gap-1" title={issue.delegateModel ?? undefined}>
+                <DelegateAvatar
+                  name={delegate.name}
+                  image={delegate.image}
+                  working={delegateWorking}
+                  className="ring-2 ring-[var(--kanban-card)]"
+                />
+                {issue.delegateModel && (
+                  <span className="max-w-20 truncate text-[10px] text-muted-foreground">
+                    {issue.delegateModel}
+                  </span>
+                )}
+              </span>
             )}
             {has('assignee') && assignee && (
               <AssigneeAvatar

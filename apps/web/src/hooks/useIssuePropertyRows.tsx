@@ -22,6 +22,7 @@ import { parseDate } from '@/utils/dates';
 import { fieldSaveKey, hasFieldValue } from '@/utils/fieldValues';
 import { assignableMembers } from '@/utils/project';
 import DelegateSelect from '@/components/common/fields/DelegateSelect';
+import DelegateModelSelect from '@/components/common/fields/DelegateModelSelect';
 import InitiativeSelect from '@/components/common/fields/InitiativeSelect';
 import CycleSelect from '@/components/common/fields/CycleSelect';
 import CycleHistoryBadge from '@/components/common/fields/CycleHistoryBadge';
@@ -186,6 +187,21 @@ export function useIssuePropertyRows({
             />
           ),
         },
+        hasAgents &&
+          issue.delegateUserId != null && {
+            key: 'delegateModel',
+            label: t('delegateModel'),
+            kind: 'pill',
+            node: (
+              <DelegateModelSelect
+                assignees={project.assignees}
+                delegateUserId={issue.delegateUserId}
+                value={issue.delegateModel}
+                onChange={(model) => onPatch({ delegateModel: model })}
+                readOnly={readOnly}
+              />
+            ),
+          },
         watchers != null && {
           key: 'watching',
           label: t('watching'),

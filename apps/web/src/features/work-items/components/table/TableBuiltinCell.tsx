@@ -95,9 +95,14 @@ export function TableBuiltinCell({
       const delegate =
         issue.delegateUserId != null ? maps.assigneeById.get(issue.delegateUserId) : undefined;
       return (
-        <div className="flex">
+        <div className="flex min-w-0 items-center gap-1.5">
           {delegate ? (
-            <DelegateAvatar name={delegate.name} image={delegate.image} working={delegateWorking} />
+            <>
+              <DelegateAvatar name={delegate.name} image={delegate.image} working={delegateWorking} />
+              {issue.delegateModel && (
+                <span className="truncate text-xs text-muted-foreground">{issue.delegateModel}</span>
+              )}
+            </>
           ) : (
             DASH
           )}

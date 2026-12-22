@@ -24,7 +24,13 @@ import { colorDot } from '@/components/common/fields/colorDot';
 import { PRIORITY_FIELDS } from '@/components/common/fields/priorityFields';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
+import {
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+} from '@/components/ui/dropdown-menu';
+import { harnessModelChoices } from '@/features/ai-chat/utils/agentModelLabel';
 import StateIcon from '@/components/common/StateIcon';
 import AgentIcon from '@/components/common/agent-chat/AgentIcon';
 import { useSelection } from '../../context/useSelection';
@@ -138,15 +144,44 @@ export function BulkActionBar({ project }: { project: ProjectDetail }) {
                     <CircleDashed />
                     <span className="flex-1">{t('noDelegate')}</span>
                   </DropdownMenuItem>
-                  {agents.map((a) => (
-                    <DropdownMenuItem
-                      key={a.userId}
-                      onSelect={() => void bulk.patch(ids, { delegateUserId: a.userId })}
-                    >
-                      <AgentIcon image={a.image} />
-                      <span className="flex-1 truncate">{a.name}</span>
-                    </DropdownMenuItem>
-                  ))}
+                  {agents.map((a) => {
+                    const models = harnessModelChoices(a.harnessModels, a.model);
+                    return (
+                      <DropdownMenuSub key={a.userId}>
+                        <DropdownMenuSubTrigger>
+                          <AgentIcon image={a.image} />
+                          <span className="flex-1 truncate">{a.name}</span>
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="w-56">
+                          <DropdownMenuItem
+                            onSelect={() => void bulk.patch(ids, { delegateUserId: a.userId })}
+                          >
+                            <span className="flex-1 truncate">{a.model ?? t('harnessDefault')}</span>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onSelect={() =>
+                              void bulk.patch(ids, { delegateUserId: a.userId, delegateModel: null })
+                            }
+                          >
+                            <span className="flex-1 truncate">{t('harnessDefault')}</span>
+                          </DropdownMenuItem>
+                          {models.map((model) => (
+                            <DropdownMenuItem
+                              key={model}
+                              onSelect={() =>
+                                void bulk.patch(ids, {
+                                  delegateUserId: a.userId,
+                                  delegateModel: model,
+                                })
+                              }
+                            >
+                              <span className="flex-1 truncate font-mono text-xs">{model}</span>
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    );
+                  })}
                 </BarMenu>
               )}
 

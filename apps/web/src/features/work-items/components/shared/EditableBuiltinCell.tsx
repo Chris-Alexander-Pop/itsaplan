@@ -10,6 +10,7 @@ import StatusSelect from '@/components/common/fields/StatusSelect';
 import TypeSelect from '@/components/common/fields/TypeSelect';
 import CycleSelect from '@/components/common/fields/CycleSelect';
 import DelegateSelect from '@/components/common/fields/DelegateSelect';
+import DelegateModelSelect from '@/components/common/fields/DelegateModelSelect';
 import InitiativeSelect from '@/components/common/fields/InitiativeSelect';
 import { type TableColumn } from '../../utils/table';
 import { CellButton } from './CellButton';
@@ -84,12 +85,22 @@ function builtinEditor(
       );
     case 'delegate':
       return (
-        <DelegateSelect
-          assignees={project.assignees}
-          value={issue.delegateUserId}
-          onChange={(userId) => onPatch({ delegateUserId: userId })}
-          trigger={trigger}
-        />
+        <div className="flex min-w-0 flex-col gap-1">
+          <DelegateSelect
+            assignees={project.assignees}
+            value={issue.delegateUserId}
+            onChange={(userId) => onPatch({ delegateUserId: userId })}
+            trigger={trigger}
+          />
+          {issue.delegateUserId && (
+            <DelegateModelSelect
+              assignees={project.assignees}
+              delegateUserId={issue.delegateUserId}
+              value={issue.delegateModel}
+              onChange={(model) => onPatch({ delegateModel: model })}
+            />
+          )}
+        </div>
       );
     case 'labels':
       return (
