@@ -1,10 +1,10 @@
 #!/usr/bin/env bun
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { connect } from 'node:net';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as p from '@clack/prompts';
-import { EnvFile } from './env-file.ts';
+import { EnvFile, getEnv } from './env-file.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const file = (name: string) => join(root, name);
@@ -17,12 +17,36 @@ const answer = <T>(value: T | typeof p.CANCEL_SYMBOL): T => {
   return value as T;
 };
 
+// Bun loads .env into process.env at startup. Compose prefers that process
+// environment over the file, so a later POSTGRES_PORT change would otherwise
+// keep the port Bun saw when setup started.
+const composeKeys = [
+  'POSTGRES_USER',
+  'POSTGRES_PASSWORD',
+  'POSTGRES_DB',
+  'POSTGRES_PORT',
+  'S3_ACCESS_KEY_ID',
+  'S3_SECRET_ACCESS_KEY',
+  'S3_BUCKET',
+];
+
+const spawnEnv = () => {
+  const next = { ...process.env };
+  if (!existsSync(file('.env'))) return next;
+  const text = readFileSync(file('.env'), 'utf8');
+  for (const key of composeKeys) {
+    const value = getEnv(text, key);
+    if (value) next[key] = value;
+  }
+  return next;
+};
+
 // Output is captured rather than inherited: docker and drizzle write while a spinner
 // is running, and only a failure is worth showing.
 const exec = async (...cmd: string[]) => {
   // env explicitly: Bun.spawn otherwise hands the child the environment this process
   // started with, and a variable set here would not reach it.
-  const proc = Bun.spawn(cmd, { cwd: root, env: process.env, stdout: 'pipe', stderr: 'pipe' });
+  const proc = Bun.spawn(cmd, { cwd: root, env: spawnEnv(), stdout: 'pipe', stderr: 'pipe' });
   const [code, stdout, stderr] = await Promise.all([
     proc.exited,
     new Response(proc.stdout).text(),
