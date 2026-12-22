@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useShell } from '@/context/shellContext';
@@ -6,6 +6,7 @@ import { useAgentCreateTeams } from '@/hooks/useAgentCreateTeams';
 import { useChatAgents } from '@/hooks/useChatAgents';
 import { Button } from '@/components/ui/button';
 import { HOME_ASK_CARD } from '../utils/homeAskCard';
+import { ChatModelPicker } from '@/features/ai-chat/components/shared/ChatModelPicker';
 import HomeAgentPicker from './HomeAgentPicker';
 import HomeAskEmpty from './HomeAskEmpty';
 
@@ -21,8 +22,17 @@ export default function HomeAsk() {
   const teams = useAgentCreateTeams();
   const [agentId, setAgentId] = useState<number | null>(null);
   const [prompt, setPrompt] = useState('');
+  const [model, setModel] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const agent = agents.find((one) => one.id === agentId) ?? agents[0] ?? null;
+  const pickedAgentId = agent?.id ?? null;
+  const agentDefault = agent?.model ?? null;
+
+  // A different agent has its own catalog and default. Keep a choice only while
+  // the same agent stays selected, including when its published list refreshes.
+  useEffect(() => {
+    setModel(agentDefault);
+  }, [pickedAgentId, agentDefault]);
 
   if (!canChat || agentsPanelOpen || !loaded) return null;
   const create = onCreateAgent && teams.length > 0 ? onCreateAgent : null;
@@ -31,7 +41,11 @@ export default function HomeAsk() {
   const text = prompt.trim();
   const send = () => {
     if (!text) return;
-    onChatWithAgent(agent.id, { prompt: text, fullscreen: true });
+    onChatWithAgent(agent.id, {
+      prompt: text,
+      fullscreen: true,
+      ...(agent.kind === 'external' ? { model } : {}),
+    });
     setPrompt('');
   };
 
@@ -61,6 +75,7 @@ export default function HomeAsk() {
             onSelect={setAgentId}
             onCreateAgent={create}
           />
+          <ChatModelPicker agent={agent} value={model} onChange={setModel} variant="pill" />
           <Button
             type="submit"
             size="icon-sm"

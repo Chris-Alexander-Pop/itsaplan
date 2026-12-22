@@ -312,7 +312,11 @@ export default function Shell({
     newIssueDefaults: filterDefaults,
     noProjects,
     onChatWithAgent: (agentId, open) => {
-      setChatRequest({ agentId, prompt: open?.prompt ?? null });
+      setChatRequest({
+        agentId,
+        prompt: open?.prompt ?? null,
+        ...(open && 'model' in open ? { model: open.model ?? null } : {}),
+      });
       sidePanel.show('chat');
       if (open?.fullscreen && !sidePanel.fullscreen) sidePanel.toggleFullscreen();
     },

@@ -35,7 +35,7 @@ function updateToolPart(
 export type ChatStatus = 'ready' | 'queued' | 'streaming';
 
 // A message typed while the agent was answering, waiting for its turn.
-export type PendingMessage = { id: string; text: string };
+export type PendingMessage = { id: string; text: string; model?: string | null };
 
 // Drives one conversation with an agent. Sends a prompt, streams the response over
 // SSE, and exposes the running transcript, the stream status, and the tool the agent
@@ -83,7 +83,7 @@ export function useAgentChat(projectKey: string | null, agentId: number, externa
   const stopRef = useRef<AbortController | null>(null);
 
   const runTurn = useCallback(
-    async (text: string) => {
+    async (text: string, model?: string | null) => {
       if (runningRef.current) return;
       runningRef.current = true;
       setRunning(true);
@@ -113,7 +113,7 @@ export function useAgentChat(projectKey: string | null, agentId: number, externa
         for await (const event of stream(
           projectKey,
           agentId,
-          { prompt: text, threadId: threadRef.current },
+          { prompt: text, threadId: threadRef.current, ...(model !== undefined ? { model } : {}) },
           stopper.signal,
         )) {
           switch (event.type) {
@@ -205,15 +205,15 @@ export function useAgentChat(projectKey: string | null, agentId: number, externa
   );
 
   const send = useCallback(
-    (prompt: string) => {
+    (prompt: string, model?: string | null) => {
       const text = prompt.trim();
       if (!text) return;
       setQueuePaused(false);
       if (runningRef.current || pending.length > 0) {
-        setPending((queue) => [...queue, { id: uuid(), text }]);
+        setPending((queue) => [...queue, { id: uuid(), text, model }]);
         return;
       }
-      void runTurn(text);
+      void runTurn(text, model);
     },
     [pending, runTurn],
   );
@@ -233,7 +233,7 @@ export function useAgentChat(projectKey: string | null, agentId: number, externa
     if (queuePaused || running || runningRef.current || pending.length === 0) return;
     const [next] = pending;
     setPending((queue) => queue.filter((message) => message.id !== next.id));
-    void runTurn(next.text);
+    void runTurn(next.text, next.model);
   }, [queuePaused, running, pending, runTurn]);
 
   // Restores a past conversation: shows its transcript and continues its thread.

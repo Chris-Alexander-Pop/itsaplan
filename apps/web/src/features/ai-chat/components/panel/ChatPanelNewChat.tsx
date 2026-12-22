@@ -70,7 +70,11 @@ export function ChatPanelNewChat({
                           <span className="block truncate text-sm font-medium">{agent.name}</span>
                           <span className="block truncate text-xs text-muted-foreground">
                             {agent.kind === 'external' ? (
-                              <AgentRunnerStatus agent={agent} compact />
+                              agent.model ? (
+                                agent.model
+                              ) : (
+                                <AgentRunnerStatus agent={agent} compact />
+                              )
                             ) : (
                               agentModelLabel(agent, providerLabel, t('noModel'))
                             )}

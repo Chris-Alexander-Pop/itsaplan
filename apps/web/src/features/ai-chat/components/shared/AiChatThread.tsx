@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '@/lib/api/core/client';
 import type { ChatAgent } from '@/lib/api/endpoints/agents';
@@ -9,6 +9,7 @@ import { useAgentThreadMessagesQuery } from '@/services/aiAgents.service';
 import { qk } from '@/services/queryKeys';
 import { AgentChatPanel } from '@/components/common/agent-chat/AgentChatPanel';
 import { AiChatThreadSkeleton } from './AiChatThreadSkeleton';
+import { ChatModelPicker } from './ChatModelPicker';
 
 // The transcript and composer for one conversation with an agent. The chat session
 // lives here, so it survives the panel being closed (it is hidden, not unmounted) and
@@ -21,6 +22,7 @@ export function AiChatThread({
   agent,
   threadId,
   prompt,
+  initialModel,
   onPromptSent,
   onThreadCreated,
   onThreadMissing,
@@ -34,6 +36,8 @@ export function AiChatThread({
   threadId: string | null;
   // A question to send as soon as the conversation is up, reported back once sent.
   prompt: string | null;
+  // Model chosen before this conversation opened, such as on the home page.
+  initialModel?: string | null;
   onPromptSent: () => void;
   onThreadCreated: (threadId: string) => void;
   // The conversation to show is not there: it was deleted on another device.
@@ -60,6 +64,13 @@ export function AiChatThread({
     loadThread,
     prependHistory,
   } = useAgentChat(projectKey, agent.id, agent.kind === 'external');
+  const [model, setModel] = useState<string | null>(
+    initialModel !== undefined ? initialModel : (agent.model ?? null),
+  );
+  const sendTurn = useCallback(
+    (text: string) => send(text, agent.kind === 'external' ? model : undefined),
+    [send, agent.kind, model],
+  );
   const messagesQuery = useAgentThreadMessagesQuery(projectKey, agent.id, threadId);
   const qc = useQueryClient();
 
@@ -80,9 +91,9 @@ export function AiChatThread({
   useEffect(() => {
     if (!prompt || sentPrompt.current === prompt) return;
     sentPrompt.current = prompt;
-    send(prompt);
+    sendTurn(prompt);
     onPromptSent();
-  }, [prompt, send, onPromptSent]);
+  }, [prompt, sendTurn, onPromptSent]);
 
   // How many transcript pages of the active thread are already in the conversation.
   // Page 0 counts as merged from the start: for a restored thread it is what
@@ -142,11 +153,21 @@ export function AiChatThread({
       status={status}
       activeTool={activeTool}
       pending={pending}
-      onSend={send}
+      onSend={sendTurn}
       onStop={stop}
       onRemovePending={removePending}
       empty={empty}
-      composerStart={composerStart}
+      composerStart={
+        <>
+          {composerStart}
+          <ChatModelPicker
+            agent={agent}
+            value={model}
+            onChange={setModel}
+            disabled={status !== 'ready'}
+          />
+        </>
+      }
       composerEnd={composerEnd}
       hasEarlierMessages={messagesQuery.hasNextPage}
       isLoadingEarlier={messagesQuery.isFetchingNextPage}

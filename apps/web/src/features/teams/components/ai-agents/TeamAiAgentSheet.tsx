@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { AgentChatPanel } from '@/components/common/agent-chat/AgentChatPanel';
 import AgentTile from '@/components/common/agent-chat/AgentTile';
 import { useAgentChat } from '@/hooks/useAgentChat';
+import { ChatModelPicker } from '@/features/ai-chat/components/shared/ChatModelPicker';
 import { useAgentSection } from '../../context/agentSection';
 import { AgentSheetForm } from './AgentSheetForm';
 import { useTranslations } from 'next-intl';
@@ -70,13 +71,15 @@ function SheetBody({ initialAgent }: { initialAgent: AiAgent | null }) {
   const agents = useAiAgentsQuery(teamId).data ?? [];
   const created = createdAgent && (agents.find((a) => a.id === createdAgent.id) ?? createdAgent);
 
-  const agent = initialAgent ?? created;
+  const listed = initialAgent ?? created;
+  const agent = listed ? (agents.find((one) => one.id === listed.id) ?? listed) : null;
   // A chat is held inside a project, so it runs in the first project the agent works
   // in. An agent attached to none has nothing to chat in.
   const chatProject = agent?.projects[0] ?? null;
   // Held here so the transcript and thread survive re-renders. No agent yet during
   // create → id 0; the chat is only reachable once the agent exists.
   const chat = useAgentChat(chatProject?.ref ?? '', agent?.id ?? 0, agent?.kind === 'external');
+  const [chatModel, setChatModel] = useState<string | null>(agent?.model ?? null);
 
   // The form and the test chat always sit side by side, so the sheet keeps its shape
   // from create through edit. There is nothing to chat in until the agent exists and
@@ -135,7 +138,19 @@ function SheetBody({ initialAgent }: { initialAgent: AiAgent | null }) {
               status={chat.status}
               activeTool={chat.activeTool}
               pending={chat.pending}
-              onSend={chat.send}
+              onSend={(prompt) =>
+                chat.send(prompt, agent?.kind === 'external' ? chatModel : undefined)
+              }
+              composerStart={
+                agent ? (
+                  <ChatModelPicker
+                    agent={agent}
+                    value={chatModel}
+                    onChange={setChatModel}
+                    disabled={chat.status !== 'ready'}
+                  />
+                ) : null
+              }
               onStop={chat.stop}
               onRemovePending={chat.removePending}
               onReset={chat.newChat}

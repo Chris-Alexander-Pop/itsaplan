@@ -54,7 +54,7 @@ export const ChatPanelBody = memo(function ChatPanelBody({
   // until they are there.
   useEffect(() => {
     if (chatRequest == null || agentsQuery.isLoading) return;
-    newChat(chatRequest.agentId, chatRequest.prompt);
+    newChat(chatRequest.agentId, chatRequest.prompt, chatRequest.model);
     onChatRequestHandled();
     // Once per request: newChat changes with every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps

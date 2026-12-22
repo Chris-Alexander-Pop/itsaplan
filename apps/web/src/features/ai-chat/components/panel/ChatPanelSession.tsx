@@ -71,6 +71,7 @@ export function ChatPanelSession({
         agent={agent}
         threadId={session.threadId}
         prompt={session.prompt}
+        initialModel={session.model}
         onPromptSent={handlePromptSent}
         onThreadCreated={handleThreadCreated}
         onThreadMissing={onThreadMissing}

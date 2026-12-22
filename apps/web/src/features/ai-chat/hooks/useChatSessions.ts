@@ -17,6 +17,9 @@ export type ChatSession = {
   threadId: string | null;
   title: string | null;
   prompt: string | null;
+  // The model the home page picked for the first message. Undefined leaves the
+  // agent's own default.
+  model?: string | null;
   running: boolean;
   hasMessages: boolean;
   shownAt: number;
@@ -38,12 +41,14 @@ const newSession = (
   threadId: string | null = null,
   title: string | null = null,
   prompt: string | null = null,
+  model?: string | null,
 ): ChatSession => ({
   id: uuid(),
   agentId,
   threadId,
   title,
   prompt,
+  model,
   running: false,
   hasMessages: threadId !== null,
   shownAt: Date.now(),
@@ -80,10 +85,15 @@ function withSession({ sessions }: Chats, session: ChatSession): Chats {
 }
 
 // A chat nothing was said in is the new chat, whichever agent it was with.
-function withNewChat(chats: Chats, agentId: number, prompt: string | null): Chats {
+function withNewChat(
+  chats: Chats,
+  agentId: number,
+  prompt: string | null,
+  model?: string | null,
+): Chats {
   const blank = chats.sessions.find(isBlank);
-  if (!blank) return withSession(chats, newSession(agentId, null, null, prompt));
-  return withShown(withChange(chats, blank.id, { agentId, prompt }), blank.id);
+  if (!blank) return withSession(chats, newSession(agentId, null, null, prompt, model));
+  return withShown(withChange(chats, blank.id, { agentId, prompt, model }), blank.id);
 }
 
 function readChats(projectKey: string | null): Chats {
@@ -139,17 +149,18 @@ export function useChatSessions(projectKey: string | null, agentIds: number[]) {
     prev: Chats,
     asked = activeOf(prev)?.agentId,
     prompt: string | null = null,
+    model?: string | null,
   ): Chats => {
     const picked = asked != null && agentIds.includes(asked) ? asked : firstAgentId;
-    return picked == null ? prev : withNewChat(prev, picked, prompt);
+    return picked == null ? prev : withNewChat(prev, picked, prompt, model);
   };
 
   return {
     sessions,
     active,
     show: (id: string) => setChats((prev) => withShown(prev, id)),
-    newChat: (asked?: number, prompt: string | null = null) =>
-      setChats((prev) => started(prev, asked, prompt)),
+    newChat: (asked?: number, prompt: string | null = null, model?: string | null) =>
+      setChats((prev) => started(prev, asked, prompt, model)),
     // Opens a past conversation: one that is held already is shown as it is.
     openThread: (thread: AiChatThread) =>
       setChats((prev) => {
