@@ -9,6 +9,7 @@ import IssueLink from '@/components/common/IssueLink';
 import IssueSavedNote from '@/components/common/IssueSavedNote';
 import IssueBreadcrumbProject from '@/components/layout/IssueBreadcrumbProject';
 import IssueBreadcrumbHidden from '@/components/layout/IssueBreadcrumbHidden';
+import BeadsBadge from '@/components/dev-intel/BeadsBadge';
 
 // The header title of an issue: project › issue identifier, with the identifiers of the issues
 // above it in between when the issue is a subtask. Their titles open as tooltips, so a subtask's
@@ -77,6 +78,7 @@ export default function IssueBreadcrumb({
           </Fragment>
         ))}
       <span className="shrink-0 font-medium">{identifier ?? '…'}</span>
+      {issueId != null && <BeadsBadge issueId={issueId} />}
       {issueId != null && <IssueSavedNote issueId={issueId} className="ms-1 shrink-0" />}
     </span>
   );
