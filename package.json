@@ -38,7 +38,8 @@
     "prepare": "lefthook install || true",
     "beads:init": "bun packages/beads-bridge/src/cli.ts init",
     "beads:sync": "bun packages/beads-bridge/src/cli.ts sync",
-    "beads:daemon": "bun packages/beads-bridge/src/cli.ts daemon"
+    "beads:daemon": "bun packages/beads-bridge/src/cli.ts daemon",
+    "beads:status": "bun packages/beads-bridge/src/cli.ts status"
   },
   "workspaces": [
     "apps/*",

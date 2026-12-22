@@ -17,7 +17,26 @@ export type BindingResponse = {
   lastSyncStatus: string;
   lastSyncError: string | null;
   lastBeadsSyncAt: string | null;
+  lastGitCursor: Record<string, unknown>;
+  lastCommitScannedAt: string | null;
 };
+
+export type TelemetryEvent = {
+  eventType: string;
+  externalKey: string;
+  occurredAt: string;
+  summary?: string | null;
+  branch?: string | null;
+  filesChanged?: number | null;
+  insertions?: number | null;
+  deletions?: number | null;
+  beadId?: string | null;
+  actorKind?: 'human' | 'agent' | 'system';
+  actorName?: string | null;
+  payload?: Record<string, unknown>;
+};
+
+export type MemoryPayload = { key: string; content: string };
 
 export type PushResult = {
   beadId: string;
@@ -118,10 +137,21 @@ export class PlanApi {
     return this.request(`/beads/bindings/${bindingId}`);
   }
 
-  push(bindingId: number, beads: unknown[]): Promise<PushResult[]> {
+  push(bindingId: number, beads: unknown[], memories?: MemoryPayload[]): Promise<PushResult[]> {
     return this.request(`/beads/sync/${bindingId}/push`, {
       method: 'POST',
-      body: JSON.stringify({ beads }),
+      body: JSON.stringify(memories ? { beads, memories } : { beads }),
+    });
+  }
+
+  telemetry(
+    bindingId: number,
+    events: TelemetryEvent[],
+    lastGitCursor?: Record<string, unknown>,
+  ): Promise<{ inserted: number; skipped: number }> {
+    return this.request(`/beads/telemetry/${bindingId}`, {
+      method: 'POST',
+      body: JSON.stringify({ events, ...(lastGitCursor ? { lastGitCursor } : {}) }),
     });
   }
 

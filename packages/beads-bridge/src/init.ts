@@ -4,6 +4,7 @@ import { PlanApi, type FetchLike } from './api';
 import { ensureBeadsRepo } from './bd';
 import { apiKeyOf, loadConfig, saveConfig, upsertStoredBinding } from './config';
 import { displayNameOf, gitRoot, repoKeyOf } from './git';
+import { syncRepo } from './sync';
 
 export type InitOptions = {
   cwd?: string;
@@ -41,5 +42,6 @@ export async function initRepo(opts: InitOptions) {
     ),
   );
   upsertAgentsContract(repoPath);
+  await syncRepo({ cwd: repoPath, fetchImpl: opts.fetchImpl, force: true });
   return binding;
 }

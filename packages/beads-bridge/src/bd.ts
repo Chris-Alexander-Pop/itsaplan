@@ -237,3 +237,15 @@ export function addDep(repoPath: string, fromId: string, toId: string, type: str
 export function removeDep(repoPath: string, fromId: string, toId: string): void {
   runBd(repoPath, ['dep', 'remove', fromId, toId], { allowFail: true });
 }
+
+export type LocalMemory = { key: string; content: string };
+
+export function readMemories(repoPath: string): LocalMemory[] {
+  const result = runBd(repoPath, ['memories', '--json'], { allowFail: true });
+  if (result.status !== 0) return [];
+  const parsed = parseJson<Record<string, string>>(result.stdout, {});
+  return Object.entries(parsed)
+    .filter(([key]) => key !== 'schema_version')
+    .map(([key, content]) => ({ key, content: String(content ?? '') }))
+    .sort((left, right) => left.key.localeCompare(right.key));
+}

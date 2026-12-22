@@ -6,6 +6,7 @@ import {
   doltPush,
   readBeads,
   readDoltHead,
+  readMemories,
   removeDep,
   updateBead,
   type LocalBead,
@@ -19,12 +20,14 @@ import {
   planStateToBeadsStatus,
   remoteMappedHash,
 } from './mapping';
+import { scanGitTelemetry } from './scan';
 import { bindingState, loadState, writeBindingState, type BindingState } from './state';
 
 export type SyncOptions = {
   cwd?: string;
   fetchImpl?: FetchLike;
   force?: boolean;
+  direction?: 'both' | 'pull' | 'push';
 };
 
 function toPushBead(bead: LocalBead) {
@@ -143,24 +146,41 @@ export async function syncRepo(opts: SyncOptions = {}) {
     doltPull(repoPath);
     const liveHead = readDoltHead(repoPath);
     const liveRev = await api.boardRev(stored.projectId);
+    const direction = opts.direction ?? 'both';
     if (
+      direction === 'both' &&
       !opts.force &&
       local.lastDoltHead &&
       local.lastDoltHead === liveHead &&
       local.lastBoardRev === liveRev
     ) {
+      await scanGitTelemetry({ cwd: repoPath, fetchImpl: opts.fetchImpl });
       return { skipped: true, bindingId: stored.bindingId };
     }
 
     let beads = readBeads(repoPath);
-    let results = await api.push(stored.bindingId, beads.map(toPushBead));
-    const wroteRefs = await writeExternalRefs(repoPath, stored.projectKey, beads, results);
-    if (wroteRefs) {
-      beads = readBeads(repoPath);
-      results = await api.push(stored.bindingId, beads.map(toPushBead));
+    let results: Awaited<ReturnType<PlanApi['push']>> = [];
+    if (direction !== 'pull') {
+      const memories = readMemories(repoPath);
+      results = await api.push(stored.bindingId, beads.map(toPushBead), memories);
+      const wroteRefs = await writeExternalRefs(repoPath, stored.projectKey, beads, results);
+      if (wroteRefs) {
+        beads = readBeads(repoPath);
+        results = await api.push(stored.bindingId, beads.map(toPushBead), memories);
+      }
     }
 
-    const pull = await api.pull(stored.bindingId, local.lastBoardRev);
+    const pull =
+      direction === 'push'
+        ? {
+            unchanged: true,
+            currentRev: liveRev,
+            remoteCreate: false,
+            issues: [],
+            unlinked: [],
+            orphaned: [],
+          }
+        : await api.pull(stored.bindingId, local.lastBoardRev);
     const hashes = { ...local.lastRemoteHashes };
 
     const unresolved: string[] = [];
@@ -227,6 +247,7 @@ export async function syncRepo(opts: SyncOptions = {}) {
     const afterHead = readDoltHead(repoPath);
     const afterRev = pull.currentRev;
     doltPush(repoPath);
+    await scanGitTelemetry({ cwd: repoPath, fetchImpl: opts.fetchImpl });
     for (const result of results) {
       if (!hashes[result.beadId]) hashes[result.beadId] = result.remoteHash;
     }
