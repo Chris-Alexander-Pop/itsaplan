@@ -157,6 +157,33 @@ CLI process.
 
 If the instance refuses the key of an agent, that agent stops. The other agents continue.
 
+## Beads mode
+
+`beadsMode` is off by default. Set it in `itsaplan-runner.json`, or set
+`ITSAPLAN_BEADS_MODE=1`, when the working directory is a Git repo bound with
+`beads-bridge`.
+
+On an issue run the runner then:
+
+1. Runs `beads-bridge pull --repo <cwd>` so the issue exists as a local bead.
+2. Claims that bead with `bd update <bead-id> --claim`.
+3. Appends `bd prime` to the system prompt and prefixes the task with the bead id.
+4. After a clean CLI exit, runs `beads-bridge push --repo <cwd>`.
+
+The coding agent closes the bead. The runner claims and pushes; it does not `bd close`.
+Chat answers skip this sequence. An unbound checkout is left alone. A bound repo whose
+issue still has no bead after the pull fails the run.
+
+```json
+{
+  "url": "http://localhost:3000",
+  "apiKey": "the key you copied on creation",
+  "agent": "claude",
+  "cwd": "/Users/me/work/my-repo",
+  "beadsMode": true
+}
+```
+
 ## Receiving tasks on a port
 
 By default the runner polls the instance for tasks. With `listen`, the instance sends each

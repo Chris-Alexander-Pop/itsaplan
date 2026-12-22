@@ -23,6 +23,14 @@ The instance can also send the tasks to an endpoint that you run. See
 
 Enable MCP for the project first, in Settings, MCP Server. It is off by default.
 
+## Beads mode
+
+Set `"beadsMode": true` in `itsaplan-runner.json`, or `ITSAPLAN_BEADS_MODE=1`, when the
+runner's working directory is a Git repo bound with `beads-bridge`. Issue runs then pull
+the board into local beads, claim the bead for that issue, inject `bd prime`, and push
+after a clean CLI exit. Chat answers skip this. The runner settings are in the
+[runner README](https://github.com/croffasia/itsaplan/blob/main/packages/runner/README.md).
+
 ## A shorter tool list
 
 `/mcp` lists every tool, more than 200 of them, and that stays the default for existing
