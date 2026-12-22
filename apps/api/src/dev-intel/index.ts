@@ -1,0 +1,67 @@
+import { Elysia } from 'elysia';
+import { authContext } from '#shared/auth-context';
+import { requireUser } from '#shared/access';
+import { accessErrors, commonErrors } from '#shared/responses';
+import {
+  BindingResponse,
+  PullResponse,
+  PushResultResponse,
+  bindingParams,
+  pullQuery,
+  pushBody,
+  upsertBindingBody,
+} from './model';
+import { getBinding, pullBeads, pushBeads, upsertBinding } from './service';
+
+export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: ['Beads'] } })
+  .use(authContext)
+  .post('/beads/bindings', async ({ body, user }) => upsertBinding(requireUser(user).id, body), {
+    body: upsertBindingBody,
+    response: { 200: BindingResponse, ...commonErrors },
+    detail: {
+      summary: 'Create or update a Beads repository binding',
+      description:
+        "Bind a Git repository to an It's a Plan project and store the sync maps used by beads-bridge.",
+    },
+  })
+  .get(
+    '/beads/bindings/:bindingId',
+    async ({ params, user }) => getBinding(params.bindingId, requireUser(user).id),
+    {
+      params: bindingParams,
+      response: { 200: BindingResponse, ...accessErrors },
+      detail: {
+        summary: 'Get a Beads repository binding',
+        description: 'Read the binding, mappings, and last server-observable sync status.',
+      },
+    },
+  )
+  .post(
+    '/beads/sync/:bindingId/push',
+    async ({ params, body, user }) => pushBeads(params.bindingId, requireUser(user).id, body.beads),
+    {
+      params: bindingParams,
+      body: pushBody,
+      response: { 200: PushResultResponse, ...commonErrors },
+      detail: {
+        summary: "Push local Beads into It's a Plan",
+        description:
+          'Upsert beads with a server-side 3-way merge, project edges, and recompute Ready Queue fields.',
+      },
+    },
+  )
+  .get(
+    '/beads/sync/:bindingId/pull',
+    async ({ params, query, user }) =>
+      pullBeads(params.bindingId, requireUser(user).id, query.sinceRev),
+    {
+      params: bindingParams,
+      query: pullQuery,
+      response: { 200: PullResponse, ...accessErrors },
+      detail: {
+        summary: "Pull It's a Plan changes for a Beads binding",
+        description:
+          'Return linked issues changed since the last sync, unlinked project issues when remote-create is on, and orphaned links.',
+      },
+    },
+  );

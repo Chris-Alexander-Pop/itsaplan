@@ -110,7 +110,7 @@ export const app = new Elysia()
       origin: trustedOrigins,
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization', 'x-api-key'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'x-api-key', 'X-Sync-Origin'],
     }),
   )
   // Before the routes: a hook applies only to the routes registered after it.
@@ -257,6 +257,10 @@ export const app = new Elysia()
                 description: 'Project metrics: stats, pulse, throughput, breakdowns, activity',
               },
               { name: 'Charts', description: 'Chart specs an agent builds to show in a chat' },
+              {
+                name: 'Beads',
+                description: 'Repository bindings and bidirectional Beads sync',
+              },
               {
                 name: 'Webhook test',
                 description: 'Test receiver for inspecting webhook deliveries (dev aid)',
