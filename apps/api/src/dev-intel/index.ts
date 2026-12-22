@@ -42,7 +42,8 @@ export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: 
   )
   .post(
     '/beads/sync/:bindingId/push',
-    async ({ params, body, user }) => pushBeads(params.bindingId, requireUser(user).id, body.beads),
+    async ({ params, body, user }) =>
+      pushBeads(params.bindingId, requireUser(user).id, body.beads, body.memories),
     {
       params: bindingParams,
       body: pushBody,
@@ -50,7 +51,7 @@ export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: 
       detail: {
         summary: "Push local Beads into It's a Plan",
         description:
-          'Upsert beads with a server-side 3-way merge, project edges, and recompute Ready Queue fields.',
+          'Upsert beads with a server-side 3-way merge, project edges, recompute Ready Queue fields, and mirror Beads memories into the project Agent Memory doc.',
       },
     },
   )

@@ -49,8 +49,14 @@ export const pushBeadBody = t.Object({
   metadata: t.Optional(t.Record(t.String(), t.Unknown())),
 });
 
+export const memoryBody = t.Object({
+  key: t.String({ minLength: 1 }),
+  content: t.String(),
+});
+
 export const pushBody = t.Object({
   beads: t.Array(pushBeadBody),
+  memories: t.Optional(t.Array(memoryBody)),
 });
 
 export const telemetryEventBody = t.Object({

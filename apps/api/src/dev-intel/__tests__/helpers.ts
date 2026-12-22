@@ -43,8 +43,13 @@ type PushBeads = NonNullable<
   Parameters<ReturnType<Api['beads']['sync']>['push']['post']>[0]
 >['beads'];
 
-export async function pushBeads(api: Api, bindingId: number, beads: PushBeads) {
-  return api.beads.sync({ bindingId }).push.post({ beads });
+export async function pushBeads(
+  api: Api,
+  bindingId: number,
+  beads: PushBeads,
+  memories?: { key: string; content: string }[],
+) {
+  return api.beads.sync({ bindingId }).push.post({ beads, ...(memories ? { memories } : {}) });
 }
 
 export async function pullBeads(api: Api, bindingId: number, sinceRev?: string) {

@@ -19,8 +19,14 @@ import {
   snapshotIssue,
   type PushBead,
 } from './shared';
+import { syncAgentMemories, type MemoryInput } from './memories';
 
-export async function pushBeads(bindingId: number, userId: string, beads: PushBead[]) {
+export async function pushBeads(
+  bindingId: number,
+  userId: string,
+  beads: PushBead[],
+  memories?: MemoryInput[],
+) {
   const { binding, project } = await requireBindingAccess(bindingId, userId, 'edit');
   const columns = await listColumns(project.id);
   const types = await listIssueTypes(project.id);
@@ -215,6 +221,9 @@ export async function pushBeads(bindingId: number, userId: string, beads: PushBe
         lastBeadsSyncAt: new Date(),
       })
       .where(eq(repoBindings.id, binding.id));
+    if (memories) {
+      await syncAgentMemories({ binding, project, userId, memories });
+    }
     return results;
   } catch (error) {
     await db
