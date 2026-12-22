@@ -719,13 +719,16 @@ export const aiAgent = pgTable(
       .references(() => user.id, { onDelete: 'cascade' }),
     username: text('username').notNull(),
     kind: text('kind').notNull(),
-    // Internal-agent model configuration. NULL/empty for an external agent.
-    // model_credential_id references the integration_credential (kind 'llm') the
-    // runtime decrypts to address the model; model names the model id on it.
+    // Model configuration. An internal agent needs model_credential_id, the
+    // integration_credential (kind 'llm') the runtime decrypts, and model, the
+    // model id on it. An external agent stores the harness model id its runner
+    // should pass, or NULL to leave the harness default. harness_models is the
+    // catalog that runner last published.
     modelCredentialId: integer('model_credential_id').references(() => integrationCredential.id, {
       onDelete: 'set null',
     }),
     model: text('model'),
+    harnessModels: jsonb('harness_models').$type<string[]>().notNull().default([]),
     instructions: text('instructions'),
     // Enabled capability-tool keys (from the code tool registry). System tools
     // that act on the API with the agent's own token are implicit and not listed.
@@ -946,6 +949,10 @@ export const agentRun = pgTable(
     }),
     // The mention comment body at enqueue time, framed into the agent's prompt.
     prompt: text('prompt').notNull(),
+    // The model this run should use. Snapshotted at enqueue from the dispatch
+    // choice or the agent's default. NULL leaves the choice to the harness or
+    // the internal runtime's own default.
+    model: text('model'),
     // The conversation the run belongs to, named by whoever queues it (runThreadId in the
     // api). An internal agent recalls it while its memory is on. With `continuesThread` an
     // internal agent recalls it whatever its memory setting, and an external agent resumes
@@ -1157,6 +1164,9 @@ export const agentChatMessage = pgTable(
     // The turn's text: what the member wrote, or what the agent has said so far. It is
     // appended to as text events arrive, so the transcript reads correctly mid-answer.
     content: text('content').notNull().default(''),
+    // The harness model this turn asked for. NULL leaves the agent's default,
+    // or the harness default when the agent has none.
+    model: text('model'),
     status: text('status').notNull().default('pending'),
     attempts: integer('attempts').notNull().default(0),
     nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull().defaultNow(),
@@ -2067,6 +2077,10 @@ export const issue = pgTable(
     delegateUserId: text('delegate_user_id').references(() => user.id, {
       onDelete: 'set null',
     }),
+    // The harness model chosen for this issue's delegate. NULL uses the agent's
+    // default, or the harness default when the agent has none. Cleared with the
+    // delegate.
+    delegateModel: text('delegate_model'),
     // Who created the issue: a member, an API key's owner or an agent's bot user.
     // NULL when the author has no account here (a repository sync, an import).
     createdByUserId: text('created_by_user_id').references(() => user.id, {
