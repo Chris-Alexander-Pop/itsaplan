@@ -40,7 +40,8 @@
     "groupCustom": "Projektfelder",
     "groupSummary": "Zusammenfassung",
     "empty": "Leer",
-    "openInNewTab": "In neuem Tab öffnen"
+    "openInNewTab": "In neuem Tab öffnen",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "Vorschau",
@@ -69,7 +70,9 @@
     "noInitiative": "Keine Initiative",
     "noCycle": "Kein Zyklus",
     "copyFailed": "Konnte nicht in die Zwischenablage kopieren",
-    "promptCopied": "Prompt in die Zwischenablage kopiert"
+    "promptCopied": "Prompt in die Zwischenablage kopiert",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "Vorgangsvorschau",
@@ -94,7 +97,10 @@
     "archive": "Vorgang archivieren",
     "delete": "Vorgang löschen",
     "promptCopied": "Prompt in die Zwischenablage kopiert",
-    "shortLinkCopied": "Kurzlink kopiert"
+    "shortLinkCopied": "Kurzlink kopiert",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "Morgen",
@@ -499,7 +505,9 @@
     "labels": "Labels",
     "noMember": "Nicht festgelegt",
     "pickMember": "Jemanden wählen…",
-    "noCandidates": "Niemand zur Auswahl."
+    "noCandidates": "Niemand zur Auswahl.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "Beobachten",
@@ -606,7 +614,8 @@
       "runner": "Runner",
       "delivery": "Zustellung",
       "context": "Kontext",
-      "run": "Lauf"
+      "run": "Lauf",
+      "model": "Model"
     },
     "details": "Details",
     "groupRun": "Lauf",
@@ -650,7 +659,8 @@
     "attemptNumber": "Versuch {number}",
     "attemptNotRecorded": "Für diesen Versuch wurden keine Schritte aufgezeichnet.",
     "contextTokens": "{size} Tokens",
-    "tokensSplit": "{input} ein · {output} aus"
+    "tokensSplit": "{input} ein · {output} aus",
+    "model": "Model"
   },
   "hiddenParents": "Weitere übergeordnete Vorgänge"
 }

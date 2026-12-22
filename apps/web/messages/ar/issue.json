@@ -40,7 +40,8 @@
     "groupCustom": "حقول المشروع",
     "groupSummary": "الملخص",
     "empty": "فارغ",
-    "openInNewTab": "فتح في تبويب جديد"
+    "openInNewTab": "فتح في تبويب جديد",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "معاينة",
@@ -69,7 +70,9 @@
     "noInitiative": "بلا مبادرة",
     "noCycle": "بلا دورة",
     "copyFailed": "تعذّر النسخ إلى الحافظة",
-    "promptCopied": "تم نسخ التوجيه إلى الحافظة"
+    "promptCopied": "تم نسخ التوجيه إلى الحافظة",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "معاينة المهمة",
@@ -94,7 +97,10 @@
     "archive": "أرشفة المهمة",
     "delete": "حذف المهمة",
     "promptCopied": "تم نسخ التوجيه إلى الحافظة",
-    "shortLinkCopied": "تم نسخ الرابط المختصر"
+    "shortLinkCopied": "تم نسخ الرابط المختصر",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "غدًا",
@@ -499,7 +505,9 @@
     "labels": "الوسوم",
     "noMember": "مش متحدد",
     "pickMember": "اختار حد…",
-    "noCandidates": "مفيش حد تختاره."
+    "noCandidates": "مفيش حد تختاره.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "متابعة",
@@ -606,7 +614,8 @@
       "runner": "المنفّذ",
       "delivery": "التسليم",
       "context": "السياق",
-      "run": "التشغيل"
+      "run": "التشغيل",
+      "model": "Model"
     },
     "details": "التفاصيل",
     "groupRun": "التشغيل",
@@ -650,7 +659,8 @@
     "attemptNumber": "المحاولة {number}",
     "attemptNotRecorded": "لم تُسجَّل أي خطوات لهذه المحاولة.",
     "contextTokens": "{size} رمز",
-    "tokensSplit": "إدخال {input} · إخراج {output}"
+    "tokensSplit": "إدخال {input} · إخراج {output}",
+    "model": "Model"
   },
   "hiddenParents": "مهام أصل أخرى"
 }

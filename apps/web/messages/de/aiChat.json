@@ -31,5 +31,6 @@
   "sessionHint": "Die Sitzung, die der Runner des Agenten auf seiner eigenen Maschine hält. Dort fortsetzen, um das vollständige Transkript mit den Werkzeugaufrufen zu lesen.",
   "createIn": "Agenten im Team erstellen",
   "emptyDescriptionHome": "Chatten Sie mit einem Agenten aus einem Ihrer Projekte: mit einem internen oder über dessen Runner mit einem externen.",
-  "emptyDescriptionHomeMember": "Chatten Sie mit einem Agenten aus einem Ihrer Projekte. Dort arbeitet noch keiner: Bitten Sie den Inhaber oder einen Manager Ihres Teams, einen hinzuzufügen."
+  "emptyDescriptionHomeMember": "Chatten Sie mit einem Agenten aus einem Ihrer Projekte. Dort arbeitet noch keiner: Bitten Sie den Inhaber oder einen Manager Ihres Teams, einen hinzuzufügen.",
+  "harnessDefault": "Harness default"
 }

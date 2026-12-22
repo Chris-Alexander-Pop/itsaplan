@@ -40,7 +40,8 @@
     "groupCustom": "Campos del proyecto",
     "groupSummary": "Resumen",
     "empty": "Vacío",
-    "openInNewTab": "Abrir en una pestaña nueva"
+    "openInNewTab": "Abrir en una pestaña nueva",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "Previsualizar",
@@ -69,7 +70,9 @@
     "noInitiative": "Sin iniciativa",
     "noCycle": "Sin ciclo",
     "copyFailed": "No se pudo copiar al portapapeles",
-    "promptCopied": "La consigna se ha copiado al portapapeles"
+    "promptCopied": "La consigna se ha copiado al portapapeles",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "Previsualizar el ticket",
@@ -94,7 +97,10 @@
     "archive": "Archivar el ticket",
     "delete": "Eliminar el ticket",
     "promptCopied": "La consigna se ha copiado al portapapeles",
-    "shortLinkCopied": "El enlace corto se ha copiado"
+    "shortLinkCopied": "El enlace corto se ha copiado",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "Mañana",
@@ -499,7 +505,9 @@
     "labels": "Etiquetas",
     "noMember": "No definido",
     "pickMember": "Elegir a alguien…",
-    "noCandidates": "No hay nadie que elegir."
+    "noCandidates": "No hay nadie que elegir.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "Seguir",
@@ -606,7 +614,8 @@
       "runner": "Ejecutor",
       "delivery": "Entrega",
       "context": "Contexto",
-      "run": "Ejecución"
+      "run": "Ejecución",
+      "model": "Model"
     },
     "details": "Detalles",
     "groupRun": "Ejecución",
@@ -650,7 +659,8 @@
     "attemptNumber": "Intento {number}",
     "attemptNotRecorded": "No se registró ningún paso en este intento.",
     "contextTokens": "{size} tokens",
-    "tokensSplit": "{input} de entrada · {output} de salida"
+    "tokensSplit": "{input} de entrada · {output} de salida",
+    "model": "Model"
   },
   "hiddenParents": "Más elementos padre"
 }

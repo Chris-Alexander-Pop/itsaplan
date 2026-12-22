@@ -95,7 +95,8 @@
     "noInitiative": "بلا مبادرة",
     "noCycle": "بلا دورة",
     "archive": "أرشفة",
-    "clearSelection": "مسح التحديد"
+    "clearSelection": "مسح التحديد",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {
