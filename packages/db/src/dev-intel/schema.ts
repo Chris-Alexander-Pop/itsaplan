@@ -43,7 +43,7 @@ export const repoBindings = devIntel.table(
     stateMapping: jsonb('state_mapping').$type<Record<string, number>>().notNull().default({}),
     typeMapping: jsonb('type_mapping').$type<Record<string, number>>().notNull().default({}),
     actorMapping: jsonb('actor_mapping')
-      .$type<Record<string, { kind: 'agent' | 'human'; id: number }>>()
+      .$type<Record<string, { kind: 'agent' | 'human'; id: string }>>()
       .notNull()
       .default({}),
     lastGitCursor: jsonb('last_git_cursor').$type<Record<string, string>>().notNull().default({}),
