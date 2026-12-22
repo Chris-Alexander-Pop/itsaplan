@@ -35,6 +35,7 @@ export default function AgentRunItem({
         </Badge>
         <span className="text-muted-foreground">
           #{run.id} · {t(`triggers.${run.trigger}`)}
+          {run.model ? ` · ${run.model}` : ''}
         </span>
         {run.contextTokens != null && <AgentContextSize tokens={run.contextTokens} />}
         <time
@@ -61,6 +62,7 @@ export default function AgentRunItem({
           {run.executionState === 'queued' && (
             <p className="text-xs text-muted-foreground">{t('queuedHint')}</p>
           )}
+          {run.model && <AgentRunBlock label={t('model')} value={run.model} />}
           <AgentRunBlock label={t('task')} value={run.prompt} />
           <AgentRunBlock label={t('error')} value={run.lastError} />
           <AgentRunBlock label={t('result')} value={run.output} />

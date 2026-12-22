@@ -6,6 +6,7 @@ export type RunFactKey =
   | 'canceledBy'
   | 'agent'
   | 'trigger'
+  | 'model'
   | 'workItem'
   | 'document'
   | 'initiative'

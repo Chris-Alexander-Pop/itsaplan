@@ -30,6 +30,7 @@ export default function RunnerQueueHistoryRow({
       ? [
           `#${run.id}`,
           t(`triggers.${run.trigger}`),
+          run.model,
           run.initiator?.name,
           run.attempts > 1 ? t('attemptsCount', { count: run.attempts }) : null,
         ]
@@ -37,6 +38,7 @@ export default function RunnerQueueHistoryRow({
           `@${run.username}`,
           runPlace(run, acrossProjects),
           t(`triggers.${run.trigger}`),
+          run.model,
           run.initiator?.name,
         ]
   )

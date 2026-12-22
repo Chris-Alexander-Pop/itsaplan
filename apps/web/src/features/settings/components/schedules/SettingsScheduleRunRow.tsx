@@ -39,6 +39,7 @@ export function SettingsScheduleRunRow({
           )}
           <Badge variant={statusVariant(run.status)}>{tRun(run.executionState)}</Badge>
           <span className="capitalize">{run.trigger}</span>
+          {run.model && <span className="truncate text-muted-foreground">{run.model}</span>}
           <span className="ms-auto flex shrink-0 items-center gap-4">
             <span className="w-12 text-end">
               {run.contextTokens !== undefined && <AgentContextSize tokens={run.contextTokens} />}

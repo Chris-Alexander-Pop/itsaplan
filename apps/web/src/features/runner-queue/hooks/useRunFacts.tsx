@@ -43,6 +43,7 @@ export function useRunFacts(run: RunnerQueueRun): RunFact[] {
     ],
     ['trigger', t(`triggers.${run.trigger}`)],
   );
+  if (run.model) facts.push(['model', run.model]);
   if (issueKey && run.sequenceNumber != null) {
     facts.push([
       'workItem',

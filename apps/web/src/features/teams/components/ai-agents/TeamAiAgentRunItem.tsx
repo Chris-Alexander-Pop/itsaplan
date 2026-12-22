@@ -66,6 +66,7 @@ export default function TeamAiAgentRunItem({
           <span className="shrink-0 text-muted-foreground">{tRuns(`triggers.${r.trigger}`)}</span>
         )}
         <span className="truncate font-medium">{subject}</span>
+        {r.model && <span className="shrink-0 text-muted-foreground">· {r.model}</span>}
         {r.attempts > 1 && (
           <span className="shrink-0 text-muted-foreground">
             · {tRuns('attempts', { count: r.attempts })}
