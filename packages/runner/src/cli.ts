@@ -3,6 +3,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { Client, RequestError, type ChatMessage, type Run } from './client';
 import { loadConfig, type RunnerConfig } from './config';
 import { startListener } from './listen';
+import { discoverHarnessModels } from './models';
 import { handleChat, handleRun, type Log } from './tasks';
 
 // The runner holds no state — the queue is the server's — so stopping it mid-task only
@@ -14,6 +15,7 @@ import { handleChat, handleRun, type Log } from './tasks';
 // `listen` is not polled: the instance sends it its tasks on that port instead.
 
 const ERROR_BACKOFF_MS = 5_000;
+const CATALOG_REFRESH_MS = 5 * 60_000;
 
 function prefixOf(name: string): string {
   return name ? `[itsaplan-runner ${name}]` : '[itsaplan-runner]';
@@ -99,6 +101,34 @@ function parseArgv(argv: string[]): { configPath?: string; agent?: string; args:
 
 // Everything one polled agent needs: the two feeds, until the runner is stopped or the
 // server refuses its key.
+async function publishCatalog(
+  state: State,
+  config: RunnerConfig,
+  client: Client,
+  log: Log,
+): Promise<void> {
+  const tool = config.command ? null : (config.agent ?? null);
+  if (!tool) return;
+  let missed = false;
+  while (!state.stopping) {
+    try {
+      const models = await discoverHarnessModels(tool);
+      if (models) await client.publishModels(models);
+    } catch (err) {
+      if (err instanceof RequestError && (err.status === 404 || err.status === 405)) {
+        if (!missed) {
+          missed = true;
+          log('this plan cannot take a model catalog yet');
+        }
+      } else {
+        log(`model catalog: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+    const until = Date.now() + CATALOG_REFRESH_MS;
+    while (!state.stopping && Date.now() < until) await sleep(1000);
+  }
+}
+
 async function poll(state: State, config: RunnerConfig): Promise<void> {
   const client = new Client(config);
   const log = logFor(config.name);
@@ -107,6 +137,7 @@ async function poll(state: State, config: RunnerConfig): Promise<void> {
       `${config.pollIntervalMs}ms, up to ${config.concurrency} at once`,
   );
   let chatSupported = true;
+  void publishCatalog(state, config, client, log);
   await Promise.all([
     drain<Run>(
       state,
@@ -156,6 +187,7 @@ async function listenOn(state: State, port: number, configs: RunnerConfig[]): Pr
         `running ${config.agent ?? 'the configured command'} for the tasks ${config.url} ` +
           `sends to port ${port}, up to ${config.concurrency} at once`,
       );
+      void publishCatalog(state, config, client, log);
       return {
         secret: config.signingSecret!,
         concurrency: config.concurrency,

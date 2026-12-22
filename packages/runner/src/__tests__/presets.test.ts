@@ -118,6 +118,14 @@ describe('preset arguments', () => {
     }
   });
 
+  it('passes the chosen model after the operator arguments and before the prompt marker', () => {
+    const argv = presetArgv(PRESETS.codex, null, '', ['--model', 'old'], 'do it', 'gpt-5');
+    expect(argv.indexOf('gpt-5')).toBeGreaterThan(argv.indexOf('old'));
+    expect(argv.at(-1)).toBe('-');
+    const open = presetArgv(PRESETS.opencode, null, '', [], 'do it', 'anthropic/claude-sonnet-4-5');
+    expect(open.slice(-4)).toEqual(['--model', 'anthropic/claude-sonnet-4-5', '--', 'do it']);
+  });
+
   it("appends the operator's arguments after the preset's, so a repeated flag wins", () => {
     const argv = presetArgv(PRESETS.claude, null, '', ['--permission-mode', 'plan'], 'do it');
     expect(argv.lastIndexOf('--permission-mode')).toBeGreaterThan(

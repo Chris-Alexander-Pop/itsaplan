@@ -15,6 +15,8 @@ export interface Run {
   issueIdentifier: string | null;
   // The session to resume for a run that continues its thread; absent from an older server.
   sessionId?: string | null;
+  // The model this run asked for. Null or absent leaves the harness default.
+  model?: string | null;
   // Whether the server accepts reasoning events; absent from an older server, which
   // refuses them.
   thinkingEvents?: boolean;
@@ -35,6 +37,8 @@ export interface ChatMessage {
   prompt: string;
   systemPrompt: string;
   sessionId: string | null;
+  // The model this turn asked for. Null or absent leaves the harness default.
+  model?: string | null;
   // Whether the server accepts the CUSTOM `usage` event; absent from an older server.
   usageEvents?: boolean;
 }
@@ -102,6 +106,13 @@ export class Client {
     const res = await this.post('/agent-runs/claim');
     const body = (await res.json()) as { run: Run | null };
     return body.run;
+  }
+
+  // Replace the catalog the plan UI offers when someone dispatches this agent.
+  async publishModels(models: string[]): Promise<string[]> {
+    const res = await this.post('/agent-runs/models', { models });
+    const body = (await res.json()) as { models: string[] };
+    return body.models;
   }
 
   // True when someone stopped the run: the server has no connection to this machine, so

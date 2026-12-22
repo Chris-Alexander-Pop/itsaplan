@@ -41,6 +41,7 @@ export async function runTask(
         prompt: run.prompt,
         systemPrompt: run.systemPrompt,
         sessionId: run.sessionId ?? null,
+        model: run.model ?? null,
         env: {
           ITSAPLAN_RUN_ID: String(run.id),
           ITSAPLAN_TRIGGER: run.trigger,

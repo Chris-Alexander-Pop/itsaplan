@@ -53,6 +53,7 @@ export async function answer(
       prompt: message.prompt,
       systemPrompt: message.systemPrompt,
       sessionId: message.sessionId,
+      model: message.model ?? null,
       env: {
         ITSAPLAN_TRIGGER: 'chat',
         ITSAPLAN_SYSTEM_PROMPT: message.systemPrompt,

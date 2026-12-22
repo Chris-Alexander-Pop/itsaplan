@@ -204,11 +204,14 @@ export function presetArgv(
   systemPrompt: string,
   extraArgs: string[],
   prompt: string,
+  model?: string | null,
 ): string[] {
   return [
     ...preset.head(sessionId),
     ...(preset.systemPromptFlag && systemPrompt ? [preset.systemPromptFlag, systemPrompt] : []),
     ...extraArgs,
+    // After the operator's args so a dispatch choice overrides a static --model there.
+    ...(model ? ['--model', model] : []),
     ...preset.tail,
     ...(preset.promptVia === 'arg'
       ? [presetPrompt(preset, systemPrompt, prompt, sessionId != null)]

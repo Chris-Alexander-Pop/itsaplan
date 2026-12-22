@@ -18,6 +18,8 @@ export interface Task {
   env: Record<string, string>;
   // The coding agent session to resume, for a preset that keeps them.
   sessionId?: string | null;
+  // The model the claim asked for. Custom commands read it from ITSAPLAN_MODEL.
+  model?: string | null;
 }
 
 export interface Outcome {
@@ -38,6 +40,7 @@ function childEnv(config: RunnerConfig, task: Task): Record<string, string> {
     ITSAPLAN_URL: config.url,
     ITSAPLAN_API_KEY: config.apiKey,
     ...task.env,
+    ...(task.model ? { ITSAPLAN_MODEL: task.model } : {}),
     ITSAPLAN_TIMEOUT_MS: String(config.timeoutMs),
   };
 }
@@ -76,7 +79,14 @@ function spawnArgs(
   if (!preset) return ['sh', ['-c', config.command ?? '']];
   return resolveCommand(
     preset.bin,
-    presetArgv(preset, task.sessionId ?? null, task.systemPrompt, config.args, task.prompt),
+    presetArgv(
+      preset,
+      task.sessionId ?? null,
+      task.systemPrompt,
+      config.args,
+      task.prompt,
+      task.model,
+    ),
     env,
   );
 }
