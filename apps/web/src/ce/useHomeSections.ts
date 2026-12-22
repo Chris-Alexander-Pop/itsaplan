@@ -1,11 +1,13 @@
 'use client';
 
+import { ActivityIcon } from '@animateicons/react/lucide/activity-icon';
 import { ClipboardListIcon } from '@animateicons/react/lucide/clipboard-list-icon';
 import { WorkflowIcon } from '@animateicons/react/lucide/workflow-icon';
 import { useTranslations } from 'next-intl';
 import type { HomeMenu, HomeSection, HomeSections } from '@/utils/homeSections';
 import SettingsFormsRequestsPreview from '@/features/settings/components/forms/SettingsFormsRequestsPreview';
 import SettingsWorkflowsPreview from '@/features/settings/components/workflows/SettingsWorkflowsPreview';
+import CommandCenterPage from '@/components/dev-intel/CommandCenterPage';
 
 // A self-hosted instance lists the core's menu, with previews of what Pro lists there: the
 // requests of the workspace's projects on the rail after the inbox, and the agent workflows of its
@@ -20,12 +22,19 @@ export default function useHomeSections(core: HomeMenu): HomeSections {
     icon: ClipboardListIcon,
     Component: SettingsFormsRequestsPreview,
   });
-  const sections = insertAfter(withRequests, 'schedules', {
+  const withWorkflows = insertAfter(withRequests, 'schedules', {
     slug: 'workflows',
     label: t('workflows.label'),
     icon: WorkflowIcon,
     group: 'ai-team',
     Component: SettingsWorkflowsPreview,
+  });
+  const sections = insertAfter(withWorkflows, 'dashboards', {
+    slug: 'dev-intel',
+    label: tNav('devIntel'),
+    icon: ActivityIcon,
+    group: 'insights',
+    Component: CommandCenterPage,
   });
   return { ...core, sections, pending: false };
 }
