@@ -46,7 +46,7 @@ export const repoBindings = devIntel.table(
       .$type<Record<string, { kind: 'agent' | 'human'; id: string }>>()
       .notNull()
       .default({}),
-    lastGitCursor: jsonb('last_git_cursor').$type<Record<string, string>>().notNull().default({}),
+    lastGitCursor: jsonb('last_git_cursor').$type<Record<string, unknown>>().notNull().default({}),
     lastCommitScannedAt: timestamp('last_commit_scanned_at', { withTimezone: true }),
     lastBeadsCursor: text('last_beads_cursor'),
     lastBeadsSyncAt: timestamp('last_beads_sync_at', { withTimezone: true }),
