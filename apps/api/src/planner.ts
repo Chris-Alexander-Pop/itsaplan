@@ -61,7 +61,7 @@ import { slackRoutes } from './modules/slack';
 import { discordRoutes } from './modules/discord';
 import { pushRoutes } from './modules/push';
 import { syncRoutes } from './modules/sync';
-import { beadsSyncRoutes } from './dev-intel';
+import { beadsSyncRoutes, metricsRoutes } from './dev-intel';
 import { linkPreviewRoutes } from './modules/link-previews';
 
 // The planner API: projects and their columns, issue types, labels, AI agents,
@@ -144,6 +144,7 @@ export const planner = new Elysia({ name: 'planner' })
   .use(pushRoutes)
   .use(syncRoutes)
   .use(beadsSyncRoutes)
+  .use(metricsRoutes)
   .use(linkPreviewRoutes)
   .use(settingsRoutes)
   .use(godRoutes);

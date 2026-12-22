@@ -13,6 +13,8 @@ import {
 } from './model';
 import { getBinding, pullBeads, pushBeads, upsertBinding } from './service';
 
+export { metricsRoutes } from './metrics-routes';
+
 export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: ['Beads'] } })
   .use(authContext)
   .post('/beads/bindings', async ({ body, user }) => upsertBinding(requireUser(user).id, body), {
