@@ -31,7 +31,25 @@ export function serverRuntimeEnv(): RuntimeEnv {
   };
 }
 
+// Production mounts the API on the page host at /api, and the same instance is
+// opened by more than one public host. A browser call has to stay on the host
+// that served the page: a session cookie is host-only, and the other host is a
+// different origin. A bare API origin is left alone, because local Develop runs
+// the API on its own port.
+export function browserApiUrl(configured: string, pageOrigin: string): string {
+  if (!configured) return configured;
+  try {
+    const api = new URL(configured);
+    const page = new URL(pageOrigin);
+    if (api.pathname === '/' || api.origin === page.origin) return configured;
+    return `${page.origin}${api.pathname.replace(/\/+$/, '')}`;
+  } catch {
+    return configured;
+  }
+}
+
 export function runtimeEnv(): RuntimeEnv {
   if (typeof window === 'undefined') return serverRuntimeEnv();
-  return window.__ITSAPLAN_ENV__ ?? { apiUrl: '', privacyUrl: '', termsUrl: '' };
+  const env = window.__ITSAPLAN_ENV__ ?? { apiUrl: '', privacyUrl: '', termsUrl: '' };
+  return { ...env, apiUrl: browserApiUrl(env.apiUrl, window.location.origin) };
 }
