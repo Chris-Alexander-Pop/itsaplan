@@ -1,0 +1,79 @@
+{
+  "title": "Command Center",
+  "tabs": {
+    "overview": "Overview",
+    "ready": "Ready",
+    "flow": "Flow",
+    "agents": "Agents"
+  },
+  "emptyProjects": "No readable projects in this workspace.",
+  "emptyReady": "No ready work right now.",
+  "weights": {
+    "title": "Leverage weights",
+    "priority": "Priority",
+    "unblocks": "Unblocks",
+    "urgency": "Urgency",
+    "staleness": "Staleness"
+  },
+  "ready": {
+    "issue": "Issue",
+    "score": "Score",
+    "priority": "P",
+    "unblocks": "U",
+    "urgency": "D",
+    "staleness": "A",
+    "copyClaim": "Copy claim",
+    "copied": "Claim command copied",
+    "delegate": "Delegate",
+    "open": "Open",
+    "noAgent": "No external agent"
+  },
+  "momentum": {
+    "branch": "Branch",
+    "noBranch": "No branch",
+    "wip": "WIP",
+    "burnup": "Burnup",
+    "health": {
+      "Active": "Active",
+      "Blocked": "Blocked",
+      "Stalled": "Stalled"
+    }
+  },
+  "flow": {
+    "leadMedian": "Lead median",
+    "leadP90": "Lead p90",
+    "cycleMedian": "Cycle median",
+    "cycleP90": "Cycle p90",
+    "hours": "{value} h",
+    "blockers": "Top blockers",
+    "downstream": "{count} downstream",
+    "throughput": "Weekly throughput",
+    "completed": "Completed",
+    "commits": "Commits",
+    "executor": "Executor",
+    "anyone": "Anyone",
+    "human": "Human",
+    "agent": "Agent",
+    "days": "Window",
+    "empty": "Nothing shipped in this window.",
+    "emptyBlockers": "No open blockers."
+  },
+  "agents": {
+    "live": "Live sessions",
+    "noneLive": "No runs in flight.",
+    "success": "Succeeded",
+    "failed": "Failed",
+    "closed": "Closed issues",
+    "costPerClosed": "Cost per closed issue",
+    "depthClamped": "Depth-clamped beads",
+    "byModel": "By model",
+    "byProject": "By project",
+    "tokens": "Tokens",
+    "cost": "Cost",
+    "lastSeen": "Last seen"
+  },
+  "badge": {
+    "ready": "Ready",
+    "linked": "Bead"
+  }
+}
