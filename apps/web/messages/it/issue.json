@@ -40,7 +40,8 @@
     "groupCustom": "Campi del progetto",
     "groupSummary": "Riepilogo",
     "empty": "Vuoto",
-    "openInNewTab": "Apri in una nuova scheda"
+    "openInNewTab": "Apri in una nuova scheda",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "Anteprima",
@@ -69,7 +70,9 @@
     "noInitiative": "Nessuna iniziativa",
     "noCycle": "Nessun ciclo",
     "copyFailed": "Non è stato possibile copiare negli appunti",
-    "promptCopied": "Prompt copiato negli appunti"
+    "promptCopied": "Prompt copiato negli appunti",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "Anteprima issue",
@@ -94,7 +97,10 @@
     "archive": "Archivia issue",
     "delete": "Elimina issue",
     "promptCopied": "Prompt copiato negli appunti",
-    "shortLinkCopied": "Link breve copiato"
+    "shortLinkCopied": "Link breve copiato",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "Domani",
@@ -499,7 +505,9 @@
     "labels": "Etichette",
     "noMember": "Non impostato",
     "pickMember": "Scegli qualcuno…",
-    "noCandidates": "Nessuno da scegliere."
+    "noCandidates": "Nessuno da scegliere.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "Segui",
@@ -606,7 +614,8 @@
       "runner": "Runner",
       "delivery": "Consegna",
       "context": "Contesto",
-      "run": "Esecuzione"
+      "run": "Esecuzione",
+      "model": "Model"
     },
     "details": "Dettagli",
     "groupRun": "Esecuzione",
@@ -650,7 +659,8 @@
     "attemptNumber": "Tentativo {number}",
     "attemptNotRecorded": "Nessun passo è stato registrato per questo tentativo.",
     "contextTokens": "{size} token",
-    "tokensSplit": "{input} in · {output} out"
+    "tokensSplit": "{input} in · {output} out",
+    "model": "Model"
   },
   "hiddenParents": "Altri genitori"
 }

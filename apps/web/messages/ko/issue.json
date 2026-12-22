@@ -40,7 +40,8 @@
     "groupCustom": "프로젝트 필드",
     "groupSummary": "요약",
     "empty": "비어 있음",
-    "openInNewTab": "새 탭에서 열기"
+    "openInNewTab": "새 탭에서 열기",
+    "delegateModel": "Model"
   },
   "menu": {
     "preview": "미리보기",
@@ -69,7 +70,9 @@
     "noInitiative": "이니셔티브 없음",
     "noCycle": "사이클 없음",
     "copyFailed": "클립보드에 복사할 수 없습니다.",
-    "promptCopied": "프롬프트가 클립보드에 복사되었습니다."
+    "promptCopied": "프롬프트가 클립보드에 복사되었습니다.",
+    "delegateModel": "Model",
+    "harnessDefault": "Harness default"
   },
   "commands": {
     "preview": "이슈 미리보기",
@@ -94,7 +97,10 @@
     "archive": "이슈 보관",
     "delete": "이슈 삭제",
     "promptCopied": "프롬프트가 클립보드에 복사되었습니다.",
-    "shortLinkCopied": "짧은 링크가 복사되었습니다."
+    "shortLinkCopied": "짧은 링크가 복사되었습니다.",
+    "delegateModel": "Set model",
+    "delegateModelPlaceholder": "Set model to…",
+    "harnessDefault": "Harness default"
   },
   "dueDatePresets": {
     "tomorrow": "내일",
@@ -499,7 +505,9 @@
     "labels": "라벨",
     "noMember": "설정되지 않음",
     "pickMember": "멤버 선택…",
-    "noCandidates": "선택할 수 있는 멤버가 없습니다."
+    "noCandidates": "선택할 수 있는 멤버가 없습니다.",
+    "harnessDefault": "Harness default",
+    "delegateModel": "Model"
   },
   "watchers": {
     "watch": "구독",
@@ -606,7 +614,8 @@
       "runner": "러너",
       "delivery": "수신 방식",
       "context": "컨텍스트",
-      "run": "실행"
+      "run": "실행",
+      "model": "Model"
     },
     "details": "세부 정보",
     "groupRun": "실행",
@@ -650,7 +659,8 @@
     "attemptNumber": "{number}차 시도",
     "attemptNotRecorded": "이 시도에는 기록된 단계가 없습니다.",
     "contextTokens": "{size} 토큰",
-    "tokensSplit": "입력 {input} · 출력 {output}"
+    "tokensSplit": "입력 {input} · 출력 {output}",
+    "model": "Model"
   },
   "hiddenParents": "다른 상위 이슈"
 }

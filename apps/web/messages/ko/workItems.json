@@ -103,7 +103,8 @@
     "noInitiative": "이니셔티브 없음",
     "noCycle": "사이클 없음",
     "archive": "보관",
-    "clearSelection": "선택 해제"
+    "clearSelection": "선택 해제",
+    "harnessDefault": "Harness default"
   },
   "removal": {
     "archive": {
