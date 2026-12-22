@@ -59,6 +59,8 @@ function person(userId: string, name: string): Assignee {
     restrictedToUserId: null,
     respondsToMention: null,
     canReadWorkItems: true,
+    model: null,
+    harnessModels: [],
     canAssign: true,
   };
 }

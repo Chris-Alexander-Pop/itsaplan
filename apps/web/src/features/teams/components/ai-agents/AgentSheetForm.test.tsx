@@ -55,6 +55,7 @@ const agent = (canManage: boolean): AiAgent => ({
   kind: 'internal',
   modelCredentialId: null,
   model: null,
+  harnessModels: [],
   instructions: null,
   tools: [],
   temperature: null,

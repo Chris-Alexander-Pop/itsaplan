@@ -62,6 +62,8 @@ function candidate(overrides: Partial<Assignee> & { userId: string; name: string
     restrictedToUserId: null,
     respondsToMention: null,
     canReadWorkItems: true,
+    model: null,
+    harnessModels: [],
     canAssign: true,
     ...overrides,
   };

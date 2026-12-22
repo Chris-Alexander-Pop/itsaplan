@@ -16,6 +16,7 @@ const run: IssueAgentRun = {
   executionState: 'queued',
   trigger: 'mention',
   prompt: 'Task',
+  model: null,
   output: null,
   attempts: 0,
   lastError: null,

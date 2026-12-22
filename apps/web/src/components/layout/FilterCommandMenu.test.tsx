@@ -58,6 +58,8 @@ function person(userId: string, name: string, kind: Assignee['kind'] = 'member')
     restrictedToUserId: null,
     respondsToMention: null,
     canReadWorkItems: true,
+    model: null,
+    harnessModels: [],
     canAssign: true,
   };
 }
