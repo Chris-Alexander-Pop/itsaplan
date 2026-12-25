@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'bun:test';
-import { PRESETS, presetArgv, presetPrompt, usableSession } from '../presets';
+import {
+  PRESETS,
+  PRESET_NAMES,
+  createCustomPreset,
+  interactiveArgv,
+  presetArgv,
+  presetPrompt,
+  resolveHarnessName,
+  usableSession,
+} from '../presets';
 
 // The preset is what makes a session survive between messages, so the argument it builds
 // for each CLI is pinned here: getting the resume spelling wrong is silent — the command
@@ -107,6 +116,113 @@ describe('preset arguments', () => {
     expect(resumed.slice(-2)).toEqual(['--', 'do it']);
   });
 
+  it('runs Grok headless with plain output, auto approval, rules flag, and resumes with --resume', () => {
+    const fresh = presetArgv(PRESETS.grok, null, 'rules text', [], 'do it');
+    expect(fresh).toEqual([
+      '-p',
+      '--output-format',
+      'plain',
+      '--permission-mode',
+      'auto',
+      '--rules',
+      'rules text',
+      '--',
+      'do it',
+    ]);
+
+    const resumed = presetArgv(PRESETS.grok, 'grok-sess-1', '', [], 'follow up', 'grok-4.7');
+    expect(resumed).toEqual([
+      '-p',
+      '--output-format',
+      'plain',
+      '--permission-mode',
+      'auto',
+      '--resume',
+      'grok-sess-1',
+      '--model',
+      'grok-4.7',
+      '--',
+      'follow up',
+    ]);
+    expect(PRESETS.grok.bin).toBe('agent');
+    expect(PRESETS.grok.outputFormat).toBe('grok-plain');
+  });
+
+  it('runs Gemini CLI headless with stream-json, yolo, and resumes with --resume', () => {
+    const fresh = presetArgv(PRESETS.gemini, null, 'context', [], 'do it');
+    expect(fresh).toEqual([
+      '--output-format',
+      'stream-json',
+      '--yolo',
+      '-p',
+      'context\n\ndo it',
+    ]);
+
+    const resumed = presetArgv(PRESETS.gemini, 'gem-123', 'context', [], 'next', 'gemini-2.5-pro');
+    expect(resumed).toEqual([
+      '--output-format',
+      'stream-json',
+      '--yolo',
+      '--resume',
+      'gem-123',
+      '--model',
+      'gemini-2.5-pro',
+      '-p',
+      'next',
+    ]);
+    expect(PRESETS.gemini.outputFormat).toBe('gemini-stream-json');
+  });
+
+  it('runs Aider headless with --yes-always --no-auto-commits and --message', () => {
+    const argv = presetArgv(PRESETS.aider, null, 'context', ['--dark-mode'], 'fix bug', 'gpt-5');
+    expect(argv).toEqual([
+      '--yes-always',
+      '--no-auto-commits',
+      '--dark-mode',
+      '--model',
+      'gpt-5',
+      '--message',
+      'context\n\nfix bug',
+    ]);
+    expect(PRESETS.aider.outputFormat).toBe('aider-plain');
+  });
+
+  it('runs Goose headless with run --no-session / --name and --text', () => {
+    const fresh = presetArgv(PRESETS.goose, null, '', [], 'ship it');
+    expect(fresh).toEqual(['run', '--no-session', '--text', 'ship it']);
+
+    const resumed = presetArgv(PRESETS.goose, 'issue-42', '', [], 'continue', 'claude-sonnet');
+    expect(resumed).toEqual([
+      'run',
+      '--name',
+      'issue-42',
+      '--model',
+      'claude-sonnet',
+      '--text',
+      'continue',
+    ]);
+    expect(PRESETS.goose.outputFormat).toBe('goose-plain');
+  });
+
+  it('runs Amp headless with -x --stream-json and resumes threads', () => {
+    const fresh = presetArgv(PRESETS.amp, null, '', [], 'refactor');
+    expect(fresh).toEqual(['-x', '--stream-json', '--', 'refactor']);
+
+    const resumed = presetArgv(PRESETS.amp, 'T-99', '', [], 'keep going', 'sonnet');
+    expect(resumed).toEqual([
+      'threads',
+      'continue',
+      'T-99',
+      '-x',
+      '--stream-json',
+      '--model',
+      'sonnet',
+      '--',
+      'keep going',
+    ]);
+    expect(PRESETS.amp.outputFormat).toBe('amp-stream-json');
+  });
+
   // A member's message reaches the CLI on stdin or behind what keeps it from being read as
   // an option, so one beginning with a hyphen stays the task.
   it('never leaves a message where the CLI reads it as an option', () => {
@@ -114,7 +230,7 @@ describe('preset arguments', () => {
     for (const preset of Object.values(PRESETS)) {
       const argv = presetArgv(preset, 'sess', '', [], message);
       if (preset.promptVia === 'stdin') expect(argv).not.toContain(message);
-      else expect(['--', '-p']).toContain(argv.at(-2) ?? '');
+      else expect(['--', '-p', '--message', '--text']).toContain(argv.at(-2) ?? '');
     }
   });
 
@@ -163,5 +279,132 @@ describe('usableSession', () => {
     expect(usableSession('--dangerously-skip-permissions')).toBeNull();
     expect(usableSession('a b')).toBeNull();
     expect(usableSession(null)).toBeNull();
+  });
+});
+
+describe('resolveHarnessName', () => {
+  it('resolves canonical names and aliases case-insensitively', () => {
+    expect(resolveHarnessName('agy')).toBe('antigravity');
+    expect(resolveHarnessName('agent')).toBe('grok');
+    expect(resolveHarnessName('grok-build')).toBe('grok');
+    expect(resolveHarnessName('claude-code')).toBe('claude');
+    expect(resolveHarnessName('gemini-cli')).toBe('gemini');
+    expect(resolveHarnessName('codex-cli')).toBe('codex');
+    expect(resolveHarnessName('github-copilot')).toBe('copilot');
+    expect(resolveHarnessName('oh-my-pi')).toBe('omp');
+    expect(resolveHarnessName('mastra-code')).toBe('mastracode');
+    expect(resolveHarnessName('  GEMINI  ')).toBe('gemini');
+    expect(resolveHarnessName('unknown-cli')).toBeNull();
+    expect(resolveHarnessName('')).toBeNull();
+  });
+});
+
+describe('interactiveArgv', () => {
+  it('supports interactive launch across every registered preset', () => {
+    for (const name of PRESET_NAMES) {
+      const preset = PRESETS[name];
+      expect(preset.interactive?.supported).toBe(true);
+      const spec = interactiveArgv(preset, {
+        sessionId: 'sess-1',
+        systemPrompt: 'sys rules',
+        systemFile: '/tmp/sys.txt',
+        prompt: '--fix this',
+        promptFile: '/tmp/prompt.txt',
+        extraArgs: ['--verbose'],
+        model: 'test-model',
+        cwd: '/repo',
+      });
+      expect(spec).not.toBeNull();
+      expect(spec!.bin).toBe(preset.bin);
+      expect(spec!.args).toContain('--verbose');
+      expect(spec!.args).toContain('--model');
+      expect(spec!.args).toContain('test-model');
+      // Never place a bare hyphen-prefixed prompt as an unguarded positional argument.
+      const idx = spec!.args.indexOf('--fix this');
+      if (idx !== -1) {
+        expect(spec!.args[idx - 1]).toBe('--');
+      }
+    }
+  });
+
+  it('builds Grok interactive args with system file, cwd, session resume, and long-prompt fallback', () => {
+    const spec = interactiveArgv(PRESETS.grok, {
+      sessionId: 'grok-9',
+      systemPrompt: 'ignored when systemFile set',
+      systemFile: '/tmp/sys.txt',
+      prompt: 'x'.repeat(100_001),
+      promptFile: '/tmp/prompt.txt',
+      extraArgs: [],
+      model: 'grok-4.7',
+      cwd: '/work/app',
+    });
+    expect(spec).toEqual({
+      bin: 'agent',
+      args: [
+        '--cwd',
+        '/work/app',
+        '--system-prompt-file',
+        '/tmp/sys.txt',
+        '--model',
+        'grok-4.7',
+        '--resume',
+        'grok-9',
+        '--',
+        'Read the task in /tmp/prompt.txt and do it.',
+      ],
+      promptVia: 'arg',
+    });
+  });
+
+  it('returns empty promptVia none when interactive prompt is empty', () => {
+    const spec = interactiveArgv(PRESETS.gemini, {
+      sessionId: null,
+      systemPrompt: 'sys',
+      prompt: '',
+      extraArgs: [],
+      cwd: '/repo',
+    });
+    expect(spec).toEqual({ bin: 'gemini', args: [], promptVia: 'none' });
+  });
+});
+
+describe('createCustomPreset', () => {
+  it('builds headless and interactive specs from a custom CLI template', () => {
+    const custom = createCustomPreset({
+      bin: 'my-agent',
+      promptVia: 'arg',
+      systemPromptFlag: '--sys',
+      head: ['run', '--auto'],
+      resumeArgs: (id) => ['--session', id],
+      tail: ['--'],
+    });
+    expect(custom.outputFormat).toBe('plain');
+    expect(presetArgv(custom, 's1', 'ctx', ['--fast'], 'do work', 'm1')).toEqual([
+      'run',
+      '--auto',
+      '--session',
+      's1',
+      '--sys',
+      'ctx',
+      '--fast',
+      '--model',
+      'm1',
+      '--',
+      'do work',
+    ]);
+    expect(
+      interactiveArgv(custom, {
+        sessionId: 's1',
+        systemPrompt: 'ctx',
+        prompt: 'hello',
+        extraArgs: [],
+        model: 'm1',
+        cwd: '/repo',
+      }),
+    ).toEqual({
+      bin: 'my-agent',
+      args: ['run', '--auto', '--session', 's1', '--sys', 'ctx', '--model', 'm1', '--', 'hello'],
+      promptVia: 'arg',
+    });
   });
 });

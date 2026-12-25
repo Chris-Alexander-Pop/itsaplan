@@ -74,7 +74,7 @@ describe('startListener', () => {
 
   async function post(body: string, secret: string | null, method = 'POST') {
     const headers: Record<string, string> = { 'content-type': 'application/json' };
-    if (secret) headers['x-itsaplan-signature'] = sign(secret, body);
+    if (secret) headers['x-flightdeck-signature'] = sign(secret, body);
     return fetch(`http://127.0.0.1:${listener!.port}/agent`, {
       method,
       headers,

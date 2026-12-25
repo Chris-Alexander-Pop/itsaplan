@@ -8,16 +8,16 @@ import { loadConfig } from '../config';
 // wrong merge is silent: the runner starts, it just works for the wrong agent or with the
 // wrong CLI.
 
-const ITSAPLAN_VARS = Object.keys(process.env).filter((name) => name.startsWith('ITSAPLAN_'));
-const saved = Object.fromEntries(ITSAPLAN_VARS.map((name) => [name, process.env[name]]));
+const FLIGHTDECK_VARS = Object.keys(process.env).filter((name) => name.startsWith('FLIGHTDECK_'));
+const saved = Object.fromEntries(FLIGHTDECK_VARS.map((name) => [name, process.env[name]]));
 
 let dir: string;
 
 beforeEach(async () => {
-  for (const name of Object.keys(process.env).filter((name) => name.startsWith('ITSAPLAN_'))) {
+  for (const name of Object.keys(process.env).filter((name) => name.startsWith('FLIGHTDECK_'))) {
     delete process.env[name];
   }
-  dir = await mkdtemp(join(tmpdir(), 'itsaplan-runner-'));
+  dir = await mkdtemp(join(tmpdir(), 'flightdeck-runner-'));
 });
 
 afterAll(() => {
@@ -25,7 +25,7 @@ afterAll(() => {
 });
 
 async function load(file: Record<string, unknown>, overrides = {}) {
-  const path = join(dir, 'itsaplan-runner.json');
+  const path = join(dir, 'flightdeck-runner.json');
   await writeFile(path, JSON.stringify(file));
   return loadConfig(path, overrides);
 }
@@ -45,7 +45,7 @@ describe('one agent', () => {
   });
 
   it('takes the key from the environment, so it stays out of the file', async () => {
-    process.env.ITSAPLAN_API_KEY = 'key-env';
+    process.env.FLIGHTDECK_API_KEY = 'key-env';
     const [config] = await load(base);
     expect(config.apiKey).toBe('key-env');
   });
@@ -55,12 +55,12 @@ describe('one agent', () => {
     expect(config.cwd).toBe(`${homedir()}/work/repo`);
   });
 
-  it('leaves beadsMode off unless the file or ITSAPLAN_BEADS_MODE turns it on', async () => {
+  it('leaves beadsMode off unless the file or FLIGHTDECK_BEADS_MODE turns it on', async () => {
     const [off] = await load({ ...base, apiKey: 'key-a' });
     expect(off.beadsMode).toBe(false);
     const [on] = await load({ ...base, apiKey: 'key-a', beadsMode: true });
     expect(on.beadsMode).toBe(true);
-    process.env.ITSAPLAN_BEADS_MODE = '1';
+    process.env.FLIGHTDECK_BEADS_MODE = '1';
     const [fromEnv] = await load({ ...base, apiKey: 'key-a' });
     expect(fromEnv.beadsMode).toBe(true);
   });
@@ -120,8 +120,8 @@ describe('several agents', () => {
   });
 
   it('gives an entry priority over the environment, which describes them all', async () => {
-    process.env.ITSAPLAN_AGENT = 'codex';
-    process.env.ITSAPLAN_API_KEY = 'key-env';
+    process.env.FLIGHTDECK_AGENT = 'codex';
+    process.env.FLIGHTDECK_API_KEY = 'key-env';
     const [shared, own] = await load({
       url: base.url,
       agents: [{ apiKey: 'key-a' }, { apiKey: 'key-b', agent: 'antigravity' }],
@@ -152,8 +152,8 @@ describe('listen', () => {
     });
     expect(config).toMatchObject({ listen: 4000, signingSecret: 'whsec_a' });
 
-    process.env.ITSAPLAN_LISTEN = '4100';
-    process.env.ITSAPLAN_SIGNING_SECRET = 'whsec_env';
+    process.env.FLIGHTDECK_LISTEN = '4100';
+    process.env.FLIGHTDECK_SIGNING_SECRET = 'whsec_env';
     const [fromEnv] = await load({ ...base, apiKey: 'key-a' });
     expect(fromEnv).toMatchObject({ listen: 4100, signingSecret: 'whsec_env' });
   });
@@ -172,6 +172,26 @@ describe('listen', () => {
         load({ ...base, apiKey: 'key-a', listen, signingSecret: 'whsec_a' }),
       ).rejects.toThrow('listen must be a port');
     }
+  });
+
+  it('accepts new presets and resolves harness aliases to canonical names', async () => {
+    const [grok] = await load({ ...base, agent: 'agent', apiKey: 'key-a' });
+    expect(grok).toMatchObject({ agent: 'grok', outputFormat: 'grok-plain' });
+
+    const [gemini] = await load({ ...base, agent: 'gemini-cli', apiKey: 'key-a' });
+    expect(gemini).toMatchObject({ agent: 'gemini', outputFormat: 'gemini-stream-json' });
+
+    const [aider] = await load({ ...base, agent: 'aider', apiKey: 'key-a' });
+    expect(aider).toMatchObject({ agent: 'aider', outputFormat: 'aider-plain' });
+
+    const [goose] = await load({ ...base, agent: 'goose', apiKey: 'key-a' });
+    expect(goose).toMatchObject({ agent: 'goose', outputFormat: 'goose-plain' });
+
+    const [amp] = await load({ ...base, agent: 'amp', apiKey: 'key-a' });
+    expect(amp).toMatchObject({ agent: 'amp', outputFormat: 'amp-stream-json' });
+
+    const [agy] = await load({ ...base, agent: 'agy', apiKey: 'key-a' });
+    expect(agy).toMatchObject({ agent: 'antigravity', outputFormat: 'antigravity-stream-json' });
   });
 
   it('needs a secret of its own for each agent on a port', async () => {

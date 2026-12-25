@@ -40,7 +40,7 @@ describe('runner beadsMode', () => {
       if (command === 'git') return ok(`${cwd}\n`);
       if (command === 'beads-bridge' && args[0] === 'pull') return ok('Synced binding 1\n');
       if (command === 'bd' && args[0] === 'list') {
-        return ok(JSON.stringify([{ id: 'bd-a3f8', external_ref: 'itsaplan:MKT:12' }]));
+        return ok(JSON.stringify([{ id: 'bd-a3f8', external_ref: 'flightdeck:MKT:12' }]));
       }
       if (command === 'bd' && args[0] === 'update') return ok();
       if (command === 'bd' && args[0] === 'prime') return ok('remember: use JWT\n');
@@ -120,7 +120,7 @@ describe('runner beadsMode', () => {
       if (command === 'git') return ok(`${cwd}\n`);
       if (command === 'beads-bridge') return ok();
       if (command === 'bd' && args[0] === 'list') {
-        return ok(JSON.stringify([{ id: 'bd-a3f8', external_ref: 'itsaplan:MKT:12' }]));
+        return ok(JSON.stringify([{ id: 'bd-a3f8', external_ref: 'flightdeck:MKT:12' }]));
       }
       if (command === 'bd') return ok(args[0] === 'prime' ? 'prime\n' : '');
       return { status: 1, stdout: '', stderr: `unexpected ${command}` };

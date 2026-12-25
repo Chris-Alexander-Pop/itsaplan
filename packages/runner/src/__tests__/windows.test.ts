@@ -61,7 +61,7 @@ describe('resolveCommand', () => {
   let dir: string;
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'itsaplan-windows-'));
+    dir = await mkdtemp(join(tmpdir(), 'flightdeck-windows-'));
   });
 
   afterEach(async () => {
@@ -267,7 +267,7 @@ describe.skipIf(process.platform !== 'win32')('execute on Windows', () => {
   };
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'itsaplan-windows-'));
+    dir = await mkdtemp(join(tmpdir(), 'flightdeck-windows-'));
     seen = '';
     await mkdir(join(dir, 'node_modules', 'fake-cli'), { recursive: true });
     await writeFile(join(dir, 'node_modules', 'fake-cli', 'cli.js'), fakeCli);
