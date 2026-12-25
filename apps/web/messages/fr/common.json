@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, one {# ticket ouvert} other {# tickets ouverts}}",
     "loadingPreview": "Chargement de l'aperçu…",
     "previewUnavailable": "Aucun aperçu disponible. Ouvrez le lien pour voir cette page.",
-    "internalPage": "Page ItsAPlan",
+    "internalPage": "Page Flightdeck",
     "internalPreviewUnavailable": "Cette page n'est pas disponible ou vous n'y avez pas accès.",
     "previewNoteCount": "{count, plural, one {# note} other {# notes}}",
     "previewCustomField": "Champ personnalisé",

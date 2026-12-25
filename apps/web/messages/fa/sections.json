@@ -291,9 +291,9 @@
       "title": "قالب‌ها",
       "description": "قالب‌های صفحه و بلوک‌هایی که هر پروژهٔ این فضای کار می‌تواند از آن‌ها شروع کند. فقط مالک و مدیران فضای کار این صفحه را می‌بینند.",
       "pages": "قالب‌های صفحه",
-      "pagesPlans": "در It's a Plan Pro در طرح‌های Team و Pro، و در It's a Plan Cloud در هر طرحی.",
+      "pagesPlans": "در Flightdeck Pro در طرح‌های Team و Pro، و در Flightdeck Cloud در هر طرحی.",
       "blocks": "بلوک‌ها",
-      "blocksPlans": "در It's a Plan Pro در طرح Pro، و در It's a Plan Cloud در طرح Business.",
+      "blocksPlans": "در Flightdeck Pro در طرح Pro، و در Flightdeck Cloud در طرح Business.",
       "columns": {
         "name": "نام",
         "offeredIn": "در دسترس در",

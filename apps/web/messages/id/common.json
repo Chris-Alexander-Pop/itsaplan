@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, other {# tugas terbuka}}",
     "loadingPreview": "Memuat pratinjau…",
     "previewUnavailable": "Pratinjau tidak tersedia. Buka tautan untuk melihat halaman ini.",
-    "internalPage": "Halaman ItsAPlan",
+    "internalPage": "Halaman Flightdeck",
     "internalPreviewUnavailable": "Halaman ini tidak tersedia atau Anda tidak memiliki akses.",
     "previewNoteCount": "{count, plural, one {# catatan} other {# catatan}}",
     "previewCustomField": "Bidang kustom",

@@ -17,7 +17,7 @@
       "cron": "Selon une planification",
       "status": "Quand un ticket entre dans un état"
     },
-    "moreTypes": "Disponible dans It's a Plan Pro",
+    "moreTypes": "Disponible dans Flightdeck Pro",
     "taskOptional": "Tâche (facultatif)",
     "issueTaskPlaceholder": "Rédige les critères d'acceptation dans la description du ticket.",
     "issueTaskHint": "L'agent reçoit le ticket et ce qui lui est arrivé. Ajoute ce qu'il doit en faire.",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "Active",
     "statusPaused": "En pause",
-    "unavailable": "Nécessite It's a Plan Pro",
-    "unavailableHint": "Créé avec It's a Plan Pro. Conservé tel quel, mais ne s'exécute pas ici.",
+    "unavailable": "Nécessite Flightdeck Pro",
+    "unavailableHint": "Créé avec Flightdeck Pro. Conservé tel quel, mais ne s'exécute pas ici.",
     "viewTask": "Voir la tâche",
     "noRunsShort": "Aucune exécution",
     "pause": "Mettre la planification en pause",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "Secret de signature",
     "showExample": "Exemple de {event}",
-    "exampleSignature": "Chaque requête porte <c>X-Itsaplan-Signature: t=…,v1=…</c>. <c>t</c> est l’heure Unix en secondes. <c>v1</c> est le HMAC-SHA256 en hex de <c>t</c>, d’un point et du corps brut, avec le secret de signature comme clé.",
+    "exampleSignature": "Chaque requête porte <c>X-Flightdeck-Signature: t=…,v1=…</c>. <c>t</c> est l’heure Unix en secondes. <c>v1</c> est le HMAC-SHA256 en hex de <c>t</c>, d’un point et du corps brut, avec le secret de signature comme clé.",
     "eventGroups": {
       "issue": "Tickets",
       "comment": "Commentaires",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "Importer depuis Jira",
-      "description": "Transférez un projet Jira Cloud ou Data Center avec son historique. Disponible dans It's a Plan Pro.",
+      "description": "Transférez un projet Jira Cloud ou Data Center avec son historique. Disponible dans Flightdeck Pro.",
       "items": {
         "hierarchy": "Types de tickets, sous-tâches et liens entre tickets",
         "initiatives": "Epics en initiatives, si vous le choisissez",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "Importer depuis Asana",
-      "description": "Transférez un projet Asana avec son historique. Disponible dans It's a Plan Pro.",
+      "description": "Transférez un projet Asana avec son historique. Disponible dans Flightdeck Pro.",
       "items": {
         "hierarchy": "Sous-tâches, jalons, approbations et dépendances",
         "sections": "Sections en étiquettes ou en initiatives, si vous le choisissez",

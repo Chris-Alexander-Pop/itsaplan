@@ -186,7 +186,7 @@
     "workspaces": "Workspace",
     "personalWorkspaces": "Workspace pribadi",
     "personalWorkspacesHint": "Setiap orang mendapat workspace sendiri dengan namanya. Jika nonaktif, akun baru tidak mendapatkannya dan orang hanya bekerja di workspace tempat mereka ditambahkan. Workspace yang sudah ada tetap ada.",
-    "personalWorkspacesLocked": "Akun baru tidak mendapat workspace sendiri dan bekerja di tim tempat mereka diundang. Workspace yang sudah ada tetap. Workspace untuk setiap orang tersedia di It's a Plan Pro.",
+    "personalWorkspacesLocked": "Akun baru tidak mendapat workspace sendiri dan bekerja di tim tempat mereka diundang. Workspace yang sudah ada tetap. Workspace untuk setiap orang tersedia di Flightdeck Pro.",
     "invites": "Undangan",
     "inviteSearch": "Sarankan orang saat mengundang",
     "inviteSearchHint": "Pemilik dan manajer tim dapat menemukan akun dari semua workspace berdasarkan nama atau email. Akun yang cocok muncul saat mereka mengetik di dialog undangan. Jika nonaktif, alamat harus diketik lengkap.",
