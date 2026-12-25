@@ -183,7 +183,7 @@ async function send(
       method,
       headers: {
         Authorization: `Bearer ${token}`,
-        'User-Agent': 'itsaplan',
+        'User-Agent': 'flightdeck',
         ...(body ? { 'Content-Type': 'application/json' } : {}),
         ...headers,
       },

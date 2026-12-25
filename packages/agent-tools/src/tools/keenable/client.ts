@@ -7,7 +7,7 @@ export function keenableAuth(credential: ToolConfig): Record<string, string> {
   return credential.apiKey
     ? { 'X-API-Key': String(credential.apiKey) }
     : // The public endpoints answer 400 to a call that does not name its app.
-      { 'X-Keenable-Title': 'itsaplan' };
+      { 'X-Keenable-Title': 'flightdeck' };
 }
 
 // With an API key a call goes to the keyed endpoint. Without one it goes to the public

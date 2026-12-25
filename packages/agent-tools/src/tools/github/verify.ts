@@ -14,7 +14,7 @@ export async function verifyGithub(
       Authorization: `Bearer ${String(credential.token ?? '')}`,
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': API_VERSION,
-      'User-Agent': 'itsaplan',
+      'User-Agent': 'flightdeck',
     },
     signal,
   });

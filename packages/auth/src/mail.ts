@@ -39,14 +39,14 @@ export function setInstanceBrand(provider?: InstanceBrandProvider): void {
 
 // The instance's name.
 export async function instanceName(): Promise<string> {
-  return (await instanceBrand()).name ?? "It's a Plan";
+  return (await instanceBrand()).name ?? "Flightdeck";
 }
 
 async function emailSite(): Promise<EmailSite> {
   const url = trustedOrigins[0];
   const brand = await instanceBrand();
   return {
-    name: brand.name ?? "It's a Plan",
+    name: brand.name ?? "Flightdeck",
     url,
     logoUrl: brand.logoUrl === undefined ? `${url}/icon-192.png` : brand.logoUrl,
   };
