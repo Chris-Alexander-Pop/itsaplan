@@ -38,8 +38,8 @@ async function setupRepo() {
   const { key } = await auth.api.createApiKey({ body: { userId: owner.userId, name: 'bridge' } });
   const repo = tempDir('beads-bridge-repo-');
   spawnSync('git', ['init', '-q'], { cwd: repo });
-  process.env.ITSAPLAN_API_KEY = key;
-  process.env.ITSAPLAN_API_URL = 'http://localhost:3000';
+  process.env.FLIGHTDECK_API_KEY = key;
+  process.env.FLIGHTDECK_API_URL = 'http://localhost:3000';
   saveConfig({ apiUrl: 'http://localhost:3000', apiKey: key, bindings: [] });
   await initRepo({ cwd: repo, projectKey: 'MKT', fetchImpl: planFetch() });
   return { owner, asOwner, repo, key };
@@ -56,7 +56,7 @@ describe('beads-bridge acceptance', () => {
     for (const dir of temps.splice(0)) rmSync(dir, { recursive: true, force: true });
   });
 
-  it("creates an It's a Plan issue from a local bead", async () => {
+  it("creates an Flightdeck issue from a local bead", async () => {
     const { asOwner, repo } = await setupRepo();
     spawnSync('bd', ['create', 'From beads', '-d', 'Local', '--json'], { cwd: repo });
     await syncRepo({ cwd: repo, fetchImpl: planFetch(), force: true });
@@ -136,7 +136,7 @@ describe('beads-bridge acceptance', () => {
     spawnSync('bd', ['create', 'Linked', '--json'], { cwd: repo });
     await syncRepo({ cwd: repo, fetchImpl: planFetch(), force: true });
     const bead = readBeads(repo)[0]!;
-    expect(bead.externalRef).toMatch(/^itsaplan:MKT:\d+$/);
+    expect(bead.externalRef).toMatch(/^flightdeck:MKT:\d+$/);
     const again = await syncRepo({ cwd: repo, fetchImpl: planFetch() });
     expect(again.skipped).toBe(true);
   }, 30000);

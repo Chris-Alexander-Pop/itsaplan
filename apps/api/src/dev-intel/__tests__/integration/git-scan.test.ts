@@ -58,8 +58,8 @@ describe('beads-bridge git scan', () => {
     writeFileSync(join(repo, 'README.md'), 'one\n');
     spawnSync('git', ['add', 'README.md'], { cwd: repo });
     spawnSync('git', ['commit', '-qm', 'first'], { cwd: repo });
-    process.env.ITSAPLAN_API_KEY = key;
-    process.env.ITSAPLAN_API_URL = 'http://localhost:3000';
+    process.env.FLIGHTDECK_API_KEY = key;
+    process.env.FLIGHTDECK_API_URL = 'http://localhost:3000';
     saveConfig({ apiUrl: 'http://localhost:3000', apiKey: key, bindings: [] });
     const binding = await initRepo({ cwd: repo, projectKey: 'MKT', fetchImpl: planFetch() });
 
