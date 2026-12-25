@@ -21,6 +21,8 @@ COPY packages/mailer/package.json ./packages/mailer/
 COPY packages/net/package.json ./packages/net/
 COPY packages/storage/package.json ./packages/storage/
 COPY packages/runner/package.json ./packages/runner/
+COPY packages/beads-bridge/package.json ./packages/beads-bridge/
+COPY packages/laptop-dispatch/package.json ./packages/laptop-dispatch/
 COPY packages/eslint-config/package.json ./packages/eslint-config/
 # --filter worker installs only the worker workspace and its dependency closure.
 # INSTALL_FLAGS defaults to --production; the test gate overrides it to "".

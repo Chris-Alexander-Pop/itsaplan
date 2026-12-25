@@ -74,7 +74,7 @@ export interface SourceProject {
 // - states/labels/cycles/custom fields are small, unpaginated project-level
 //   lists. A source without one of them returns [].
 // - listIssues walks the source's own pagination for the Discover snapshot.
-// - getIssue re-fetches one issue by id: Create resumes from itsaplan's own
+// - getIssue re-fetches one issue by id: Create resumes from flightdeck's own
 //   import_record snapshot, not from the source's pagination position, so it
 //   needs a single-item fetch rather than a page walk (see the notes file's
 //   "Design consequence" under Pagination).

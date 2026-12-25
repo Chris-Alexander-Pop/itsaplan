@@ -129,7 +129,7 @@ const LABEL_COLORS: Record<string, string> = {
   black: '#344563',
 };
 
-// Trello names its colors ("green", "green_dark"); itsaplan stores a hex value.
+// Trello names its colors ("green", "green_dark"); flightdeck stores a hex value.
 function trelloLabelColor(color: string | null): string | undefined {
   return color ? LABEL_COLORS[color.split('_')[0]!] : undefined;
 }
