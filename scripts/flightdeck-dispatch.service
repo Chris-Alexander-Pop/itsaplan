@@ -1,0 +1,25 @@
+[Unit]
+Description=Flightdeck laptop agent dispatch
+After=default.target
+
+[Service]
+Type=simple
+Environment=HOME=%h
+Environment=NODE_EXTRA_CA_CERTS=%h/.config/flightdeck/ca.crt
+Environment=WAYLAND_DISPLAY=wayland-1
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+Environment=SSH_AUTH_SOCK=/run/user/%U/gnupg/S.gpg-agent.ssh
+Environment=PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=LANG=en_US.UTF-8
+Environment=TERM=xterm-256color
+WorkingDirectory=%h/Engineering/flightdeck
+ExecStart=%h/.local/share/mise/shims/bun %h/Engineering/flightdeck/packages/laptop-dispatch/src/index.ts
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target
