@@ -1,6 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { PRESETS, PRESET_NAMES, isPresetName, type Preset, type PresetName } from './presets';
+import {
+  PRESETS,
+  PRESET_NAMES,
+  resolveHarnessName,
+  type Preset,
+  type PresetName,
+} from './presets';
 
 // Two ways to say what to run. `agent` names a CLI the runner knows (see presets.ts) and
 // the runner builds the invocation, which is what lets it resume that CLI's sessions.
@@ -45,7 +51,7 @@ export interface RunnerConfig {
   beadsMode?: boolean;
 }
 
-const OUTPUT_FORMATS = [
+export const OUTPUT_FORMATS = [
   'text',
   'claude-stream-json',
   'codex-jsonl',
@@ -54,6 +60,12 @@ const OUTPUT_FORMATS = [
   'copilot-json',
   'pi-json',
   'mastracode-jsonl',
+  'gemini-stream-json',
+  'amp-stream-json',
+  'plain',
+  'grok-plain',
+  'aider-plain',
+  'goose-plain',
 ] as const;
 
 export type OutputFormat = (typeof OUTPUT_FORMATS)[number];
@@ -99,10 +111,11 @@ function outputFormatFrom(value: unknown, preset: Preset | undefined): OutputFor
 function agentFrom(value: unknown): PresetName | undefined {
   const name = textOf(value);
   if (!name) return undefined;
-  if (!isPresetName(name)) {
+  const resolved = resolveHarnessName(name);
+  if (!resolved) {
     throw new Error(`agent must be one of ${PRESET_NAMES.join(', ')}`);
   }
-  return name;
+  return resolved;
 }
 
 function boolFrom(value: unknown, fallback: boolean): boolean {
@@ -275,18 +288,18 @@ function assertSecretsApart(configs: RunnerConfig[]): void {
 function sharedFields(file: Fields, overrides: ConfigOverrides): Fields {
   const env = process.env;
   const outside: Fields = {
-    url: env.ITSAPLAN_URL,
-    apiKey: env.ITSAPLAN_API_KEY,
-    agent: overrides.agent ?? env.ITSAPLAN_AGENT,
-    command: env.ITSAPLAN_COMMAND,
-    cwd: env.ITSAPLAN_CWD,
-    concurrency: env.ITSAPLAN_CONCURRENCY,
-    pollIntervalMs: env.ITSAPLAN_POLL_INTERVAL_MS,
-    timeoutMs: env.ITSAPLAN_TIMEOUT_MS,
-    outputFormat: env.ITSAPLAN_OUTPUT_FORMAT,
-    listen: env.ITSAPLAN_LISTEN,
-    signingSecret: env.ITSAPLAN_SIGNING_SECRET,
-    beadsMode: env.ITSAPLAN_BEADS_MODE,
+    url: env.FLIGHTDECK_URL,
+    apiKey: env.FLIGHTDECK_API_KEY,
+    agent: overrides.agent ?? env.FLIGHTDECK_AGENT,
+    command: env.FLIGHTDECK_COMMAND,
+    cwd: env.FLIGHTDECK_CWD,
+    concurrency: env.FLIGHTDECK_CONCURRENCY,
+    pollIntervalMs: env.FLIGHTDECK_POLL_INTERVAL_MS,
+    timeoutMs: env.FLIGHTDECK_TIMEOUT_MS,
+    outputFormat: env.FLIGHTDECK_OUTPUT_FORMAT,
+    listen: env.FLIGHTDECK_LISTEN,
+    signingSecret: env.FLIGHTDECK_SIGNING_SECRET,
+    beadsMode: env.FLIGHTDECK_BEADS_MODE,
   };
   // A variable that is not set says nothing about the field, so it must not overwrite it.
   for (const [field, value] of Object.entries(outside)) {

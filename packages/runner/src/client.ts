@@ -4,6 +4,8 @@ import type { RunnerConfig } from './config';
 // The agent's API key is the whole authorization: it identifies the agent, and the server
 // only ever hands back that agent's work.
 
+export type ExecutionMode = 'headless' | 'interactive';
+
 export interface Run {
   attempts: number;
   traceEvents?: boolean;
@@ -17,6 +19,10 @@ export interface Run {
   sessionId?: string | null;
   // The model this run asked for. Null or absent leaves the harness default.
   model?: string | null;
+  // Execution mode requested for local dispatchers ('headless' or 'interactive').
+  executionMode?: ExecutionMode | null;
+  // Optional harness override for local dispatchers (e.g. claude, codex, grok).
+  harness?: string | null;
   // Whether the server accepts reasoning events; absent from an older server, which
   // refuses them.
   thinkingEvents?: boolean;
@@ -39,6 +45,10 @@ export interface ChatMessage {
   sessionId: string | null;
   // The model this turn asked for. Null or absent leaves the harness default.
   model?: string | null;
+  // Execution mode requested for local dispatchers ('headless' or 'interactive').
+  executionMode?: ExecutionMode | null;
+  // Optional harness override for local dispatchers.
+  harness?: string | null;
   // Whether the server accepts the CUSTOM `usage` event; absent from an older server.
   usageEvents?: boolean;
 }

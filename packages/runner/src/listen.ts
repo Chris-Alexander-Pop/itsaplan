@@ -137,7 +137,7 @@ export function startListener(port: number, agents: ListenAgent[], log: Log): Pr
     }
     readBody(req).then(
       (body) => {
-        const header = req.headers['x-itsaplan-signature'];
+        const header = req.headers['x-flightdeck-signature'];
         const agent =
           typeof header === 'string'
             ? served.find((candidate) => verifySignature(candidate.secret, header, body))

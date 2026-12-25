@@ -1,4 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
+import type { ExecutionMode } from './client';
 import { presetOf, type RunnerConfig } from './config';
 import { tail } from './cut';
 import { presetArgv, presetPrompt, usableSession, type Preset } from './presets';
@@ -18,8 +19,10 @@ export interface Task {
   env: Record<string, string>;
   // The coding agent session to resume, for a preset that keeps them.
   sessionId?: string | null;
-  // The model the claim asked for. Custom commands read it from ITSAPLAN_MODEL.
+  // The model the claim asked for. Custom commands read it from FLIGHTDECK_MODEL.
   model?: string | null;
+  // The execution mode resolved for this run, exposed to custom commands.
+  executionMode?: ExecutionMode | null;
 }
 
 export interface Outcome {
@@ -37,11 +40,12 @@ function childEnv(config: RunnerConfig, task: Task): Record<string, string> {
   return {
     ...(process.env as Record<string, string>),
     ...config.env,
-    ITSAPLAN_URL: config.url,
-    ITSAPLAN_API_KEY: config.apiKey,
+    FLIGHTDECK_URL: config.url,
+    FLIGHTDECK_API_KEY: config.apiKey,
     ...task.env,
-    ...(task.model ? { ITSAPLAN_MODEL: task.model } : {}),
-    ITSAPLAN_TIMEOUT_MS: String(config.timeoutMs),
+    ...(task.model ? { FLIGHTDECK_MODEL: task.model } : {}),
+    ...(task.executionMode ? { FLIGHTDECK_EXECUTION_MODE: task.executionMode } : {}),
+    FLIGHTDECK_TIMEOUT_MS: String(config.timeoutMs),
   };
 }
 

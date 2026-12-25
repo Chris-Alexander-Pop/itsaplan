@@ -1,5 +1,6 @@
 import type { OutputFormat } from './config';
 import { headAndTail, splitsSurrogatePair } from './cut';
+import { ExtraFormatParser, isExtraOutputFormat } from './parsers/extra-formats';
 
 // Turns what the command prints into AG-UI events (https://docs.ag-ui.com), which is what
 // the server stores and the chat reads. A CLI that reports its own stream also carries the
@@ -113,6 +114,7 @@ export class AnswerStream {
   // The flush in flight, so the next one waits for it instead of racing it.
   private sending: Promise<void> = Promise.resolve();
   private readonly usage: UsageReader;
+  private readonly extraParser: ExtraFormatParser | null;
 
   // Reasoning and model calls are sent only to an instance that accepts them: an older one
   // refuses the whole batch that holds one. A chat answer shows no reasoning either.
@@ -123,6 +125,7 @@ export class AnswerStream {
     private readonly send: (events: AgUiEvent[]) => Promise<void>,
     private readonly sends: { thinking?: boolean; usage?: boolean } = {},
   ) {
+    this.extraParser = isExtraOutputFormat(format) ? new ExtraFormatParser(format) : null;
     this.usage = new UsageReader(
       format,
       sends.usage ? (call) => this.appendUsage(call) : undefined,
@@ -158,6 +161,7 @@ export class AnswerStream {
 
   // The size of the conversation's context after this answer, as the reader saw it.
   contextUsage(): ContextUsage | null | undefined {
+    if (this.extraParser) return this.extraParser.contextUsage() ?? undefined;
     return this.usage.value();
   }
 
@@ -274,6 +278,33 @@ export class AnswerStream {
   // Anything unrecognised is ignored: these formats carry more than a chat needs, and a
   // new message type is not an error.
   private readLine(line: string): void {
+    if (this.extraParser) {
+      for (const event of this.extraParser.parseLine(line)) {
+        switch (event.kind) {
+          case 'session':
+            this.sessionId ??= event.sessionId;
+            break;
+          case 'text':
+            this.appendText(event.delta);
+            break;
+          case 'thinking':
+            this.appendThinking(event.delta);
+            break;
+          case 'tool_call':
+            this.pushToolCall(event.toolCallId, event.toolCallName, event.args);
+            break;
+          case 'tool_result':
+            this.pushToolResult(event.toolCallId, event.content);
+            break;
+          case 'usage':
+            if (this.sends.usage) this.appendUsage(event.usage);
+            break;
+          case 'context_usage':
+            break;
+        }
+      }
+      return;
+    }
     const trimmed = line.trim();
     if (!trimmed) return;
     let parsed: unknown;
@@ -688,11 +719,14 @@ export class UsageReader {
   // A Claude Code subagent's calls are not streamed: each is read off the first line of
   // its assistant message, which every block of the message repeats.
   private readonly claudeSubagentCalls = new Set<string>();
+  private readonly extraParser: ExtraFormatParser | null;
 
   constructor(
     private readonly format: OutputFormat,
     private readonly onCall?: (call: CallUsage) => void,
-  ) {}
+  ) {
+    this.extraParser = isExtraOutputFormat(format) ? new ExtraFormatParser(format) : null;
+  }
 
   // Reads whatever arrived, whole lines first and the rest on the next chunk. Lets a
   // caller that only wants the counts pass the command's output straight through.
@@ -720,6 +754,13 @@ export class UsageReader {
   }
 
   private readText(line: string): void {
+    if (this.extraParser) {
+      for (const event of this.extraParser.parseLine(line)) {
+        if (event.kind === 'context_usage') this.last = event.usage;
+        else if (event.kind === 'usage') this.onCall?.(event.usage);
+      }
+      return;
+    }
     const trimmed = line.trim();
     if (!trimmed) return;
     try {

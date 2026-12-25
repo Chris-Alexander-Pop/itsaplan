@@ -18,7 +18,7 @@ const ERROR_BACKOFF_MS = 5_000;
 const CATALOG_REFRESH_MS = 5 * 60_000;
 
 function prefixOf(name: string): string {
-  return name ? `[itsaplan-runner ${name}]` : '[itsaplan-runner]';
+  return name ? `[flightdeck-runner ${name}]` : '[flightdeck-runner]';
 }
 
 function logFor(name: string): Log {
@@ -226,7 +226,7 @@ function settle(name: string, work: Promise<void>): Promise<boolean> {
 async function main(): Promise<void> {
   const cli = parseArgv(process.argv.slice(2));
   const configPath =
-    cli.configPath ?? process.env.ITSAPLAN_RUNNER_CONFIG ?? './itsaplan-runner.json';
+    cli.configPath ?? process.env.FLIGHTDECK_RUNNER_CONFIG ?? './flightdeck-runner.json';
   const configs = await loadConfig(configPath, { agent: cli.agent, args: cli.args });
   let stop!: () => void;
   const state: State = { stopping: false, stopped: new Promise((resolve) => (stop = resolve)) };
@@ -265,6 +265,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((err) => {
-  console.error(`[itsaplan-runner] ${err instanceof Error ? err.message : String(err)}`);
+  console.error(`[flightdeck-runner] ${err instanceof Error ? err.message : String(err)}`);
   process.exit(1);
 });
