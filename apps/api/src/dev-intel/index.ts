@@ -16,6 +16,11 @@ import {
 import { getBinding, ingestTelemetry, pullBeads, pushBeads, upsertBinding } from './service';
 
 export { metricsRoutes } from './metrics-routes';
+export { multigitRoutes } from './multigit-routes';
+export { graphRoutes } from './graph-routes';
+export { portfolioRoutes } from './portfolio-routes';
+export { boardDefaultsRoutes } from './board-defaults-routes';
+export { remoteGitRoutes } from './remote-git-routes';
 
 export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: ['Beads'] } })
   .use(authContext)
@@ -25,7 +30,7 @@ export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: 
     detail: {
       summary: 'Create or update a Beads repository binding',
       description:
-        "Bind a Git repository to an It's a Plan project and store the sync maps used by beads-bridge.",
+        "Bind a Git repository to an Flightdeck project and store the sync maps used by beads-bridge.",
     },
   })
   .get(
@@ -49,7 +54,7 @@ export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: 
       body: pushBody,
       response: { 200: PushResultResponse, ...commonErrors },
       detail: {
-        summary: "Push local Beads into It's a Plan",
+        summary: "Push local Beads into Flightdeck",
         description:
           'Upsert beads with a server-side 3-way merge, project edges, recompute Ready Queue fields, and mirror Beads memories into the project Agent Memory doc.',
       },
@@ -78,7 +83,7 @@ export const beadsSyncRoutes = new Elysia({ name: 'beads-sync', detail: { tags: 
       query: pullQuery,
       response: { 200: PullResponse, ...accessErrors },
       detail: {
-        summary: "Pull It's a Plan changes for a Beads binding",
+        summary: "Pull Flightdeck changes for a Beads binding",
         description:
           'Return linked issues changed since the last sync, unlinked project issues when remote-create is on, and orphaned links.',
       },
