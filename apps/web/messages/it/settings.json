@@ -17,7 +17,7 @@
       "cron": "Secondo una pianificazione",
       "status": "Quando un'issue entra in uno stato"
     },
-    "moreTypes": "Disponibile in It's a Plan Pro",
+    "moreTypes": "Disponibile in Flightdeck Pro",
     "taskOptional": "Task (facoltativo)",
     "issueTaskPlaceholder": "Scrivi i criteri di accettazione nella descrizione dell'issue.",
     "issueTaskHint": "L'agente riceve l'issue e ciò che le è successo. Aggiungi cosa farne.",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "Attivo",
     "statusPaused": "In pausa",
-    "unavailable": "Richiede It's a Plan Pro",
-    "unavailableHint": "Creato con It's a Plan Pro. Resta com'è, ma non viene eseguito qui.",
+    "unavailable": "Richiede Flightdeck Pro",
+    "unavailableHint": "Creato con Flightdeck Pro. Resta com'è, ma non viene eseguito qui.",
     "viewTask": "Vedi task",
     "noRunsShort": "Nessuna esecuzione",
     "pause": "Metti in pausa la pianificazione",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "Segreto di firma",
     "showExample": "Esempio di {event}",
-    "exampleSignature": "Ogni richiesta porta <c>X-Itsaplan-Signature: t=…,v1=…</c>. <c>t</c> è l’ora Unix in secondi. <c>v1</c> è l’HMAC-SHA256 in hex di <c>t</c>, un punto e il corpo grezzo, con il segreto di firma come chiave.",
+    "exampleSignature": "Ogni richiesta porta <c>X-Flightdeck-Signature: t=…,v1=…</c>. <c>t</c> è l’ora Unix in secondi. <c>v1</c> è l’HMAC-SHA256 in hex di <c>t</c>, un punto e il corpo grezzo, con il segreto di firma come chiave.",
     "eventGroups": {
       "issue": "Elementi di lavoro",
       "comment": "Commenti",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "Importa da Jira",
-      "description": "Sposta un progetto Jira Cloud o Data Center con la sua storia. Disponibile in It's a Plan Pro.",
+      "description": "Sposta un progetto Jira Cloud o Data Center con la sua storia. Disponibile in Flightdeck Pro.",
       "items": {
         "hierarchy": "Tipi di issue, sotto-task e link tra issue",
         "initiatives": "Epics come iniziative, se lo scegli",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "Importa da Asana",
-      "description": "Sposta un progetto Asana con la sua storia. Disponibile in It's a Plan Pro.",
+      "description": "Sposta un progetto Asana con la sua storia. Disponibile in Flightdeck Pro.",
       "items": {
         "hierarchy": "Sotto-task, milestone, approvazioni e dipendenze",
         "sections": "Sezioni come etichette o iniziative, se lo scegli",

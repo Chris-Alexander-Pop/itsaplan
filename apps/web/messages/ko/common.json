@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, other {열린 이슈 #개}}",
     "loadingPreview": "미리보기 불러오는 중…",
     "previewUnavailable": "미리보기를 사용할 수 없습니다. 링크를 열어 페이지를 확인하세요.",
-    "internalPage": "ItsAPlan 페이지",
+    "internalPage": "Flightdeck 페이지",
     "internalPreviewUnavailable": "이 페이지를 사용할 수 없거나 접근 권한이 없습니다.",
     "previewNoteCount": "{count, plural, one {#개의 노트} other {#개의 노트}}",
     "previewCustomField": "사용자 지정 필드",

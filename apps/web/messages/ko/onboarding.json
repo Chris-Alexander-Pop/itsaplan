@@ -4,7 +4,7 @@
   "next": "다음",
   "start": "시작하기",
   "getInPro": "Pro에서 사용하기",
-  "proNote": "It's a Plan Pro에서 사용할 수 있습니다.",
+  "proNote": "Flightdeck Pro에서 사용할 수 있습니다.",
   "replay": "제품 둘러보기 열기",
   "slides": {
     "dashboards": {
@@ -196,11 +196,11 @@
   },
   "showcase": {
     "title": "회사를 목록에 추가하세요",
-    "body": "로고, 웹사이트, 팀이 It's a Plan에서 어떻게 일하는지 짧은 소개를 보내 주세요. 모든 요청을 검토하며, 로고는 언제든지 내릴 수 있습니다.",
+    "body": "로고, 웹사이트, 팀이 Flightdeck에서 어떻게 일하는지 짧은 소개를 보내 주세요. 모든 요청을 검토하며, 로고는 언제든지 내릴 수 있습니다.",
     "open": "회사 추가",
     "dismiss": "괜찮습니다",
     "art": {
-      "heading": "It's a Plan을 사용하는 곳",
+      "heading": "Flightdeck을 사용하는 곳",
       "yourLogo": "회사 로고"
     }
   }

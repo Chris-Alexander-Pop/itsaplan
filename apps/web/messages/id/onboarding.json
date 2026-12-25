@@ -4,7 +4,7 @@
   "next": "Berikutnya",
   "start": "Mulai",
   "getInPro": "Dapatkan di Pro",
-  "proNote": "Tersedia di It's a Plan Pro.",
+  "proNote": "Tersedia di Flightdeck Pro.",
   "replay": "Buka tur produk",
   "slides": {
     "dashboards": {
@@ -196,11 +196,11 @@
   },
   "showcase": {
     "title": "Tambahkan perusahaan Anda ke daftar",
-    "body": "Kirim logo, situs web, dan beberapa kata tentang cara tim Anda bekerja di It's a Plan. Kami memeriksa setiap permintaan, dan Anda bisa menurunkan logo kapan saja.",
+    "body": "Kirim logo, situs web, dan beberapa kata tentang cara tim Anda bekerja di Flightdeck. Kami memeriksa setiap permintaan, dan Anda bisa menurunkan logo kapan saja.",
     "open": "Tambahkan perusahaan saya",
     "dismiss": "Tidak, terima kasih",
     "art": {
-      "heading": "Siapa yang memakai It's a Plan",
+      "heading": "Siapa yang memakai Flightdeck",
       "yourLogo": "Logo Anda"
     }
   }
