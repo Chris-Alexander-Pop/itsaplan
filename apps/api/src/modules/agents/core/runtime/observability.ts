@@ -21,7 +21,7 @@ export function getMastra(): Mastra {
       observability: new Observability({
         configs: {
           default: {
-            serviceName: 'itsaplan-agents',
+            serviceName: 'flightdeck-agents',
             exporters: [new TraceExporter()],
           },
         },

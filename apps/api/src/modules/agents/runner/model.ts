@@ -1,6 +1,47 @@
 import { t } from 'elysia';
 import { agentRunTrigger, contextUsageBody, AgUiEvent, reportedSessionId } from '../model';
 
+export const executionModeSchema = t.Union([t.Literal('headless'), t.Literal('interactive')], {
+  description: 'Whether a local dispatcher runs this agent silently (headless) or in a terminal window (interactive).',
+});
+
+export const executionTerminalSchema = t.Union(
+  [t.Literal('ghostty'), t.Literal('tmux'), t.Literal('kitty'), t.Literal('custom')],
+  {
+    description: 'Preferred local terminal emulator for interactive mode.',
+  },
+);
+
+export const agentExecutionModeParams = t.Object({
+  agentId: t.Numeric({ minimum: 1, multipleOf: 1 }),
+});
+
+export const agentExecutionModeBody = t.Object({
+  executionMode: executionModeSchema,
+  harness: t.Optional(t.Nullable(t.String({ maxLength: 100 }))),
+  terminal: t.Optional(t.Nullable(executionTerminalSchema)),
+});
+
+export const AgentExecutionModeResponse = t.Object({
+  agentId: t.Number(),
+  executionMode: executionModeSchema,
+  harness: t.Nullable(t.String()),
+  terminal: t.Nullable(executionTerminalSchema),
+  updatedAt: t.Nullable(t.String()),
+});
+
+export const runExecutionModeBody = t.Object({
+  executionMode: executionModeSchema,
+  harness: t.Optional(t.Nullable(t.String({ maxLength: 100 }))),
+});
+
+export const RunExecutionModeResponse = t.Object({
+  runId: t.Number(),
+  agentId: t.Number(),
+  executionMode: executionModeSchema,
+  harness: t.Nullable(t.String()),
+});
+
 // The run handed to a runner (RunnerRun from the service). `prompt` is the framed
 // task, `systemPrompt` the instructions about the run itself; a runner passes the
 // first on stdin and the second to whatever its command calls a system prompt.
@@ -34,6 +75,13 @@ export const RunnerRunResponse = t.Object({
     t.String({
       description:
         'The model this run asked for. Null leaves the harness default. An older runner ignores it.',
+    }),
+  ),
+  executionMode: executionModeSchema,
+  harness: t.Nullable(
+    t.String({
+      description:
+        'Optional harness override for this run (e.g. claude, codex, grok). Null uses the dispatcher default.',
     }),
   ),
 });

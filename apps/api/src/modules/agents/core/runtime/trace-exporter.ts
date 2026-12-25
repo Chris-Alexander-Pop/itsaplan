@@ -223,7 +223,7 @@ const WRITE_TRIES = 3;
 const RETRY_MS = 500;
 
 export class TraceExporter extends BaseExporter {
-  name = 'itsaplan-traces';
+  name = 'flightdeck-traces';
   #queue: AnyExportedSpan[] = [];
   #writing: Promise<void> | null = null;
   // Projects whose queue is told of new steps once the timer fires, so a run that streams

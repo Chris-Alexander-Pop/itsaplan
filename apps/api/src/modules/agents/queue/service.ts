@@ -40,6 +40,15 @@ import {
   runDocumentVisibleTo,
 } from '../core/run-queue';
 import { emitRunsCanceled } from '../core/run-finished';
+import {
+  getAgentExecutionDefault,
+  getAgentExecutionDefaultsMap,
+  getRunExecutionModeMap,
+  setAgentExecutionDefault,
+  setRunExecutionMode,
+  type AgentExecutionDefault,
+  type ExecutionMode,
+} from '../runner/execution-mode';
 
 // An agent with an invocation URL is sent its work and only calls back while it has
 // some, so its last contact says nothing about whether the endpoint is up. An internal
@@ -137,6 +146,69 @@ export async function assertManagesRun(
     "Only whoever may create or change the project's agents, or the run's initiator, reads a run's steps and stops it",
   );
 }
+
+// Checks whether a user can read or edit an agent's execution mode defaults.
+export async function assertAgentExecutionAccess(
+  agentId: number,
+  userId: string,
+  mode: 'read' | 'edit',
+): Promise<{ id: number; teamId: number }> {
+  const [agent] = await db
+    .select({ id: aiAgent.id, teamId: aiAgent.teamId })
+    .from(aiAgent)
+    .where(eq(aiAgent.id, agentId))
+    .limit(1);
+  if (!agent) throw new HttpError(404, 'Agent not found');
+  const access = await getTeamAccess(agent.teamId, userId);
+  if (!access) throw new HttpError(404, 'Agent not found');
+  if (runsTeam(access.role)) return agent;
+  const grantPerm = mode === 'edit' ? 'edit' : 'read';
+  if (access.grant && hasPermission(access.grant, 'ai_agents', grantPerm)) return agent;
+  const projectRows = await db
+    .select({ id: project.id })
+    .from(project)
+    .where(eq(project.teamId, agent.teamId));
+  for (const row of projectRows) {
+    const projectAccess = await getProjectAccess(row.id, userId);
+    if (!projectAccess) continue;
+    if (mode === 'read') {
+      if (hasPermission(projectAccess.permissions, 'ai_agents', 'read')) return agent;
+    } else if (
+      projectAccess.role === 'owner' ||
+      hasPermission(projectAccess.permissions, 'ai_agents', 'edit') ||
+      hasPermission(projectAccess.permissions, 'ai_agents', 'create')
+    ) {
+      return agent;
+    }
+  }
+  throw new HttpError(
+    403,
+    mode === 'edit'
+      ? 'Only whoever manages this agent may change its execution mode'
+      : 'You do not have permission to view this agent execution mode',
+  );
+}
+
+export async function readAgentExecutionMode(agentId: number): Promise<{
+  agentId: number;
+  executionMode: ExecutionMode;
+  harness: string | null;
+  terminal: AgentExecutionDefault['terminal'];
+  updatedAt: string | null;
+}> {
+  const row = await getAgentExecutionDefault(agentId);
+  return (
+    row ?? {
+      agentId,
+      executionMode: 'headless',
+      harness: null,
+      terminal: null,
+      updatedAt: null,
+    }
+  );
+}
+
+export { setAgentExecutionDefault, setRunExecutionMode };
 
 // Stops a run that waits or works. Its row ends as 'canceled' at once, an internal agent at
 // work stops at the poller's next check, and an external agent's runner kills its command
@@ -357,18 +429,28 @@ export async function listRunnerQueue(
       ),
     ),
   );
+  const [runModes, agentDefaults] = await Promise.all([
+    getRunExecutionModeMap(rows.map((row) => row.id)),
+    getAgentExecutionDefaultsMap([...new Set(rows.map((row) => row.agentId))]),
+  ]);
   return {
-    items: rows.map(({ teamRef, projectKey, projectId, ...row }) => ({
-      ...row,
-      canReadSteps: allSteps.get(projectId) === true || row.initiator?.id === userId,
-      projectRef: `${teamRef}.${projectKey}`,
-      ...contextTokensOf(row),
-      createdAt: iso(row.createdAt),
-      nextAttemptAt: iso(row.nextAttemptAt),
-      startedAt: row.startedAt ? iso(row.startedAt) : null,
-      receivedAt: row.receivedAt ? iso(row.receivedAt) : null,
-      finishedAt: row.finishedAt ? iso(row.finishedAt) : null,
-    })),
+    items: rows.map(({ teamRef, projectKey, projectId, ...row }) => {
+      const override = runModes.get(row.id);
+      const agentDefault = agentDefaults.get(row.agentId);
+      return {
+        ...row,
+        canReadSteps: allSteps.get(projectId) === true || row.initiator?.id === userId,
+        projectRef: `${teamRef}.${projectKey}`,
+        executionMode: override?.executionMode ?? agentDefault?.executionMode ?? 'headless',
+        harness: override?.harness ?? agentDefault?.harness ?? null,
+        ...contextTokensOf(row),
+        createdAt: iso(row.createdAt),
+        nextAttemptAt: iso(row.nextAttemptAt),
+        startedAt: row.startedAt ? iso(row.startedAt) : null,
+        receivedAt: row.receivedAt ? iso(row.receivedAt) : null,
+        finishedAt: row.finishedAt ? iso(row.finishedAt) : null,
+      };
+    }),
     total,
     queued: counted[0]?.queued ?? 0,
     running,
