@@ -1,21 +1,17 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { ProFeature } from '@/utils/app';
-import { SectionPreviewBanner } from '@/cloud';
 import { cn } from '@/lib/utils';
 import PageHeader from './PageHeader';
 import { SECTION_PREVIEW_CONTENT_CLASS } from './SectionPreview';
 
-// The preview of a page that fills the screen, such as a queue or a canvas: the title and where
-// it is available at the page's padding, over the page drawn edge to edge down to the bottom.
+// Unlocked full-height preview page with a clean header.
 export default function SectionPreviewPage({
-  feature,
   title,
   description,
   children,
 }: {
-  feature: ProFeature;
+  feature?: string;
   title: string;
   description: ReactNode;
   children: ReactNode;
@@ -25,7 +21,6 @@ export default function SectionPreviewPage({
       <PageHeader
         title={title}
         description={description}
-        actions={<SectionPreviewBanner feature={feature} />}
         className="mb-0 shrink-0 px-4 py-4 sm:px-6 lg:px-7"
       />
       <div

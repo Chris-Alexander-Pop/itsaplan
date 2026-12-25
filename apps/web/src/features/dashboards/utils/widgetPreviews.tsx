@@ -66,9 +66,8 @@ const TIME_IN_COLUMNS = [
   { x: 60, w: 28, color: PINK },
 ];
 
-// The kinds the core lists locked, which another edition has. Their drawings are here, so
-// that edition shows the same ones.
-export type LockedWidgetType =
+// Report and roadmap widget types whose previews are shown in the add panel.
+export type ReportWidgetType =
   | 'report_figures'
   | 'report_compare'
   | 'report_flow'
@@ -81,7 +80,7 @@ export type LockedWidgetType =
 
 // A small drawing of what each kind of widget shows, for the add panel. It is not the widget
 // itself: that one needs data, and the panel shows the kind of view.
-export const WIDGET_PREVIEWS: Record<CoreWidgetType | LockedWidgetType, ReactNode> = {
+export const WIDGET_PREVIEWS: Record<CoreWidgetType | ReportWidgetType, ReactNode> = {
   stat: (
     <>
       {bar(8, 7, 28)}
