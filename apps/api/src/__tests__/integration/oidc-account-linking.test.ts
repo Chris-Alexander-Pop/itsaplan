@@ -11,7 +11,7 @@ import { resetDb } from '#tests/helpers/db';
 // account that has it. A profile also has to be for the subject of the provider's
 // signed id_token.
 const profile = { sub: 'idp-someone', email: 'owner@example.com', name: 'Someone' };
-const clientId = 'itsaplan';
+const clientId = 'flightdeck';
 
 // What the provider says about the address, and whether it says it in an id_token or
 // only from its userinfo endpoint.
