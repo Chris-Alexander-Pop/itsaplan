@@ -186,7 +186,7 @@
     "workspaces": "Çalışma Alanları",
     "personalWorkspaces": "Kişisel çalışma alanları",
     "personalWorkspacesHint": "Herkese kendi adını taşıyan bir çalışma alanı verilir. Kapalıyken yeni hesaplara çalışma alanı verilmez ve kişiler yalnızca eklendikleri çalışma alanlarında çalışır. Mevcut çalışma alanları kalır.",
-    "personalWorkspacesLocked": "Yeni hesaplar kendi çalışma alanını almaz ve davet edildikleri ekiplerde çalışır. Mevcut çalışma alanları kalır. Her kişiye bir çalışma alanı It's a Plan Pro ile sunulur.",
+    "personalWorkspacesLocked": "Yeni hesaplar kendi çalışma alanını almaz ve davet edildikleri ekiplerde çalışır. Mevcut çalışma alanları kalır. Her kişiye bir çalışma alanı Flightdeck Pro ile sunulur.",
     "invites": "Davetler",
     "inviteSearch": "Davet ederken kişi öner",
     "inviteSearchHint": "Ekip sahipleri ve yöneticileri, tüm çalışma alanlarındaki hesapları ad veya e-posta ile bulabilir. Eşleşmeler, davet penceresine yazarken görünür. Kapalıyken adresin tamamı yazılmalıdır.",

@@ -4,7 +4,7 @@
   "next": "İleri",
   "start": "Başlayın",
   "getInPro": "Pro ile edinin",
-  "proNote": "It's a Plan Pro'da kullanılabilir.",
+  "proNote": "Flightdeck Pro'da kullanılabilir.",
   "replay": "Ürün turunu aç",
   "slides": {
     "dashboards": {
@@ -196,11 +196,11 @@
   },
   "showcase": {
     "title": "Şirketinizi listeye ekleyin",
-    "body": "Logonuzu, web sitenizi ve ekibinizin It's a Plan'da nasıl çalıştığına dair birkaç kelime gönderin. Her isteği inceliyoruz ve logoyu istediğiniz zaman kaldırabilirsiniz.",
+    "body": "Logonuzu, web sitenizi ve ekibinizin Flightdeck'da nasıl çalıştığına dair birkaç kelime gönderin. Her isteği inceliyoruz ve logoyu istediğiniz zaman kaldırabilirsiniz.",
     "open": "Şirketimi ekle",
     "dismiss": "Hayır, teşekkürler",
     "art": {
-      "heading": "It's a Plan'ı kimler kullanıyor",
+      "heading": "Flightdeck'ı kimler kullanıyor",
       "yourLogo": "Logonuz"
     }
   }

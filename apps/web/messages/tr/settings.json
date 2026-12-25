@@ -17,7 +17,7 @@
       "cron": "Bir zaman çizelgesine göre",
       "status": "Bir iş belirli bir duruma girdiğinde"
     },
-    "moreTypes": "It's a Plan Pro'da mevcut",
+    "moreTypes": "Flightdeck Pro'da mevcut",
     "taskOptional": "Görev (isteğe bağlı)",
     "issueTaskPlaceholder": "Kabul kriterlerini işin açıklamasına yazın.",
     "issueTaskHint": "Ajan işi ve işe ne olduğunu alır. Ne yapması gerektiğini ekleyin.",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "Aktif",
     "statusPaused": "Duraklatıldı",
-    "unavailable": "It's a Plan Pro gerektirir",
-    "unavailableHint": "It's a Plan Pro ile ayarlandı. Olduğu gibi korunur ancak burada çalıştırılmaz.",
+    "unavailable": "Flightdeck Pro gerektirir",
+    "unavailableHint": "Flightdeck Pro ile ayarlandı. Olduğu gibi korunur ancak burada çalıştırılmaz.",
     "viewTask": "Görevi görüntüle",
     "noRunsShort": "Henüz çalışma yok",
     "pause": "Zamanlamayı duraklat",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "İmza anahtarı",
     "showExample": "{event} örneği",
-    "exampleSignature": "Her istek <c>X-Itsaplan-Signature: t=…,v1=…</c> taşır. <c>t</c>, saniye cinsinden Unix zamanıdır. <c>v1</c>, imza anahtarıyla <c>t</c>, bir nokta ve ham gövde için hesaplanan hex HMAC-SHA256’dır.",
+    "exampleSignature": "Her istek <c>X-Flightdeck-Signature: t=…,v1=…</c> taşır. <c>t</c>, saniye cinsinden Unix zamanıdır. <c>v1</c>, imza anahtarıyla <c>t</c>, bir nokta ve ham gövde için hesaplanan hex HMAC-SHA256’dır.",
     "eventGroups": {
       "issue": "İş Maddeleri",
       "comment": "Yorumlar",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "Jira'dan içe aktar",
-      "description": "Bir Jira Cloud veya Data Center projesini geçmişiyle birlikte taşıyın. It's a Plan Pro'da mevcuttur.",
+      "description": "Bir Jira Cloud veya Data Center projesini geçmişiyle birlikte taşıyın. Flightdeck Pro'da mevcuttur.",
       "items": {
         "hierarchy": "İş türleri, alt görevler ve işler arası bağlantılar",
         "initiatives": "İsterseniz epic'ler girişim olarak",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "Asana'dan içe aktar",
-      "description": "Bir Asana projesini geçmişiyle birlikte taşıyın. It's a Plan Pro'da mevcuttur.",
+      "description": "Bir Asana projesini geçmişiyle birlikte taşıyın. Flightdeck Pro'da mevcuttur.",
       "items": {
         "hierarchy": "Alt görevler, kilometre taşları, onaylar ve bağımlılıklar",
         "sections": "İsterseniz bölümler etiket ya da girişim olarak",

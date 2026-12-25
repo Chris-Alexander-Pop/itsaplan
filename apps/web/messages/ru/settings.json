@@ -17,7 +17,7 @@
       "cron": "По расписанию",
       "status": "Когда задача попадает в статус"
     },
-    "moreTypes": "Доступно в It's a Plan Pro",
+    "moreTypes": "Доступно в Flightdeck Pro",
     "taskOptional": "Задача (необязательно)",
     "issueTaskPlaceholder": "Опиши критерии приёмки в описании задачи.",
     "issueTaskHint": "Агент получает задачу и то, что с ней произошло. Добавь, что с ней сделать.",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "Активное",
     "statusPaused": "На паузе",
-    "unavailable": "Нужен It's a Plan Pro",
-    "unavailableHint": "Создано в It's a Plan Pro. Сохранено как есть, но здесь не запускается.",
+    "unavailable": "Нужен Flightdeck Pro",
+    "unavailableHint": "Создано в Flightdeck Pro. Сохранено как есть, но здесь не запускается.",
     "viewTask": "Посмотреть задачу",
     "noRunsShort": "Запусков пока нет",
     "pause": "Приостановить расписание",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "Секрет подписи",
     "showExample": "Пример {event}",
-    "exampleSignature": "В каждом запросе есть <c>X-Itsaplan-Signature: t=…,v1=…</c>. <c>t</c> — время Unix в секундах. <c>v1</c> — HMAC-SHA256 в hex от <c>t</c>, точки и исходного тела, ключ — секрет подписи.",
+    "exampleSignature": "В каждом запросе есть <c>X-Flightdeck-Signature: t=…,v1=…</c>. <c>t</c> — время Unix в секундах. <c>v1</c> — HMAC-SHA256 в hex от <c>t</c>, точки и исходного тела, ключ — секрет подписи.",
     "eventGroups": {
       "issue": "Задачи",
       "comment": "Комментарии",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "Импорт из Jira",
-      "description": "Перенос проекта из Jira Cloud или Data Center вместе с историей. Доступно в It's a Plan Pro.",
+      "description": "Перенос проекта из Jira Cloud или Data Center вместе с историей. Доступно в Flightdeck Pro.",
       "items": {
         "hierarchy": "Типы задач, подзадачи и связи между задачами",
         "initiatives": "Эпики как инициативы, если вы это выберете",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "Импорт из Asana",
-      "description": "Перенос проекта из Asana вместе с историей. Доступно в It's a Plan Pro.",
+      "description": "Перенос проекта из Asana вместе с историей. Доступно в Flightdeck Pro.",
       "items": {
         "hierarchy": "Подзадачи, вехи, согласования и зависимости",
         "sections": "Разделы как метки или инициативы, если вы это выберете",

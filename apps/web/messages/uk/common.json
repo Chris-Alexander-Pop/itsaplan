@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, one {# відкрите завдання} few {# відкриті завдання} many {# відкритих завдань} other {# відкритого завдання}}",
     "loadingPreview": "Завантаження попереднього перегляду…",
     "previewUnavailable": "Попередній перегляд недоступний. Відкрийте посилання, щоб переглянути сторінку.",
-    "internalPage": "Сторінка ItsAPlan",
+    "internalPage": "Сторінка Flightdeck",
     "internalPreviewUnavailable": "Сторінка недоступна, або ви не маєте до неї доступу.",
     "previewNoteCount": "{count, plural, one {# нотатка} few {# нотатки} many {# нотаток} other {# нотатки}}",
     "previewCustomField": "Власне поле",

@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, other {# açık iş}}",
     "loadingPreview": "Önizleme yükleniyor…",
     "previewUnavailable": "Önizleme mevcut değil. Sayfayı görüntülemek için bağlantıyı açın.",
-    "internalPage": "ItsAPlan sayfası",
+    "internalPage": "Flightdeck sayfası",
     "internalPreviewUnavailable": "Bu sayfa mevcut değil veya erişiminiz yok.",
     "previewNoteCount": "{count, plural, one {# not} other {# not}}",
     "previewCustomField": "Özel alan",

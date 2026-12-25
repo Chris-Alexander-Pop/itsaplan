@@ -291,9 +291,9 @@
       "title": "Şablonlar",
       "description": "Çalışma alanındaki her projenin başlangıç olarak kullanabileceği sayfa şablonları ve bloklar. Bu sayfayı yalnızca çalışma alanının sahibi ve yöneticileri görür.",
       "pages": "Sayfa şablonları",
-      "pagesPlans": "It's a Plan Pro'da Team ve Pro planlarında, It's a Plan Cloud'da her planda.",
+      "pagesPlans": "Flightdeck Pro'da Team ve Pro planlarında, Flightdeck Cloud'da her planda.",
       "blocks": "Bloklar",
-      "blocksPlans": "It's a Plan Pro'da Pro planında, It's a Plan Cloud'da Business planında.",
+      "blocksPlans": "Flightdeck Pro'da Pro planında, Flightdeck Cloud'da Business planında.",
       "columns": {
         "name": "Ad",
         "offeredIn": "Sunulduğu yer",
