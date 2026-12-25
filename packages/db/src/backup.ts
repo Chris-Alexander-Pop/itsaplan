@@ -78,7 +78,7 @@ export async function writeBackup(migrations: string[]): Promise<BackupResult> {
   if (!url) throw new Error('DATABASE_URL is not set — cannot take a backup.');
   await mkdir(BACKUP_DIR, { recursive: true });
   const createdAt = new Date();
-  const path = join(BACKUP_DIR, `itsaplan-${stamp(createdAt)}.dump`);
+  const path = join(BACKUP_DIR, `flightdeck-${stamp(createdAt)}.dump`);
 
   // The password goes through PGPASSWORD rather than argv, where the process list would
   // show it for as long as the dump runs; a URI without one sets no variable, so an
@@ -132,7 +132,7 @@ export async function pruneBackups(): Promise<number> {
   let removed = 0;
   const names = await readdir(BACKUP_DIR).catch(() => [] as string[]);
   for (const name of names) {
-    if (!name.startsWith('itsaplan-') || !name.endsWith('.dump')) continue;
+    if (!name.startsWith('flightdeck-') || !name.endsWith('.dump')) continue;
     const path = join(BACKUP_DIR, name);
     try {
       const { mtimeMs } = await stat(path);
