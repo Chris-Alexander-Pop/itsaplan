@@ -1,22 +1,39 @@
+## Flightdeck Unified Workspace & Daily Workflow
+
+`~/Engineering/flightdeck` is the unified Flightdeck repository.
+
+- `apps/` and `packages/` hold the application services and shared packages, including `@flightdeck/laptop-dispatch` (`packages/laptop-dispatch/src/index.ts`).
+- `deploy/` holds production Docker Compose and Caddy configuration for the deploy VM.
+- `docs/flightdeck/` holds Flightdeck specifications, architecture, and layout docs (see [docs/flightdeck/layout.md](docs/flightdeck/layout.md)).
+- `forks/beads/` is the `beads` Git submodule; the `spec-archive` branch preserves the spec-home history.
+
+Daily workflow:
+
+1. `just status` — check root repo, `forks/beads` submodule, `beads-bridge status`, and `bd stats`.
+2. `just check-all` — run `bun run typecheck && bun run lint && bun run test:standalone`.
+3. `just ship` — build and deploy the production stack to the deploy VM.
+
+Run `just --list` for all workspace recipes (`just commit`, `just sync-upstream`, `just migrate-all`, `just dev`, `just dispatch`).
+
 <div align="center">
 
-<img src="assets/banner.png" alt="It's a Plan — open-source project management and issue tracking where people and AI agents ship together" width="100%" />
+<img src="assets/banner.png" alt="Flightdeck — open-source project management and issue tracking where people and AI agents ship together" width="100%" />
 
 # The open-source Linear alternative<br>where AI agents take issues like teammates
 
 Use it as a regular issue tracker from day one. When you are ready, give an agent an issue the
 way you give it to a colleague, and review the result yourself or let another agent check it.
 Put agents on a schedule, or build a workflow that passes an issue from agent to agent.
-Self-hosted on your own server, or hosted for you in It's a Plan Cloud.
+Self-hosted on your own server, or hosted for you in Flightdeck Cloud.
 
 <a href="https://trendshift.io/repositories/95056?utm_source=repository-badge&utm_medium=badge&utm_campaign=badge-repository-95056" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/95056" alt="#8 Repository of the Day on GitHub Trending" width="250" height="55"/></a>
 <a href="https://trendshift.io/repositories/95056?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-95056" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/95056/daily?language=TypeScript" alt="#13 TypeScript Repository of the Day on Trendshift" width="250" height="55"/></a>
 
 [Leave a review on Product Hunt](https://www.producthunt.com/products/it-s-a-plan/reviews) ·
-[Follow updates on Threads](https://www.threads.com/@itsaplandev)
+[Follow updates on Threads](https://www.threads.com/@flightdeckdev)
 
 <a href="https://itsaplan.dev/cloud"><img src="assets/cloud-button.svg" alt="Try Cloud for $0" height="40" /></a>
-<a href="https://railway.com/deploy/its-a-plan?referralCode=lQ5O6i&utm_medium=integration&utm_source=button&utm_campaign=itsaplan"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="40" /></a>
+<a href="https://railway.com/deploy/flightdeck?referralCode=lQ5O6i&utm_medium=integration&utm_source=button&utm_campaign=flightdeck"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="40" /></a>
 <a href="docs/coolify.md"><img src="assets/coolify-button.svg" alt="Deploy on Coolify" height="40" /></a>
 <a href="https://itsaplan.dev/pro"><img src="assets/pro-button.svg" alt="Deploy Pro version" height="40" /></a>
 
@@ -36,7 +53,7 @@ Self-hosted on your own server, or hosted for you in It's a Plan Cloud.
 
 </div>
 
-## Why It's a Plan
+## Why Flightdeck
 
 An open source issue tracker, on your own server or in our cloud. Use it in one of three ways:
 
@@ -90,7 +107,7 @@ An open source issue tracker, on your own server or in our cloud. Use it in one 
 - Internal agents run on the instance. Configure the model, system prompt, tools, and
   reusable skills, written inline or imported from a GitHub repository
 - External agents run on your machine, under your own account.
-  [`@itsaplan/runner`](packages/runner) gives each task to Claude Code, Codex, Antigravity CLI,
+  [`@flightdeck/runner`](packages/runner) gives each task to Claude Code, Codex, Antigravity CLI,
   GitHub Copilot CLI, opencode, Pi, Oh My Pi, Mastra Code, or any command that reads stdin
 - Your own code can also take tasks from the run queue through the API
 - A run starts on an @mention in a comment on an issue or a document, on an assignment, or on a
@@ -125,7 +142,7 @@ An open source issue tracker, on your own server or in our cloud. Use it in one 
 
 </details>
 
-## It's a Plan Cloud
+## Flightdeck Cloud
 
 <a href="https://itsaplan.dev/cloud"><img src="assets/cloud-button.svg" alt="Try Cloud for $0" height="40" /></a>
 
@@ -155,7 +172,7 @@ bills you for the tokens. External agents run on your own machine and have no li
 
 ## Self-hosted Team and Pro
 
-<a href="https://itsaplan.dev/pro"><img src="assets/pro-banner.svg" alt="It's a Plan Team: run your issue tracker up to 91% cheaper than Linear, Jira, Asana and Plane. $240 a year for the whole instance, any number of people." width="100%" /></a>
+<a href="https://itsaplan.dev/pro"><img src="assets/pro-banner.svg" alt="Flightdeck Team: run your issue tracker up to 91% cheaper than Linear, Jira, Asana and Plane. $240 a year for the whole instance, any number of people." width="100%" /></a>
 
 Bring the whole team to your own server. Team and Pro add full control over workspaces, agents and spend.
 
@@ -214,11 +231,11 @@ Without a valid key, the instance runs as Community. Your data stays when you sw
 ### Start on Cloud
 
 [Start a 7-day Cloud trial](https://itsaplan.dev/cloud) and pick an address for your workspace.
-There is nothing to install. See [It's a Plan Cloud](#its-a-plan-cloud).
+There is nothing to install. See [Flightdeck Cloud](#flightdeck-cloud).
 
 ### Deploy on Railway — recommended
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/its-a-plan?referralCode=lQ5O6i&utm_medium=integration&utm_source=button&utm_campaign=itsaplan)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/flightdeck?referralCode=lQ5O6i&utm_medium=integration&utm_source=button&utm_campaign=flightdeck)
 
 The whole stack in one click, with no server to maintain. You give Railway two hostnames,
 and it generates every secret. You need a domain of your own: [the guide](docs/railway.md)
@@ -236,7 +253,7 @@ Requirements: Docker and [Bun](https://bun.sh).
 
 ```bash
 git clone https://github.com/croffasia/itsaplan.git
-cd itsaplan
+cd flightdeck
 bun install
 bun run setup   # answer "Try it"
 ```
@@ -252,7 +269,7 @@ needed. Run it again later to restart the instance; the data stays.
 - [Deploy on Coolify](docs/coolify.md) — the same stack on a Coolify instance
 - [Deploy on Kubernetes](docs/helm.md) — Helm chart for any Kubernetes cluster
 - [Local development](docs/development.md) — running the apps on the host, and the tests
-- [Coding agent setup](docs/runner.md) — the config for each CLI that `@itsaplan/runner` runs
+- [Coding agent setup](docs/runner.md) — the config for each CLI that `@flightdeck/runner` runs
 - [Agent endpoint](docs/agent-endpoint.md) — the instance sends an external agent's tasks to a URL that you run, such as an AWS Lambda function
 
 ## Built with
@@ -274,7 +291,7 @@ Issues and pull requests are welcome — bug fixes, features, docs, all of it. S
 [CONTRIBUTING.md](CONTRIBUTING.md). It covers the setup, the conventions, and how a change
 gets merged. Be kind; we follow a [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Thank you to everyone who has contributed to It's a Plan:
+Thank you to everyone who has contributed to Flightdeck:
 
 <a href="https://github.com/croffasia/itsaplan/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=croffasia/itsaplan&columns=20" alt="Contributors" />

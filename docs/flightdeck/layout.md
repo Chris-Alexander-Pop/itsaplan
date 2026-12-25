@@ -1,6 +1,6 @@
 # Local layout
 
-See [spec.md](spec.md) for canonical requirements. `/home/chris/Engineering/flightdeck` is the primary Flightdeck application repository.
+See [spec.md](spec.md) for canonical requirements. `~/Engineering/flightdeck` is the primary Flightdeck application repository.
 
 | Path | Purpose |
 | --- | --- |
