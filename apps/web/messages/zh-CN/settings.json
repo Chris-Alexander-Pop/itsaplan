@@ -17,7 +17,7 @@
       "cron": "按定时",
       "status": "工作项进入某状态时"
     },
-    "moreTypes": "在 It's a Plan Pro 中可用",
+    "moreTypes": "在 Flightdeck Pro 中可用",
     "taskOptional": "任务（可选）",
     "issueTaskPlaceholder": "在工作项描述中写下验收标准。",
     "issueTaskHint": "代理会收到该工作项及其发生的变化。可补充要对它做什么。",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "已启用",
     "statusPaused": "已暂停",
-    "unavailable": "需要 It's a Plan Pro",
-    "unavailableHint": "使用 It's a Plan Pro 创建。按原样保留，但不会在此运行。",
+    "unavailable": "需要 Flightdeck Pro",
+    "unavailableHint": "使用 Flightdeck Pro 创建。按原样保留，但不会在此运行。",
     "viewTask": "查看任务",
     "noRunsShort": "暂无运行记录",
     "pause": "暂停定时任务",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "签名密钥",
     "showExample": "{event} 示例",
-    "exampleSignature": "每个请求都带有 <c>X-Itsaplan-Signature: t=…,v1=…</c>。<c>t</c> 是以秒为单位的 Unix 时间。<c>v1</c> 是以签名密钥为键，对 <c>t</c>、一个点和原始请求体计算的十六进制 HMAC-SHA256。",
+    "exampleSignature": "每个请求都带有 <c>X-Flightdeck-Signature: t=…,v1=…</c>。<c>t</c> 是以秒为单位的 Unix 时间。<c>v1</c> 是以签名密钥为键，对 <c>t</c>、一个点和原始请求体计算的十六进制 HMAC-SHA256。",
     "eventGroups": {
       "issue": "工作项",
       "comment": "评论",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "从 Jira 导入",
-      "description": "迁移 Jira Cloud 或 Data Center 项目及其历史记录。可在 It's a Plan Pro 中使用。",
+      "description": "迁移 Jira Cloud 或 Data Center 项目及其历史记录。可在 Flightdeck Pro 中使用。",
       "items": {
         "hierarchy": "工作项类型、子任务和工作项之间的链接",
         "initiatives": "可选择将史诗导入为计划",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "从 Asana 导入",
-      "description": "迁移 Asana 项目及其历史记录。可在 It's a Plan Pro 中使用。",
+      "description": "迁移 Asana 项目及其历史记录。可在 Flightdeck Pro 中使用。",
       "items": {
         "hierarchy": "子任务、里程碑、审批和依赖关系",
         "sections": "可选择将分区导入为标签或计划",

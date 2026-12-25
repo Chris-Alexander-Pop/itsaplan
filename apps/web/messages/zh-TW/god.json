@@ -186,7 +186,7 @@
     "workspaces": "工作區",
     "personalWorkspaces": "個人工作區",
     "personalWorkspacesHint": "每個人都會獲得一個以其姓名命名的專屬工作區。關閉後，新帳號不再獲得，成員只能在被新增到的工作區中工作。既有的工作區會保留。",
-    "personalWorkspacesLocked": "新帳號不會獲得自己的工作區，而是在受邀加入的團隊中工作。既有的工作區會保留。每人一個工作區的功能由 It's a Plan Pro 提供。",
+    "personalWorkspacesLocked": "新帳號不會獲得自己的工作區，而是在受邀加入的團隊中工作。既有的工作區會保留。每人一個工作區的功能由 Flightdeck Pro 提供。",
     "invites": "邀請",
     "inviteSearch": "邀請時推薦成員",
     "inviteSearchHint": "團隊擁有者和管理員可以依姓名或電子郵件尋找所有工作區中的帳號。在邀請對話框中輸入時會顯示相符的結果。關閉後，需要輸入完整地址。",

@@ -291,9 +291,9 @@
       "title": "範本",
       "description": "工作區中每個專案都能使用的頁面範本和區塊。只有工作區的所有者和管理者能看到此頁面。",
       "pages": "頁面範本",
-      "pagesPlans": "It's a Plan Pro 的 Team 和 Pro 方案，以及 It's a Plan Cloud 的所有方案中可用。",
+      "pagesPlans": "Flightdeck Pro 的 Team 和 Pro 方案，以及 Flightdeck Cloud 的所有方案中可用。",
       "blocks": "區塊",
-      "blocksPlans": "It's a Plan Pro 的 Pro 方案，以及 It's a Plan Cloud 的 Business 方案中可用。",
+      "blocksPlans": "Flightdeck Pro 的 Pro 方案，以及 Flightdeck Cloud 的 Business 方案中可用。",
       "columns": {
         "name": "名稱",
         "offeredIn": "可用範圍",

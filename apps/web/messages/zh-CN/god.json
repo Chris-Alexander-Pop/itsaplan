@@ -186,7 +186,7 @@
     "workspaces": "工作区",
     "personalWorkspaces": "个人工作区",
     "personalWorkspacesHint": "每个人都会获得一个以其姓名命名的专属工作区。关闭后，新账户不再获得，成员只能在被添加到的工作区中工作。已有的工作区会保留。",
-    "personalWorkspacesLocked": "新账户不会获得自己的工作区，而是在受邀加入的团队中工作。已有的工作区保持不变。每人一个工作区的功能在 It's a Plan Pro 中提供。",
+    "personalWorkspacesLocked": "新账户不会获得自己的工作区，而是在受邀加入的团队中工作。已有的工作区保持不变。每人一个工作区的功能在 Flightdeck Pro 中提供。",
     "invites": "邀请",
     "inviteSearch": "邀请时推荐成员",
     "inviteSearchHint": "团队所有者和管理员可以按姓名或邮箱查找所有工作区中的账户。在邀请对话框中输入时会显示匹配结果。关闭后，需要输入完整地址。",

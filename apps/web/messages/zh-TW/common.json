@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, other {# 個未完成的事項}}",
     "loadingPreview": "正在載入預覽…",
     "previewUnavailable": "無法預覽。開啟連結檢視此頁面。",
-    "internalPage": "ItsAPlan 頁面",
+    "internalPage": "Flightdeck 頁面",
     "internalPreviewUnavailable": "此頁面無法使用，或你沒有存取權限。",
     "previewNoteCount": "{count, plural, other {# 則筆記}}",
     "previewCustomField": "自訂欄位",

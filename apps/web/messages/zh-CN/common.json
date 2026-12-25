@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, other {# 个未完成的事项}}",
     "loadingPreview": "正在加载预览…",
     "previewUnavailable": "预览不可用。请打开链接查看此页面。",
-    "internalPage": "ItsAPlan 页面",
+    "internalPage": "Flightdeck 页面",
     "internalPreviewUnavailable": "此页面不可用，或你没有访问权限。",
     "previewNoteCount": "{count, plural, other {# 张便签}}",
     "previewCustomField": "自定义字段",
