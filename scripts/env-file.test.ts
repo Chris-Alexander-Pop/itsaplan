@@ -5,14 +5,14 @@ import { describe, expect, test } from 'bun:test';
 import { EnvFile, getEnv, setEnv } from './env-file.ts';
 
 const example = `# a comment
-POSTGRES_USER=itsaplan
+POSTGRES_USER=flightdeck
 BETTER_AUTH_SECRET=change-me  # openssl rand -base64 32
 # WEB_PORT=3001
 `;
 
 describe('getEnv', () => {
   test('reads a value and drops the trailing comment', () => {
-    expect(getEnv(example, 'POSTGRES_USER')).toBe('itsaplan');
+    expect(getEnv(example, 'POSTGRES_USER')).toBe('flightdeck');
     expect(getEnv(example, 'BETTER_AUTH_SECRET')).toBe('change-me');
   });
 
@@ -66,9 +66,9 @@ describe('EnvFile', () => {
   test('fresh reads the example, ignoring the file next to it', () => {
     const path = tempPath();
     writeFileSync(path, 'POSTGRES_USER=vela\n');
-    writeFileSync(`${path}.example`, 'POSTGRES_USER=itsaplan\n');
+    writeFileSync(`${path}.example`, 'POSTGRES_USER=flightdeck\n');
 
     expect(new EnvFile(path).get('POSTGRES_USER')).toBe('vela');
-    expect(new EnvFile(path, true).get('POSTGRES_USER')).toBe('itsaplan');
+    expect(new EnvFile(path, true).get('POSTGRES_USER')).toBe('flightdeck');
   });
 });
