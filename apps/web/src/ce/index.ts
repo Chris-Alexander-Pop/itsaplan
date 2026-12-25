@@ -16,7 +16,6 @@ export { default as NoTeamStart } from './NoTeamStart';
 export { default as proEdition } from './proEdition';
 export { default as PublicPage } from './PublicPage';
 export { default as ScheduleDialog } from './ScheduleDialog';
-export { default as SectionPreviewBanner } from './SectionPreviewBanner';
 export { default as serverBrand } from './serverBrand';
 export { default as ShellNotice } from './ShellNotice';
 export { default as SidebarFooterAction } from './SidebarFooterAction';
@@ -40,6 +39,5 @@ export { default as useProjectSettingsSections } from './useProjectSettingsSecti
 export { default as useToolSources } from './useToolSources';
 export { default as useWorkspaceSections } from './useWorkspaceSections';
 export { default as useWorkspaceWaiting } from './useWorkspaceWaiting';
-export { default as WorkspaceLocked } from './WorkspaceLocked';
 export { default as WorkspaceRailActions } from './WorkspaceRailActions';
 export { default as WorkspaceSectionExtras } from './WorkspaceSectionExtras';

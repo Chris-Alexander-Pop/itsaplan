@@ -1,18 +1,26 @@
 'use client';
 
 import { ActivityIcon } from '@animateicons/react/lucide/activity-icon';
+import { CirclePlayIcon } from '@animateicons/react/lucide/circle-play-icon';
 import { ClipboardListIcon } from '@animateicons/react/lucide/clipboard-list-icon';
+import { GitPullRequestIcon } from '@animateicons/react/lucide/git-pull-request-icon';
+import { LayersIcon } from '@animateicons/react/lucide/layers-icon';
+import { MonitorSmartphoneIcon } from '@animateicons/react/lucide/monitor-smartphone-icon';
+import { RocketIcon } from '@animateicons/react/lucide/rocket-icon';
 import { WorkflowIcon } from '@animateicons/react/lucide/workflow-icon';
 import { useTranslations } from 'next-intl';
 import type { HomeMenu, HomeSection, HomeSections } from '@/utils/homeSections';
-import SettingsFormsRequestsPreview from '@/features/settings/components/forms/SettingsFormsRequestsPreview';
-import SettingsWorkflowsPreview from '@/features/settings/components/workflows/SettingsWorkflowsPreview';
-import CommandCenterPage from '@/components/dev-intel/CommandCenterPage';
+import PortalPage from '@/features/forms/PortalPage';
+import WorkflowsPage from '@/features/workflows/WorkflowsPage';
+import {
+  CommandCenterWithRemoteGit,
+  MobileCommandCenterWithRemoteGit,
+} from '@/components/dev-intel/CommandCenterWithRemoteGit';
+import PullRequestsPage from '@/features/pull-requests/PullRequestsPage';
+import CiActionsPage from '@/features/ci-actions/CiActionsPage';
+import PortfolioManagerPage from '@/features/projects/PortfolioManagerPage';
+import ReleasesPage from '@/features/releases/ReleasesPage';
 
-// A self-hosted instance lists the core's menu, with previews of what Pro lists there: the
-// requests of the workspace's projects on the rail after the inbox, and the agent workflows of its
-// projects after the schedules. The hosted build can return it with spaces, groups and places of
-// its own.
 export default function useHomeSections(core: HomeMenu): HomeSections {
   const tNav = useTranslations('nav');
   const t = useTranslations('sections.settings');
@@ -20,21 +28,56 @@ export default function useHomeSections(core: HomeMenu): HomeSections {
     slug: 'requests',
     label: tNav('allRequests'),
     icon: ClipboardListIcon,
-    Component: SettingsFormsRequestsPreview,
+    Component: PortalPage,
   });
   const withWorkflows = insertAfter(withRequests, 'schedules', {
     slug: 'workflows',
     label: t('workflows.label'),
     icon: WorkflowIcon,
     group: 'ai-team',
-    Component: SettingsWorkflowsPreview,
+    Component: WorkflowsPage,
   });
-  const sections = insertAfter(withWorkflows, 'dashboards', {
+  const withDevIntel = insertAfter(withWorkflows, 'dashboards', {
     slug: 'dev-intel',
     label: tNav('devIntel'),
     icon: ActivityIcon,
     group: 'insights',
-    Component: CommandCenterPage,
+    Component: CommandCenterWithRemoteGit,
+  });
+  const withPullRequests = insertAfter(withDevIntel, 'dev-intel', {
+    slug: 'pull-requests',
+    label: 'Pull Requests',
+    icon: GitPullRequestIcon,
+    group: 'insights',
+    Component: PullRequestsPage,
+  });
+  const withActions = insertAfter(withPullRequests, 'pull-requests', {
+    slug: 'actions',
+    label: 'CI Actions',
+    icon: CirclePlayIcon,
+    group: 'insights',
+    Component: CiActionsPage,
+  });
+  const withReleases = insertAfter(withActions, 'actions', {
+    slug: 'releases',
+    label: 'Releases',
+    icon: RocketIcon,
+    group: 'insights',
+    Component: ReleasesPage,
+  });
+  const withPortfolio = insertAfter(withReleases, 'releases', {
+    slug: 'portfolio',
+    label: 'Portfolio',
+    icon: LayersIcon,
+    group: 'insights',
+    Component: PortfolioManagerPage,
+  });
+  const sections = insertAfter(withPortfolio, 'portfolio', {
+    slug: 'mobile',
+    label: 'Mobile',
+    icon: MonitorSmartphoneIcon,
+    group: 'insights',
+    Component: MobileCommandCenterWithRemoteGit,
   });
   return { ...core, sections, pending: false };
 }
