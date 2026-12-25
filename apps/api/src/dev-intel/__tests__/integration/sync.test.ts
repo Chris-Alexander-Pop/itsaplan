@@ -34,7 +34,7 @@ describe('beads sync API', () => {
     const issueId = created.data![0]!.issueId;
     await db.delete(beadsIssueLinks);
     const again = await pushBeads(asOwner, binding.id, [
-      bead({ id: 'bd-9', title: 'Linked', externalRef: `itsaplan:MKT:${issueId}` }),
+      bead({ id: 'bd-9', title: 'Linked', externalRef: `flightdeck:MKT:${issueId}` }),
     ]);
     expect(again.data![0]!.issueId).toBe(issueId);
     const rows = (await asOwner.projects({ projectKey: 'MKT' }).issues.board.get()).data!.issues;
