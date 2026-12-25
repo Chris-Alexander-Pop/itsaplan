@@ -11,11 +11,11 @@ import { ImportLogBuffer } from '../../import-log';
 import { SourceRateLimitedError } from '../../reader';
 
 describe('normalizeStateCategory', () => {
-  it("maps the British-spelled cancelled to itsaplan's canceled", () => {
+  it("maps the British-spelled cancelled to flightdeck's canceled", () => {
     expect(normalizeStateCategory('cancelled')).toBe('canceled');
   });
 
-  it('falls back triage to backlog, which itsaplan has no equivalent for', () => {
+  it('falls back triage to backlog, which flightdeck has no equivalent for', () => {
     expect(normalizeStateCategory('triage')).toBe('backlog');
   });
 
