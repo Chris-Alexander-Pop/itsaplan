@@ -186,7 +186,7 @@
     "workspaces": "Espacios de trabajo",
     "personalWorkspaces": "Espacios de trabajo personales",
     "personalWorkspacesHint": "Cada persona recibe un espacio de trabajo propio con su nombre. Desactivado, las cuentas nuevas no reciben ninguno y cada persona trabaja solo en los espacios de trabajo a los que se le ha añadido. Los espacios de trabajo existentes se mantienen.",
-    "personalWorkspacesLocked": "Las cuentas nuevas no reciben un espacio de trabajo propio y trabajan en los equipos a los que se las invita. Los espacios de trabajo existentes se mantienen. Un espacio de trabajo para cada persona está disponible en It's a Plan Pro.",
+    "personalWorkspacesLocked": "Las cuentas nuevas no reciben un espacio de trabajo propio y trabajan en los equipos a los que se las invita. Los espacios de trabajo existentes se mantienen. Un espacio de trabajo para cada persona está disponible en Flightdeck Pro.",
     "invites": "Invitaciones",
     "inviteSearch": "Sugerir personas al invitar",
     "inviteSearchHint": "Los propietarios y gestores de equipos pueden encontrar cuentas de todos los espacios de trabajo por nombre o email. Las coincidencias aparecen mientras escriben en el diálogo de invitación. Desactivado, hay que escribir la dirección completa.",

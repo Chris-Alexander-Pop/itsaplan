@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, one {# کار باز} other {# کار باز}}",
     "loadingPreview": "در حال بارگذاری پیش‌نمایش…",
     "previewUnavailable": "پیش‌نمایش در دسترس نیست. پیوند را باز کنید تا این صفحه را ببینید.",
-    "internalPage": "صفحه ItsAPlan",
+    "internalPage": "صفحه Flightdeck",
     "internalPreviewUnavailable": "این صفحه در دسترس نیست یا شما دسترسی ندارید.",
     "previewNoteCount": "{count, plural, one {# یادداشت} other {# یادداشت}}",
     "previewCustomField": "فیلد سفارشی",

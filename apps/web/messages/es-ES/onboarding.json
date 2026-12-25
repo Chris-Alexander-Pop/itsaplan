@@ -4,7 +4,7 @@
   "next": "Siguiente",
   "start": "Empezar",
   "getInPro": "Consíguelo en Pro",
-  "proNote": "Disponible en It's a Plan Pro.",
+  "proNote": "Disponible en Flightdeck Pro.",
   "replay": "Abrir el recorrido del producto",
   "slides": {
     "dashboards": {
@@ -196,11 +196,11 @@
   },
   "showcase": {
     "title": "Añade tu empresa a la lista",
-    "body": "Envía tu logotipo, tu sitio web y unas palabras sobre cómo trabaja tu equipo en It's a Plan. Revisamos cada solicitud y puedes retirar el logotipo cuando quieras.",
+    "body": "Envía tu logotipo, tu sitio web y unas palabras sobre cómo trabaja tu equipo en Flightdeck. Revisamos cada solicitud y puedes retirar el logotipo cuando quieras.",
     "open": "Añadir mi empresa",
     "dismiss": "No, gracias",
     "art": {
-      "heading": "Quién usa It's a Plan",
+      "heading": "Quién usa Flightdeck",
       "yourLogo": "Tu logotipo"
     }
   }

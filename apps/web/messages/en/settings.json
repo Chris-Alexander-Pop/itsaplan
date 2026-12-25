@@ -17,7 +17,7 @@
       "cron": "On a schedule",
       "status": "When an issue enters a state"
     },
-    "moreTypes": "Available in It's a Plan Pro",
+    "moreTypes": "Available in Flightdeck Pro",
     "taskOptional": "Task (optional)",
     "issueTaskPlaceholder": "Write the acceptance criteria into the issue description.",
     "issueTaskHint": "The agent gets the issue and what happened to it. Add what to do with it.",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "Active",
     "statusPaused": "Paused",
-    "unavailable": "Needs It's a Plan Pro",
-    "unavailableHint": "Set up with It's a Plan Pro. Kept as it is, but it does not run here.",
+    "unavailable": "Needs Flightdeck Pro",
+    "unavailableHint": "Set up with Flightdeck Pro. Kept as it is, but it does not run here.",
     "viewTask": "View task",
     "noRunsShort": "No runs yet",
     "pause": "Pause schedule",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "Signing secret",
     "showExample": "Example of {event}",
-    "exampleSignature": "Each request carries <c>X-Itsaplan-Signature: t=…,v1=…</c>. <c>t</c> is the Unix time in seconds. <c>v1</c> is the hex HMAC-SHA256 of <c>t</c>, a dot and the raw body, keyed with the signing secret.",
+    "exampleSignature": "Each request carries <c>X-Flightdeck-Signature: t=…,v1=…</c>. <c>t</c> is the Unix time in seconds. <c>v1</c> is the hex HMAC-SHA256 of <c>t</c>, a dot and the raw body, keyed with the signing secret.",
     "eventGroups": {
       "issue": "Issues",
       "comment": "Comments",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "Import from Jira",
-      "description": "Move a Jira Cloud or Data Center project with its history. Available in It's a Plan Pro.",
+      "description": "Move a Jira Cloud or Data Center project with its history. Available in Flightdeck Pro.",
       "items": {
         "hierarchy": "Issue types, subtasks, and issue links",
         "initiatives": "Epics as initiatives, if you choose",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "Import from Asana",
-      "description": "Move an Asana project with its history. Available in It's a Plan Pro.",
+      "description": "Move an Asana project with its history. Available in Flightdeck Pro.",
       "items": {
         "hierarchy": "Subtasks, milestones, approvals, and dependencies",
         "sections": "Sections as labels or initiatives, if you choose",
