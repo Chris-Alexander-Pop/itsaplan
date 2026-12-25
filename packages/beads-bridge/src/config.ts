@@ -13,6 +13,7 @@ export type StoredBinding = {
 export type BridgeConfig = {
   apiUrl: string;
   apiKey?: string;
+  remoteGitEnabled?: boolean;
   bindings: StoredBinding[];
 };
 
@@ -21,12 +22,17 @@ const DEFAULT_API_URL = 'http://localhost:3000';
 export function loadConfig(): BridgeConfig {
   const path = configPath();
   if (!existsSync(path)) {
-    return { apiUrl: process.env.ITSAPLAN_API_URL ?? DEFAULT_API_URL, bindings: [] };
+    return {
+      apiUrl: process.env.FLIGHTDECK_API_URL ?? DEFAULT_API_URL,
+      remoteGitEnabled: false,
+      bindings: [],
+    };
   }
   const parsed = JSON.parse(readFileSync(path, 'utf8')) as BridgeConfig;
   return {
-    apiUrl: process.env.ITSAPLAN_API_URL ?? parsed.apiUrl ?? DEFAULT_API_URL,
+    apiUrl: process.env.FLIGHTDECK_API_URL ?? parsed.apiUrl ?? DEFAULT_API_URL,
     apiKey: parsed.apiKey,
+    remoteGitEnabled: parsed.remoteGitEnabled === true,
     bindings: parsed.bindings ?? [],
   };
 }
@@ -39,10 +45,10 @@ export function saveConfig(config: BridgeConfig): void {
 }
 
 export function apiKeyOf(config: BridgeConfig): string {
-  const key = process.env.ITSAPLAN_API_KEY ?? config.apiKey;
+  const key = process.env.FLIGHTDECK_API_KEY ?? config.apiKey;
   if (!key) {
     throw new Error(
-      "Missing It's a Plan API key. Set ITSAPLAN_API_KEY or store it in the 0600 config file.",
+      "Missing Flightdeck API key. Set FLIGHTDECK_API_KEY or store it in the 0600 config file.",
     );
   }
   return key;

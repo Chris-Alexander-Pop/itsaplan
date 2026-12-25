@@ -97,13 +97,13 @@ export function parseExternalRef(
   value: string | null | undefined,
 ): { key: string; issueId: number } | null {
   if (!value) return null;
-  const match = /^itsaplan:([A-Z][A-Z0-9]{0,9}):(\d+)$/.exec(value);
+  const match = /^flightdeck:([A-Z][A-Z0-9]{0,9}):(\d+)$/.exec(value);
   if (!match) return null;
   return { key: match[1]!, issueId: Number(match[2]) };
 }
 
 export function formatExternalRef(key: string, issueId: number): string {
-  return `itsaplan:${key}:${issueId}`;
+  return `flightdeck:${key}:${issueId}`;
 }
 
 export function planStateToBeadsStatus(stateType: string, rawBeadStatus: string | null): string {
