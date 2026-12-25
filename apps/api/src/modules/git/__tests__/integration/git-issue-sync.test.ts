@@ -742,7 +742,7 @@ describe('Repository issue sync', () => {
         .comments.post({ body: 'Ping @someone, not `@code`' });
 
       expect(posted.status).toBe(201);
-      const sent = 'Ping @&#8203;someone, not `@code`\n\n<!-- itsaplan -->';
+      const sent = 'Ping @&#8203;someone, not `@code`\n\n<!-- flightdeck -->';
       expect(fake.commentWrites).toEqual([
         { method: 'POST', id: 5000, body: sent, token: 'own-token' },
       ]);
@@ -790,7 +790,7 @@ describe('Repository issue sync', () => {
       const commentId = posted.data!.id;
 
       await s.asOwner.comments({ commentId }).patch({ body: 'Second' });
-      const sent = 'Second\n\n<!-- itsaplan -->';
+      const sent = 'Second\n\n<!-- flightdeck -->';
       // The edit comes back from the repository with the text sent and changes nothing.
       expect(
         await deliver(s, 'issue_comment', commentEvent('edited', 5000, sent, ownerGh)),
@@ -798,7 +798,7 @@ describe('Repository issue sync', () => {
       await s.asOwner.comments({ commentId }).delete();
 
       expect(fake.commentWrites).toEqual([
-        { method: 'POST', id: 5000, body: 'First\n\n<!-- itsaplan -->', token: 'own-token' },
+        { method: 'POST', id: 5000, body: 'First\n\n<!-- flightdeck -->', token: 'own-token' },
         { method: 'PATCH', id: 5000, body: sent, token: 'own-token' },
         { method: 'DELETE', id: 5000, body: undefined, token: 'own-token' },
       ]);
@@ -823,7 +823,7 @@ describe('Repository issue sync', () => {
         .comments({ commentId: copied!.id })
         .patch({ body: `${copied!.body} ![mine](${local})` });
 
-      const sent = `![shot](${hostFile}) ![mine](${process.env.APP_URL}${local})\n\n<!-- itsaplan -->`;
+      const sent = `![shot](${hostFile}) ![mine](${process.env.APP_URL}${local})\n\n<!-- flightdeck -->`;
       expect(fake.commentWrites).toEqual([
         { method: 'PATCH', id: 70, body: sent, token: 'own-token' },
       ]);
@@ -970,7 +970,7 @@ describe('Repository issue sync', () => {
       expect((await s.asOwner.comments({ commentId }).delete()).status).toBe(204);
 
       expect(fake.commentWrites).toEqual([
-        { method: 'POST', id: 5000, body: 'By member\n\n<!-- itsaplan -->', token: 'member-token' },
+        { method: 'POST', id: 5000, body: 'By member\n\n<!-- flightdeck -->', token: 'member-token' },
       ]);
     });
 
