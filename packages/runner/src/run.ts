@@ -57,11 +57,11 @@ export async function runTask(
         sessionId: run.sessionId ?? null,
         model: run.model ?? null,
         env: {
-          ITSAPLAN_RUN_ID: String(run.id),
-          ITSAPLAN_TRIGGER: run.trigger,
-          ITSAPLAN_SYSTEM_PROMPT: systemPrompt,
-          ITSAPLAN_ISSUE: run.issueIdentifier ?? '',
-          ITSAPLAN_ISSUE_ID: run.issueId == null ? '' : String(run.issueId),
+          FLIGHTDECK_RUN_ID: String(run.id),
+          FLIGHTDECK_TRIGGER: run.trigger,
+          FLIGHTDECK_SYSTEM_PROMPT: systemPrompt,
+          FLIGHTDECK_ISSUE: run.issueIdentifier ?? '',
+          FLIGHTDECK_ISSUE_ID: run.issueId == null ? '' : String(run.issueId),
         },
       },
       {
