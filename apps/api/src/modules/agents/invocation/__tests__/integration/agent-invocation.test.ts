@@ -34,8 +34,8 @@ function fakeEndpoint(respond: () => Response | Promise<Response> = () => new Re
     async fetch(req) {
       const body = await req.text();
       received.push({
-        event: req.headers.get('x-itsaplan-event') ?? '',
-        signature: req.headers.get('x-itsaplan-signature') ?? '',
+        event: req.headers.get('x-flightdeck-event') ?? '',
+        signature: req.headers.get('x-flightdeck-signature') ?? '',
         body,
         json: JSON.parse(body),
       });

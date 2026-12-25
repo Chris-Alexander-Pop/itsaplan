@@ -117,13 +117,13 @@ describe('agent run initiator', () => {
   }
 
   // A tool call of an external agent's MCP client, naming the run it works on as the
-  // runner's ITSAPLAN_RUN_ID.
+  // runner's FLIGHTDECK_RUN_ID.
   async function overMcp(apiKey: string, runId: number, args: Record<string, unknown>) {
     const result = await mcpRpc(
       apiKey,
       'tools/call',
       { name: 'update_issue', arguments: args },
-      { 'x-itsaplan-run-id': String(runId) },
+      { 'x-flightdeck-run-id': String(runId) },
     );
     expect(result.isError).toBeFalsy();
   }
