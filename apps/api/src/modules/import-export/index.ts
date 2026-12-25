@@ -84,7 +84,7 @@ export const importExportRoutes = new Elysia({
       detail: {
         summary: 'Preview a Plane project before importing it',
         description:
-          "Fetch the source project's states, each with the category itsaplan would " +
+          "Fetch the source project's states, each with the category flightdeck would " +
           'automatically map it to, for review before a job is created.',
       },
     },
@@ -116,7 +116,7 @@ export const importExportRoutes = new Elysia({
       detail: {
         summary: 'Preview a Linear team before importing from it',
         description:
-          "Fetch the team's workflow states, each with the category itsaplan would " +
+          "Fetch the team's workflow states, each with the category flightdeck would " +
           'automatically map it to, for review before a job is created.',
       },
     },
@@ -148,7 +148,7 @@ export const importExportRoutes = new Elysia({
       detail: {
         summary: 'Preview a Trello board before importing it',
         description:
-          "Fetch the board's open lists, each with the category itsaplan would automatically " +
+          "Fetch the board's open lists, each with the category flightdeck would automatically " +
           'map it to, and its members, for review before a job is created.',
       },
     },
