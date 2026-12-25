@@ -1,6 +1,6 @@
 # Deploy on Kubernetes (Helm)
 
-The Helm chart in `charts/itsaplan/` deploys the full stack on any Kubernetes 1.24+ cluster. It runs the published
+The Helm chart in `charts/flightdeck/` deploys the full stack on any Kubernetes 1.24+ cluster. It runs the published
 images from GHCR, with built-in PostgreSQL and RustFS that can each be swapped for an external service.
 
 ## Prerequisites
@@ -30,7 +30,7 @@ secrets:
 Install the chart:
 
 ```bash
-helm install itsaplan charts/itsaplan -f values.yaml
+helm install flightdeck charts/flightdeck -f values.yaml
 ```
 
 ### Install from the OCI registry
@@ -39,18 +39,18 @@ Every release publishes the chart to GHCR, so a clone is optional. The chart ver
 version, and `appVersion` inside it is the image tag it deploys:
 
 ```bash
-helm install itsaplan oci://ghcr.io/croffasia/charts/itsaplan --version 1.9.0 -f values.yaml
+helm install flightdeck oci://ghcr.io/croffasia/charts/itsaplan --version 1.9.0 -f values.yaml
 ```
 
 `helm show values oci://ghcr.io/croffasia/charts/itsaplan --version 1.9.0` prints the defaults to start a
 values file from. Only released versions are published, so pin `--version` where the deployment has to
 stay put: in the values file of a GitOps app spec, or in the install command.
 
-For the Pro edition, pass `charts/itsaplan/values-pro.yaml` before it. Without a valid license
+For the Pro edition, pass `charts/flightdeck/values-pro.yaml` before it. Without a valid license
 the Pro images run as the core does; the license key is entered in god mode, under **License**.
 
 ```bash
-helm install itsaplan charts/itsaplan -f charts/itsaplan/values-pro.yaml -f values.yaml
+helm install flightdeck charts/flightdeck -f charts/flightdeck/values-pro.yaml -f values.yaml
 ```
 
 Each API pod applies the database migrations in its `migrate` init container before the server starts. With several replicas, one applies them and the others wait on a Postgres advisory lock. Worker and bot pods wait in their own init container until the migrations are applied. The first account registered becomes the instance admin.
@@ -130,7 +130,7 @@ certificate:
     - api.example.com
 ```
 
-The generated secret is named `<release>-itsaplan-tls`. Reference it in
+The generated secret is named `<release>-flightdeck-tls`. Reference it in
 `ingress.tls.secretName` and `ingress.api.tls.secretName`.
 
 ## External database
@@ -142,7 +142,7 @@ postgresql:
   enabled: false
 
 externalDatabase:
-  url: "postgres://user:password@db.example.com:5432/itsaplan"
+  url: "postgres://user:password@db.example.com:5432/flightdeck"
 ```
 
 The migrations create the `pg_trgm` extension. On PostgreSQL 13 and later the owner of the
@@ -184,7 +184,7 @@ identity token EKS injects for an [IAM role for a service account](https://docs.
 serviceAccount:
   create: true
   annotations:
-    eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/itsaplan-attachments"
+    eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/flightdeck-attachments"
 
 secrets:
   s3AccessKeyId: ""
@@ -213,7 +213,7 @@ customTools:
   enabled: true
   volume:
     persistentVolumeClaim:
-      claimName: itsaplan-tools
+      claimName: flightdeck-tools
 
 secrets:
   customToolsToken: "<openssl rand -hex 32>"
@@ -241,7 +241,7 @@ a values file or in the GitOps app spec. For production, create the Secret outsi
 Secrets Operator, `kubectl create secret`, ...) and name it in `existingSecret`:
 
 ```yaml
-existingSecret: itsaplan-secrets
+existingSecret: flightdeck-secrets
 ```
 
 The chart then renders no Secret of its own, every pod and init container reads the named one, and `secrets.*` and
@@ -249,7 +249,7 @@ The chart then renders no Secret of its own, every pod and init container reads 
 
 | Key                          | When                                                                  |
 |------------------------------|-----------------------------------------------------------------------|
-| `DATABASE_URL`               | always, e.g. `postgres://itsaplan:<password>@<release>-itsaplan-postgresql:5432/itsaplan` with the built-in PostgreSQL |
+| `DATABASE_URL`               | always, e.g. `postgres://flightdeck:<password>@<release>-flightdeck-postgresql:5432/flightdeck` with the built-in PostgreSQL |
 | `BETTER_AUTH_SECRET`         | always                                                                |
 | `APP_ENCRYPTION_KEY`         | always                                                                |
 | `POSTGRES_PASSWORD`          | with the built-in PostgreSQL; the same password as in `DATABASE_URL` |
@@ -264,7 +264,7 @@ such as Reloader.
 ## Upgrading
 
 ```bash
-helm upgrade itsaplan charts/itsaplan -f values.yaml
+helm upgrade flightdeck charts/flightdeck -f values.yaml
 ```
 
 Config and secret changes trigger a rolling restart automatically (the deployments carry a checksum annotation on the
@@ -280,7 +280,7 @@ bot:
 
 ## Values reference
 
-The full list of values with defaults is in [`charts/itsaplan/README.md`](../charts/itsaplan/README.md).
+The full list of values with defaults is in [`charts/flightdeck/README.md`](../charts/flightdeck/README.md).
 
 For Docker Compose, see [self-hosting.md](self-hosting.md). For a managed deploy, see
 [coolify.md](coolify.md) or [railway.md](railway.md).

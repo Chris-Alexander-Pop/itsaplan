@@ -38,8 +38,8 @@ The instance sends each task as one `POST` request with a JSON body and these he
 | Header                 | Value                                    |
 | ---------------------- | ---------------------------------------- |
 | `Content-Type`         | `application/json`                       |
-| `X-Itsaplan-Event`     | `agent.run`, `agent.chat` or `ping`      |
-| `X-Itsaplan-Signature` | `t=<unix seconds>,v1=<hex HMAC-SHA256>`  |
+| `X-Flightdeck-Event`     | `agent.run`, `agent.chat` or `ping`      |
+| `X-Flightdeck-Signature` | `t=<unix seconds>,v1=<hex HMAC-SHA256>`  |
 
 The body of an `agent.run` request:
 
@@ -192,20 +192,20 @@ Report each model call of the agent, in a run or a chat answer, with a `usage` e
   since 1970. Without it, the step gets the time the request arrived.
 
 The agent reads and changes issues with the same key, through the REST API or the MCP
-server at `<apiUrl>/mcp`. On its MCP calls in a run, send `run.id` in the `X-Itsaplan-Run-Id`
+server at `<apiUrl>/mcp`. On its MCP calls in a run, send `run.id` in the `X-Flightdeck-Run-Id`
 header. A run the agent then starts, such as by delegating an issue, works for the same person.
 Without it, that run is the project's work.
 
 ## With the runner
 
-With `listen`, `@itsaplan/runner` is the endpoint. It receives the tasks on a port and
+With `listen`, `@flightdeck/runner` is the endpoint. It receives the tasks on a port and
 runs them with a coding agent CLI, the same as when it polls. See
 [Receiving tasks on a port](https://github.com/croffasia/itsaplan/blob/main/packages/runner/README.md#receiving-tasks-on-a-port).
 
 ## Example: AWS Lambda
 
-A Node.js handler for a Lambda function URL. Set `ITSAPLAN_API_KEY` and
-`ITSAPLAN_SIGNING_SECRET` in the environment of the function:
+A Node.js handler for a Lambda function URL. Set `FLIGHTDECK_API_KEY` and
+`FLIGHTDECK_SIGNING_SECRET` in the environment of the function:
 
 ```js
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -213,14 +213,14 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 const api = (base, path, body = {}) =>
   fetch(`${base}${path}`, {
     method: 'POST',
-    headers: { 'x-api-key': process.env.ITSAPLAN_API_KEY, 'content-type': 'application/json' },
+    headers: { 'x-api-key': process.env.FLIGHTDECK_API_KEY, 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
 
 export const handler = async (event) => {
   const raw = event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString() : event.body;
-  const signature = event.headers['x-itsaplan-signature'] ?? '';
-  if (!verify(process.env.ITSAPLAN_SIGNING_SECRET, signature, raw)) {
+  const signature = event.headers['x-flightdeck-signature'] ?? '';
+  if (!verify(process.env.FLIGHTDECK_SIGNING_SECRET, signature, raw)) {
     return { statusCode: 401, body: 'bad signature' };
   }
   const payload = JSON.parse(raw);

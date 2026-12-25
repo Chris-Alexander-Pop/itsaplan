@@ -16,7 +16,7 @@ running:
 ```bash
 cp .env.test.example .env.test   # match DATABASE_URL to the root .env
 docker compose -f docker-compose.dev.yml exec -T postgres \
-  psql -U itsaplan -d itsaplan -c 'CREATE DATABASE itsaplan_test'
+  psql -U flightdeck -d flightdeck -c 'CREATE DATABASE flightdeck_test'
 bun run db:migrate:test          # repo root
 ```
 
@@ -38,7 +38,7 @@ Tests do not migrate. After a new migration, run `bun run db:migrate:test`.
 
 The api `test` script is `bun test --env-file=../../.env.test --parallel=5 --no-isolate`. With
 `--no-isolate`, `src/__tests__/preload.ts` runs once per worker. It drops and recreates the worker's
-copy of the test database, named `<name>_<worker>`, for example `itsaplan_test_3`, and points
+copy of the test database, named `<name>_<worker>`, for example `flightdeck_test_3`, and points
 `DATABASE_URL` at it. The copies stay on the server until the next run replaces them.
 
 - Nothing may be connected to the test database when a worker starts: Postgres refuses to copy a

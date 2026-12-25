@@ -9,7 +9,7 @@ one exception in Chrome and Firefox; WebKit browsers such as Safari refuse it th
 
 ```bash
 git clone https://github.com/croffasia/itsaplan.git
-cd itsaplan
+cd flightdeck
 cp .env.example .env
 # fill in the eight values below
 docker compose up -d
@@ -199,10 +199,10 @@ Configure the app for the instance:
 
 ```yaml
 display_information:
-  name: It's a Plan
+  name: Flightdeck
 features:
   bot_user:
-    display_name: It's a Plan
+    display_name: Flightdeck
     always_online: true
   app_home:
     messages_tab_enabled: true
@@ -412,7 +412,7 @@ and the files stay readable by MinIO. The upgrade touches no attachment data, bu
 the volume before it costs one command:
 
 ```bash
-docker run --rm -v itsaplan_minio-data:/data -v "$PWD":/out alpine tar czf /out/minio-data.tgz -C /data .
+docker run --rm -v flightdeck_minio-data:/data -v "$PWD":/out alpine tar czf /out/minio-data.tgz -C /data .
 ```
 
 If you call the API from your own scripts or from an MCP client, read the

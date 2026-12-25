@@ -1,17 +1,17 @@
 # Coding agent setup
 
-[`@itsaplan/runner`](https://www.npmjs.com/package/@itsaplan/runner) runs an external agent
+[`@flightdeck/runner`](https://www.npmjs.com/package/@itsaplan/runner) runs an external agent
 on your own machine. It has a preset for each of eight coding agent CLIs. A preset builds
 the command itself: the flags for an unattended run, and the session resume.
 
 Each preset needs two files in the working directory:
 
 - the CLI's own config, which points it at the MCP server of your instance,
-- `itsaplan-runner.json`, which points the runner at your instance.
+- `flightdeck-runner.json`, which points the runner at your instance.
 
 The CLI's config sends two headers: the agent's key, and the id of the run the agent works on
-(`X-Itsaplan-Run-Id`). The runner sets both for the command, as `ITSAPLAN_API_KEY` and
-`ITSAPLAN_RUN_ID`. With the run id, a run the agent starts, such as by delegating an issue, works
+(`X-Flightdeck-Run-Id`). The runner sets both for the command, as `FLIGHTDECK_API_KEY` and
+`FLIGHTDECK_RUN_ID`. With the run id, a run the agent starts, such as by delegating an issue, works
 for the person of the agent's run. Without it, that run is the project's work.
 
 This page holds both files for each preset, and the notes that apply to that CLI. The
@@ -25,7 +25,7 @@ Enable MCP for the project first, in Settings, MCP Server. It is off by default.
 
 ## Beads mode
 
-Set `"beadsMode": true` in `itsaplan-runner.json`, or `ITSAPLAN_BEADS_MODE=1`, when the
+Set `"beadsMode": true` in `flightdeck-runner.json`, or `FLIGHTDECK_BEADS_MODE=1`, when the
 runner's working directory is a Git repo bound with `beads-bridge`. Issue runs then pull
 the board into local beads, claim the bead for that issue, inject `bd prime`, and push
 after a clean CLI exit. Chat answers skip this. The runner settings are in the
@@ -64,19 +64,19 @@ Claude Code reads `.mcp.json` from the working directory:
 ```json
 {
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "http://localhost:3000/mcp",
       "headers": {
-        "Authorization": "Bearer ${ITSAPLAN_API_KEY}",
-        "X-Itsaplan-Run-Id": "${ITSAPLAN_RUN_ID}"
+        "Authorization": "Bearer ${FLIGHTDECK_API_KEY}",
+        "X-Flightdeck-Run-Id": "${FLIGHTDECK_RUN_ID}"
       }
     }
   }
 }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {
@@ -103,13 +103,13 @@ Codex reads its MCP servers from `~/.codex/config.toml`. `bearer_token_env_var` 
 `env_http_headers` take the key and the run id from the environment that the runner sets:
 
 ```toml
-[mcp_servers.itsaplan]
+[mcp_servers.flightdeck]
 url = "http://localhost:3000/mcp"
-bearer_token_env_var = "ITSAPLAN_API_KEY"
-env_http_headers = { "X-Itsaplan-Run-Id" = "ITSAPLAN_RUN_ID" }
+bearer_token_env_var = "FLIGHTDECK_API_KEY"
+env_http_headers = { "X-Flightdeck-Run-Id" = "FLIGHTDECK_RUN_ID" }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {
@@ -140,7 +140,7 @@ name no run, and a run the agent starts is the project's work. A remote server i
 ```json
 {
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "serverUrl": "http://localhost:3000/mcp",
       "headers": { "Authorization": "Bearer the-agent-key" }
     }
@@ -148,7 +148,7 @@ name no run, and a run the agent starts is the project's work. A remote server i
 }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {
@@ -181,7 +181,7 @@ variables. You thus write the key in the file, and its calls name no run, as Ant
 ```json
 {
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "http://localhost:3000/mcp",
       "headers": { "Authorization": "Bearer the-agent-key" },
@@ -191,7 +191,7 @@ variables. You thus write the key in the file, and its calls name no run, as Ant
 }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {
@@ -223,20 +223,20 @@ thus stays out of the file:
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5",
   "mcp": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "remote",
       "url": "http://localhost:3000/mcp",
       "enabled": true,
       "headers": {
-        "Authorization": "Bearer {env:ITSAPLAN_API_KEY}",
-        "X-Itsaplan-Run-Id": "{env:ITSAPLAN_RUN_ID}"
+        "Authorization": "Bearer {env:FLIGHTDECK_API_KEY}",
+        "X-Flightdeck-Run-Id": "{env:FLIGHTDECK_RUN_ID}"
       }
     }
   }
 }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {
@@ -266,19 +266,19 @@ The extension reads `.mcp.json` from the working directory:
 ```json
 {
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "http://localhost:3000/mcp",
       "headers": {
-        "Authorization": "Bearer ${ITSAPLAN_API_KEY}",
-        "X-Itsaplan-Run-Id": "${ITSAPLAN_RUN_ID}"
+        "Authorization": "Bearer ${FLIGHTDECK_API_KEY}",
+        "X-Flightdeck-Run-Id": "${FLIGHTDECK_RUN_ID}"
       }
     }
   }
 }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {
@@ -296,7 +296,7 @@ The extension reads `.mcp.json` from the working directory:
 - Print mode does not wait for tool approval. `--approve` is only project-trust for
   `.pi/settings.json`, not tool permission.
 - Sign in once with `pi` interactively so a provider is available.
-- Headers in `.mcp.json` expand `${ITSAPLAN_API_KEY}` and `${ITSAPLAN_RUN_ID}` only if your
+- Headers in `.mcp.json` expand `${FLIGHTDECK_API_KEY}` and `${FLIGHTDECK_RUN_ID}` only if your
   `pi-mcp-adapter` version does. If they stay literal, write the key in the file the way
   Copilot's config does.
 
@@ -307,19 +307,19 @@ Oh My Pi reads `.mcp.json` from the working directory:
 ```json
 {
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "http://localhost:3000/mcp",
       "headers": {
-        "Authorization": "Bearer ${ITSAPLAN_API_KEY}",
-        "X-Itsaplan-Run-Id": "${ITSAPLAN_RUN_ID}"
+        "Authorization": "Bearer ${FLIGHTDECK_API_KEY}",
+        "X-Flightdeck-Run-Id": "${FLIGHTDECK_RUN_ID}"
       }
     }
   }
 }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {
@@ -337,30 +337,30 @@ Oh My Pi reads `.mcp.json` from the working directory:
 - `--mode json` is the same stream Pi writes. `--resume` takes the session id from the
   opening line.
 - `--append-system-prompt` gives Oh My Pi the context of the run.
-- Headers in `.mcp.json` expand `${ITSAPLAN_API_KEY}` and `${ITSAPLAN_RUN_ID}` only if your Oh My
+- Headers in `.mcp.json` expand `${FLIGHTDECK_API_KEY}` and `${FLIGHTDECK_RUN_ID}` only if your Oh My
   Pi build does. If they stay literal, write the key in the file the way Copilot's config does.
 
 ## Mastra Code
 
-Mastra Code reads `.mcp.json` from the working directory. It expands `${ITSAPLAN_API_KEY}`
+Mastra Code reads `.mcp.json` from the working directory. It expands `${FLIGHTDECK_API_KEY}`
 in the headers, so the key stays out of the file:
 
 ```json
 {
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "http://localhost:3000/mcp",
       "headers": {
-        "Authorization": "Bearer ${ITSAPLAN_API_KEY}",
-        "X-Itsaplan-Run-Id": "${ITSAPLAN_RUN_ID}"
+        "Authorization": "Bearer ${FLIGHTDECK_API_KEY}",
+        "X-Flightdeck-Run-Id": "${FLIGHTDECK_RUN_ID}"
       }
     }
   }
 }
 ```
 
-`itsaplan-runner.json`:
+`flightdeck-runner.json`:
 
 ```json
 {

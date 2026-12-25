@@ -127,7 +127,7 @@ its base color, and a label with no name is named after its color.
 
 ## Custom fields
 
-| Trello type | itsaplan type | Value read from                            |
+| Trello type | flightdeck type | Value read from                            |
 | ----------- | ------------- | ------------------------------------------ |
 | `text`      | `text`        | `value.text`                               |
 | `number`    | `number`      | `value.number`                             |

@@ -6,7 +6,7 @@ Requirements: [Bun](https://bun.sh) 1.3+, Docker, Git.
 
 ```bash
 git clone https://github.com/croffasia/itsaplan.git
-cd itsaplan
+cd flightdeck
 bun install
 bun run setup   # "Develop", or "Generate env" for just the .env files
 bun run dev     # api + web together, via Turborepo

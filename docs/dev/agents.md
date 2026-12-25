@@ -308,8 +308,8 @@ initiator.
 | An agent in any other case: a REST call, or an MCP call without its running run | None                                                                                        |
 
 The api finds the run of an external agent by the run id in its MCP call. The runner gives its
-command the run id in `ITSAPLAN_RUN_ID`, and the agent's MCP config sends the id in the
-`X-Itsaplan-Run-Id` header. The api takes the run only when it is the agent's own run and is
+command the run id in `FLIGHTDECK_RUN_ID`, and the agent's MCP config sends the id in the
+`X-Flightdeck-Run-Id` header. The api takes the run only when it is the agent's own run and is
 running. See [Coding agent setup](../runner.md).
 
 ### Actions that do not start an agent
