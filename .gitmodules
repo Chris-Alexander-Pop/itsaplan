@@ -1,0 +1,3 @@
+[submodule "forks/beads"]
+	path = forks/beads
+	url = git@github.com:Chris-Alexander-Pop/beads.git
