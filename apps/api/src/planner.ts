@@ -34,7 +34,19 @@ import { shareRoutes } from './modules/share';
 import { actionRoutes } from './modules/actions';
 import { webhookRoutes } from './modules/webhooks';
 import { gitAccountRoutes, gitSettingsRoutes } from './modules/git';
+import { pullRequestRoutes } from './modules/git/pulls-routes';
+import { prDispatchRoutes } from './modules/git/pr-dispatch-routes';
+import { ciActionsRoutes } from './modules/git/ci-actions-routes';
+import { releaseRoutes } from './modules/git/releases-routes';
+import { auditLogRoutes } from './modules/audit-log/routes';
+import { documentTemplateRoutes } from './modules/documents/templates-routes';
 import { dashboardRoutes } from './modules/dashboards';
+import { proWidgetRoutes } from './modules/dashboards/pro-widgets-routes';
+import { workflowRoutes } from './modules/workflows/routes';
+import { intakeFormRoutes } from './modules/forms/routes';
+import { agentBudgetRoutes } from './modules/agents/budgets/routes';
+import { httpToolRoutes } from './modules/agents/http-tools/routes';
+import { agentAnalyticsExtraRoutes } from './modules/agents/analytics/routes';
 import { homeDashboardRoutes } from './modules/home-dashboards';
 import { noteBoardRoutes } from './modules/note-boards';
 import { documentRoutes } from './modules/documents';
@@ -61,7 +73,15 @@ import { slackRoutes } from './modules/slack';
 import { discordRoutes } from './modules/discord';
 import { pushRoutes } from './modules/push';
 import { syncRoutes } from './modules/sync';
-import { beadsSyncRoutes, metricsRoutes } from './dev-intel';
+import {
+  beadsSyncRoutes,
+  boardDefaultsRoutes,
+  graphRoutes,
+  metricsRoutes,
+  multigitRoutes,
+  portfolioRoutes,
+  remoteGitRoutes,
+} from './dev-intel';
 import { linkPreviewRoutes } from './modules/link-previews';
 
 // The planner API: projects and their columns, issue types, labels, AI agents,
@@ -118,6 +138,17 @@ export const planner = new Elysia({ name: 'planner' })
   .use(webhookRoutes)
   .use(gitSettingsRoutes)
   .use(gitAccountRoutes)
+  .use(pullRequestRoutes)
+  .use(prDispatchRoutes)
+  .use(ciActionsRoutes)
+  .use(releaseRoutes)
+  .use(auditLogRoutes)
+  .use(documentTemplateRoutes)
+  .use(agentBudgetRoutes)
+  .use(httpToolRoutes)
+  .use(agentAnalyticsExtraRoutes)
+  .use(workflowRoutes)
+  .use(intakeFormRoutes)
   .use(agentScheduleRoutes)
   .use(modelPriceRoutes)
   .use(agentRunnerRoutes)
@@ -125,6 +156,7 @@ export const planner = new Elysia({ name: 'planner' })
   .use(agentChatRoutes)
   .use(agentInvocationRoutes)
   .use(dashboardRoutes)
+  .use(proWidgetRoutes)
   .use(homeDashboardRoutes)
   .use(noteBoardRoutes)
   .use(documentRoutes)
@@ -145,6 +177,11 @@ export const planner = new Elysia({ name: 'planner' })
   .use(syncRoutes)
   .use(beadsSyncRoutes)
   .use(metricsRoutes)
+  .use(multigitRoutes)
+  .use(graphRoutes)
+  .use(portfolioRoutes)
+  .use(boardDefaultsRoutes)
+  .use(remoteGitRoutes)
   .use(linkPreviewRoutes)
   .use(settingsRoutes)
   .use(godRoutes);
