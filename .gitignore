@@ -44,3 +44,9 @@ coverage
 
 # agent scratch space (test docs, drafts)
 .workspace/
+
+# Flightdeck local beads store & per-checkout agent files
+.beads/
+.beads.gate.lock
+AGENTS.md
+notes.md
