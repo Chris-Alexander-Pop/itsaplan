@@ -8,12 +8,17 @@ import {
 import { nextPageParam } from '@/lib/api/core/paging';
 import {
   cancelAgentRun,
+  getAgentExecutionMode,
   getRunTrace,
   getRunInitiatorOptions,
   getRunnerQueue,
   getRunProjectOptions,
   getRunsInFlight,
   getWorkingRuns,
+  updateAgentExecutionMode,
+  updateRunExecutionMode,
+  type ExecutionMode,
+  type ExecutionTerminal,
   type RunnerQueueFilter,
   type RunnerQueueState,
 } from '@/lib/api/endpoints/runnerQueue';
@@ -132,6 +137,38 @@ export function useCancelAgentRun() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: cancelAgentRun,
+    onSettled: () => qc.invalidateQueries({ queryKey: qk.runnerQueue }),
+  });
+}
+
+export function useAgentExecutionModeQuery(agentId: number | null, enabled = true) {
+  return useQuery({
+    queryKey: [...qk.runnerQueue, 'agent-execution-mode', agentId],
+    queryFn: () => getAgentExecutionMode(agentId!),
+    enabled: enabled && agentId != null,
+  });
+}
+
+export function useUpdateAgentExecutionMode(agentId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: {
+      executionMode: ExecutionMode;
+      harness?: string | null;
+      terminal?: ExecutionTerminal | null;
+    }) => updateAgentExecutionMode(agentId, body),
+    onSuccess: (data) => {
+      qc.setQueryData([...qk.runnerQueue, 'agent-execution-mode', agentId], data);
+      void qc.invalidateQueries({ queryKey: qk.runnerQueue });
+    },
+  });
+}
+
+export function useUpdateRunExecutionMode(runId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { executionMode: ExecutionMode; harness?: string | null }) =>
+      updateRunExecutionMode(runId, body),
     onSettled: () => qc.invalidateQueries({ queryKey: qk.runnerQueue }),
   });
 }
