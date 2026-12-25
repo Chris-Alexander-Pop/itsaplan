@@ -27,7 +27,7 @@ import type { GitProviderKey } from './providers';
 
 // Ends every comment written to a repository issue from here, so its webhook comes back
 // recognised instead of copied as a new comment.
-export const SYNC_MARKER = '<!-- itsaplan -->';
+export const SYNC_MARKER = '<!-- flightdeck -->';
 
 // A handle here is not the host's user of the same name: the zero-width space keeps the
 // host from notifying them.

@@ -1,4 +1,5 @@
 import { instanceName } from '@repo/auth';
+import { projectWorkspaceId } from '@repo/db';
 import { getIssueBySequence, updateIssue } from '#modules/issues/service';
 import { recordActivity, textSide, type ActivityActor } from '#modules/issues/activity';
 import {
@@ -24,6 +25,7 @@ import { postPullRequestLinkback } from './connections-service';
 import { issueUrl } from '#modules/teams/ref';
 import type { ProjectRow } from '#modules/projects/service';
 import { handleIssueComment, handleIssueEvent } from './issue-sync';
+import { ingestPipelineWebhookEvent } from './ci-actions';
 
 // Stores normalized repository events and applies pull request automation:
 // - a pull request merged into the repository's default branch moves the issues
@@ -73,6 +75,14 @@ export async function handleGitEvent(
   }
   if (event.kind === 'pipeline') {
     await updatePipelineLinks(project.id, origin.key, event);
+    try {
+      const workspaceId = await projectWorkspaceId(project.id);
+      if (workspaceId != null) {
+        await ingestPipelineWebhookEvent(project.id, workspaceId, origin.key, event.repo, event);
+      }
+    } catch {
+      // Best-effort CI run telemetry & auto-issue evaluation; never fail core webhook handling.
+    }
     return 'pipeline';
   }
 
