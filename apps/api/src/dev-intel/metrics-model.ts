@@ -22,6 +22,7 @@ export const readyQueueQuery = t.Object({
   wu: t.Optional(t.Numeric()),
   wd: t.Optional(t.Numeric()),
   ws: t.Optional(t.Numeric()),
+  w_proj: t.Optional(t.Numeric()),
 });
 
 export const metricsQuery = t.Object(metricsFilters);
@@ -31,6 +32,7 @@ const ScoreParts = t.Object({
   unblocks: t.Number(),
   urgency: t.Number(),
   staleness: t.Number(),
+  projectBoost: t.Optional(t.Number()),
   score: t.Number(),
 });
 
@@ -40,6 +42,7 @@ export const ReadyQueueResponse = t.Object({
     wu: t.Number(),
     wd: t.Number(),
     ws: t.Number(),
+    w_proj: t.Optional(t.Number()),
   }),
   items: t.Array(
     t.Object({
@@ -53,6 +56,9 @@ export const ReadyQueueResponse = t.Object({
       teamId: t.Number(),
       beadId: t.Union([t.String(), t.Null()]),
       claimCommand: t.Union([t.String(), t.Null()]),
+      projectPriority: t.Number(),
+      projectDeadlineAt: t.Union([t.String(), t.Null()]),
+      rankReasons: t.Array(t.String()),
       parts: ScoreParts,
     }),
   ),
@@ -69,6 +75,11 @@ export const MomentumResponse = t.Object({
       wip: t.Number(),
       burnup: t.Number(),
       health: t.Union([t.Literal('Active'), t.Literal('Blocked'), t.Literal('Stalled')]),
+      projectPriority: t.Number(),
+      projectDeadlineAt: t.Union([t.String(), t.Null()]),
+      groupName: t.Union([t.String(), t.Null()]),
+      tags: t.Array(t.String()),
+      isPinned: t.Boolean(),
     }),
   ),
 });

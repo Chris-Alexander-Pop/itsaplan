@@ -31,6 +31,7 @@ import {
   addEdge,
   beadPriority,
   downstreamCount,
+  explainLeverage,
   hoursBetween,
   leverageScore,
   nativePriority,
@@ -40,6 +41,7 @@ import {
   urgencyFromDays,
   type LeverageWeights,
 } from './leverage';
+import { getWorkspaceProjectMeta } from './project-meta';
 
 const OPEN_STATES = new Set(['backlog', 'unstarted', 'started']);
 const CLOSED_STATES = new Set(['completed', 'canceled']);
@@ -102,6 +104,7 @@ function weightsOf(input?: Partial<LeverageWeights>): LeverageWeights {
     wu: input?.wu ?? DEFAULT_WEIGHTS.wu,
     wd: input?.wd ?? DEFAULT_WEIGHTS.wd,
     ws: input?.ws ?? DEFAULT_WEIGHTS.ws,
+    w_proj: input?.w_proj ?? DEFAULT_WEIGHTS.w_proj,
   };
 }
 
@@ -297,6 +300,7 @@ export async function readyQueue(workspaceId: number, userId: string, filters: M
   const initiativeById = new Map(initiatives.map((row) => [row.id, row]));
   const issueById = new Map(issues.map((row) => [row.id, row]));
   const projectById = new Map(projects.map((row) => [row.id, row]));
+  const metaByProject = await getWorkspaceProjectMeta(workspaceId);
   const today = todayUtc();
   const now = new Date();
 
@@ -321,23 +325,42 @@ export async function readyQueue(workspaceId: number, userId: string, filters: M
       : OPEN_STATES.has(row.stateType) && !openPredecessor(row.id);
     if (!ready) continue;
     const projectRow = projectById.get(row.projectId)!;
+    const meta = metaByProject.get(row.projectId);
+    const projectPriority = meta?.priority ?? 2;
+    const projectDeadlineAt = meta?.deadlineAt ?? null;
     const cycleRow = row.cycleId != null ? cycleById.get(row.cycleId) : undefined;
     const initiativeRow = row.initiativeId != null ? initiativeById.get(row.initiativeId) : undefined;
+    const priority = link ? beadPriority(link.priority) : nativePriority(row.priority);
+    const unblocks = downstreamCount(row.id, graph);
+    const urgency = urgencyFromDays(
+      soonestDays([cycleRow?.endDate, initiativeRow?.targetDate, row.dueDate], today),
+    );
+    const staleness = stalenessFromAge(
+      cycleRow != null && cycleActive(cycleRow, today),
+      row.updatedAt,
+      now,
+    );
     const parts = leverageScore(
       {
-        priority: link ? beadPriority(link.priority) : nativePriority(row.priority),
-        unblocks: downstreamCount(row.id, graph),
-        urgency: urgencyFromDays(
-          soonestDays([cycleRow?.endDate, initiativeRow?.targetDate, row.dueDate], today),
-        ),
-        staleness: stalenessFromAge(
-          cycleRow != null && cycleActive(cycleRow, today),
-          row.updatedAt,
-          now,
-        ),
+        priority,
+        unblocks,
+        urgency,
+        staleness,
+        projectPriority,
+        projectDeadlineAt,
+        now,
       },
       weights,
     );
+    const rankReasons = explainLeverage({
+      priority,
+      unblocks,
+      urgency,
+      staleness,
+      projectPriority,
+      projectDeadlineAt,
+      now,
+    });
     items.push({
       issueId: row.id,
       identifier: identifierOf(projectRow.key, row.sequenceNumber),
@@ -349,6 +372,9 @@ export async function readyQueue(workspaceId: number, userId: string, filters: M
       teamId: projectRow.teamId,
       beadId: link?.beadId ?? null,
       claimCommand: link ? `bd update ${link.beadId} --claim` : null,
+      projectPriority,
+      projectDeadlineAt,
+      rankReasons,
       parts,
     });
   }
@@ -433,11 +459,17 @@ export async function momentum(
     wip: number;
     burnup: number;
     health: MomentumHealth;
+    projectPriority: number;
+    projectDeadlineAt: string | null;
+    groupName: string | null;
+    tags: string[];
+    isPinned: boolean;
   }[];
 }> {
   const projects = await workspaceProjects(workspaceId, userId, 'work_items', filters.projectIds);
   if (projects.length === 0) return { projects: [] };
   const projectIds = projects.map((row) => row.id);
+  const metaByProject = await getWorkspaceProjectMeta(workspaceId);
   const issues = (await loadIssues(projectIds, filters.typeId)).filter((row) => !row.archivedAt);
   const links = await loadLinks(projectIds);
   const linkByIssue = new Map(links.map((link) => [link.issueId, link]));
@@ -569,6 +601,7 @@ export async function momentum(
         }
         return false;
       });
+      const meta = metaByProject.get(projectRow.id);
       return {
         projectId: projectRow.id,
         projectRef: projectRow.ref,
@@ -578,6 +611,11 @@ export async function momentum(
         wip,
         burnup,
         health: stalled ? 'Stalled' : blocked ? 'Blocked' : 'Active',
+        projectPriority: meta?.priority ?? 2,
+        projectDeadlineAt: meta?.deadlineAt ?? null,
+        groupName: meta?.groupName ?? null,
+        tags: meta?.tags ?? [],
+        isPinned: meta?.isPinned ?? false,
       };
     }),
   };
