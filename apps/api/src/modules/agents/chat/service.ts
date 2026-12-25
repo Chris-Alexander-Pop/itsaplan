@@ -27,6 +27,7 @@ import { peoplePreamble, type Person } from '../core/prompt/run-context';
 import type { ChatMessagePage, ChatPart } from '../model';
 import { newChatThreadId } from '../core/runtime/thread-ids';
 import { assertRunnerDrained, touchRunner, type RunnerAgent } from '../runner/service';
+import { getAgentExecutionDefault, type ExecutionMode } from '../runner/execution-mode';
 import type { AgUiEventBody, ChatMessageStatus } from './model';
 import { normalizeModelId } from '../core/run-model';
 
@@ -260,6 +261,8 @@ export interface ClaimedChat {
   attempts: number;
   sessionId: string | null;
   model: string | null;
+  executionMode: ExecutionMode;
+  harness: string | null;
 }
 
 // The claim's raw row: the answer plus what the prompts are built from.
@@ -272,6 +275,8 @@ interface ClaimedRow {
   requesterUsername: string | null;
   sessionId: string | null;
   model: string | null;
+  executionMode: ExecutionMode;
+  harness: string | null;
 }
 
 // Fails answers handed out too many times without a result, so a chat whose runner
@@ -439,6 +444,7 @@ async function claimMessage(agent: RunnerAgent, chat: ChatJobs): Promise<Claimed
   const resumed = row.sessionId !== null;
   const history = await readHistory(row.threadId, row.id, resumed ? 1 : chat.historyMessages);
   const question = history.pop()?.content ?? '';
+  const execDefault = await getAgentExecutionDefault(agent.id);
   return {
     usageEvents: true,
     id: row.id,
@@ -453,6 +459,8 @@ async function claimMessage(agent: RunnerAgent, chat: ChatJobs): Promise<Claimed
     attempts: row.attempts,
     sessionId: row.sessionId,
     model: row.model,
+    executionMode: execDefault?.executionMode ?? 'headless',
+    harness: execDefault?.harness ?? null,
   };
 }
 

@@ -28,6 +28,7 @@ import { runAdmissionDelay } from '../core/run-admission';
 import { normalizeHarnessModels } from '../core/run-model';
 import { runRefusal } from '../core/run-refusal';
 import { closeAttempts, countsExternalWork } from './external-trace';
+import { resolveRunExecutionMode, type ExecutionMode } from './execution-mode';
 import type { AgentKind } from '../core/service';
 import type { AgentRunTrigger } from '../model';
 import {
@@ -120,13 +121,17 @@ export interface RunnerRun {
   sessionId: string | null;
   // The model this run asked for. Null leaves the harness default.
   model: string | null;
+  // Resolved execution mode (run override -> agent default -> 'headless').
+  executionMode: ExecutionMode;
+  // Optional harness override for local dispatchers.
+  harness: string | null;
 }
 
 // The claim's raw row, before framing. The extra people columns exist only to build
 // the prompts and are not handed to the runner.
 type ClaimedRow = Omit<
   RunnerRun,
-  'systemPrompt' | 'traceEvents' | 'thinkingEvents' | 'usageEvents'
+  'systemPrompt' | 'traceEvents' | 'thinkingEvents' | 'usageEvents' | 'executionMode' | 'harness'
 > & {
   // The project the run works in, which is what its system prompt names.
   projectId: number;
@@ -327,11 +332,15 @@ export async function takeNextRun(agent: RunnerAgent): Promise<RunnerRun | null>
   await closeAttempts(
     and(eq(agentRunTrace.runId, row.id), lt(agentRunTrace.attempt, row.attempts)),
   );
+  const [thread, resolvedMode] = await Promise.all([
+    loadRunThread(row),
+    resolveRunExecutionMode(row.id, agentId),
+  ]);
   const forPrompt = {
     ...row,
     agentUserId: agent.userId,
     agentUsername: agent.username,
-    ...(await loadRunThread(row)),
+    ...thread,
   };
   const result = {
     traceEvents: true,
@@ -350,6 +359,8 @@ export async function takeNextRun(agent: RunnerAgent): Promise<RunnerRun | null>
     issueIdentifier: row.issueIdentifier,
     sessionId: row.sessionId,
     model: row.model,
+    executionMode: resolvedMode.executionMode,
+    harness: resolvedMode.harness,
   };
   if (!(await markRunExecuting(row.id, row.attempts))) return null;
   return result;

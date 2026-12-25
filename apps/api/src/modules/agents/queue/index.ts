@@ -1,6 +1,13 @@
 import { assertReachable, guards, requiresPermission } from '#shared/guards';
 import { HttpError } from '#shared/lib';
-import { runParams } from '../runner/model';
+import {
+  agentExecutionModeBody,
+  agentExecutionModeParams,
+  AgentExecutionModeResponse,
+  runExecutionModeBody,
+  RunExecutionModeResponse,
+  runParams,
+} from '../runner/model';
 import { visibleRun } from '../runner/run-events';
 import { getRunTrace } from '../core/runtime/traces';
 import { IssueAgentRunTraceResponse } from '#modules/issues/model';
@@ -26,13 +33,17 @@ import {
   WorkingRunsResponse,
 } from './model';
 import {
+  assertAgentExecutionAccess,
   assertManagesRun,
   cancelAgentRun,
   listRunInitiators,
   listRunnerQueue,
   listRunProjects,
   listWorkingRuns,
+  readAgentExecutionMode,
   scopeProjectIds,
+  setAgentExecutionDefault,
+  setRunExecutionMode,
   teamRunsInFlight,
   workspaceRunsInFlight,
 } from './service';
@@ -104,6 +115,67 @@ export const runnerQueueRoutes = new Elysia({
       };
     },
   })
+  .get(
+    '/agents/:agentId/execution-mode',
+    async ({ params, user }) => {
+      await assertAgentExecutionAccess(params.agentId, requireUser(user).id, 'read');
+      return readAgentExecutionMode(params.agentId);
+    },
+    {
+      params: agentExecutionModeParams,
+      response: { 200: AgentExecutionModeResponse, ...commonErrors },
+      detail: {
+        summary: "Read an agent's default execution mode",
+        description:
+          'Returns whether a local dispatcher runs this agent headless (silent background) or interactive (terminal window), plus optional harness and terminal preferences.',
+      },
+    },
+  )
+  .patch(
+    '/agents/:agentId/execution-mode',
+    async ({ params, body, user }) => {
+      await assertAgentExecutionAccess(params.agentId, requireUser(user).id, 'edit');
+      return setAgentExecutionDefault(params.agentId, body);
+    },
+    {
+      params: agentExecutionModeParams,
+      body: agentExecutionModeBody,
+      response: { 200: AgentExecutionModeResponse, ...commonErrors },
+      detail: {
+        summary: "Update an agent's default execution mode",
+        description:
+          'Set whether a local dispatcher runs this agent headless or interactive by default, with optional harness and terminal preferences.',
+      },
+    },
+  )
+  .patch(
+    '/agent-runs/:runId/execution-mode',
+    async ({ params, body, agentId }) => {
+      const saved = await setRunExecutionMode(
+        params.runId,
+        agentId,
+        body.executionMode,
+        body.harness,
+      );
+      return {
+        runId: saved.runId,
+        agentId: saved.agentId,
+        executionMode: saved.executionMode,
+        harness: saved.harness,
+      };
+    },
+    {
+      readRun: 'stop',
+      params: runParams,
+      body: runExecutionModeBody,
+      response: { 200: RunExecutionModeResponse, ...commonErrors },
+      detail: {
+        summary: 'Override execution mode for a run',
+        description:
+          'Set a per-run headless or interactive override (and optional harness override) before the local dispatcher claims it.',
+      },
+    },
+  )
   .get(
     '/agent-runs/:runId',
     async ({ params }) => {

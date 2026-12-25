@@ -1,4 +1,5 @@
 import { t } from 'elysia';
+import { executionModeSchema } from '../runner/model';
 
 import { contextUsageBody, AgUiEvent, reportedSessionId } from '../model';
 
@@ -90,6 +91,8 @@ export const ClaimChatResponse = t.Object({
             'The model this turn asked for. Null leaves the harness default. An older runner ignores it.',
         }),
       ),
+      executionMode: executionModeSchema,
+      harness: t.Nullable(t.String()),
     }),
   ),
 });

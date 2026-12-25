@@ -51,7 +51,7 @@ export const agentInvocationRoutes = new Elysia({
         summary: 'Read the invocation secret',
         description:
           "Get the key that signs requests to the agent's " +
-          'invocation URL, in the X-Itsaplan-Signature header.',
+          'invocation URL, in the X-Flightdeck-Signature header.',
         ...mcpTool('get_ai_agent_invocation_secret'),
       },
     },

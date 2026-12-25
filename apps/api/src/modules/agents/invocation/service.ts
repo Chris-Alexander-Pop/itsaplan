@@ -74,9 +74,9 @@ async function invoke(
       signal,
       headers: {
         'Content-Type': 'application/json',
-        'User-Agent': 'itsaplan-agents/1',
-        'X-Itsaplan-Event': event,
-        'X-Itsaplan-Signature': signPayload(target.secret, Math.floor(started / 1000), body),
+        'User-Agent': 'flightdeck-agents/1',
+        'X-Flightdeck-Event': event,
+        'X-Flightdeck-Signature': signPayload(target.secret, Math.floor(started / 1000), body),
       },
       body,
       maxBytes: MAX_RESPONSE_CHARS * 4,

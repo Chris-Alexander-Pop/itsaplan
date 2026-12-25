@@ -2,6 +2,7 @@ import { t } from 'elysia';
 import { pageQueryFields, pageResponse } from '#shared/pagination';
 import { IssueAgentRunPageResponse, issueAgentTraceQuery } from '#modules/issues/model';
 import { agentExecutionState } from '../model';
+import { executionModeSchema } from '../runner/model';
 
 const projectIdsParam = t.String({
   pattern: '^[1-9][0-9]{0,8}(,[1-9][0-9]{0,8})*$',
@@ -101,6 +102,8 @@ export const RunnerQueueResponse = t.Object({
             'How the run reaches its runner; null for an internal agent, which has none.',
         },
       ),
+      executionMode: executionModeSchema,
+      harness: t.Nullable(t.String()),
     }),
   ).properties,
   queued: t.Number(),
