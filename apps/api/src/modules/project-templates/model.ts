@@ -299,7 +299,7 @@ const sharedSnapshot = strict({
 });
 
 export const SharedProjectTemplate = strict({
-  format: t.Literal('itsaplan.project-template'),
+  format: t.Literal('flightdeck.project-template'),
   version: t.Literal(1),
   name: t.String(),
   description: t.String(),

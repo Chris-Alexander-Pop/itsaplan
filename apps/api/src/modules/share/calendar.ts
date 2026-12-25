@@ -83,7 +83,7 @@ function calendarDay(value: string | null): string | null {
 function eventLines(issue: SharedIssue, day: string): string[] {
   return [
     'BEGIN:VEVENT',
-    `UID:issue-${issue.id}@itsaplan`,
+    `UID:issue-${issue.id}@flightdeck`,
     `DTSTAMP:${icsStamp(issue.updatedAt)}`,
     `DTSTART;VALUE=DATE:${day.replace(/-/g, '')}`,
     `DTEND;VALUE=DATE:${addDay(day).replace(/-/g, '')}`,

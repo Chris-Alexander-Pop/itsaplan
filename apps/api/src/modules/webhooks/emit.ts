@@ -77,7 +77,7 @@ function subscribedWebhooks(projectId: number, eventType: string) {
 // domain mutation, next to the activity log. The payloads are built at most once, when a
 // listener of onProjectEvent or a subscribed webhook needs them, so a project with no
 // webhooks and no listener pays one indexed SELECT. The body is webhookBody's; the shared
-// dedup id goes in the X-Itsaplan-Event-Id header, not in the body.
+// dedup id goes in the X-Flightdeck-Event-Id header, not in the body.
 export async function emitWebhookEvents(
   projectId: number,
   eventType: WebhookEventType,

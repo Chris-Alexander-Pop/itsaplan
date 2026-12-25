@@ -139,7 +139,7 @@ export function sharedTemplate(row: typeof projectTemplate.$inferSelect): Shared
     ]),
   ) as Record<Kind, Map<number, number>>;
   return {
-    format: 'itsaplan.project-template',
+    format: 'flightdeck.project-template',
     version: 1,
     name: row.name,
     description: row.description,
