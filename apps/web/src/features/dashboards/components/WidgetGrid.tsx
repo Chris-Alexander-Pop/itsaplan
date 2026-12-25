@@ -145,7 +145,7 @@ export default function WidgetGrid({
         >
           {layout.map((widget) => {
             const kind = kinds.get(widget.type);
-            const Body = kind?.locked ? undefined : kind?.Body;
+            const Body = kind?.Body;
             const Settings = Body && kind?.Settings;
             return (
               <div
@@ -204,11 +204,7 @@ export default function WidgetGrid({
                       }
                     />
                   ) : (
-                    <WidgetUnavailable
-                      type={widget.type}
-                      feature={kind?.locked}
-                      plan={kind?.lockedPlan}
-                    />
+                    <WidgetUnavailable />
                   )}
                 </WidgetFrame>
               </div>

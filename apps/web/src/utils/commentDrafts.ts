@@ -3,7 +3,7 @@
 // and one box: the new-comment box, the reply box under a comment, or the edit box of
 // a comment. A draft not changed for 30 days is dropped; signing out drops them all.
 
-const PREFIX = 'itsaplan:comment-draft:';
+const PREFIX = 'flightdeck:comment-draft:';
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 export type CommentDraftBox = 'new' | `reply:${number}` | `edit:${number}`;

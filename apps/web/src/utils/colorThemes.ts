@@ -91,7 +91,7 @@ export function parseCustomTheme(text: string): CustomTheme | null {
 // The palette the server renders with. The account preference is the durable copy;
 // the cookie lets the server paint the right colors before the account loads. Its
 // value is 'nord', or 'custom-5e6ad2-101012-30', so it needs no encoding.
-export const COLOR_THEME_COOKIE = 'itsaplan-color-theme';
+export const COLOR_THEME_COOKIE = 'flightdeck-color-theme';
 
 export function colorThemeCookieValue(palette: Palette, custom: CustomTheme | null): string {
   if (palette !== 'custom') return palette;

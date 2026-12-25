@@ -33,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: brand.name,
     description: t('description'),
+    manifest: '/manifest.json',
     appleWebApp: { title: brand.name, capable: true, statusBarStyle: 'default' },
     icons: brand.icon
       ? { icon: brand.icon, apple: brand.icon }
@@ -77,7 +78,7 @@ export default async function RootLayout({
           // A distinct key: next-themes defaults to "theme", which collides with any
           // other app sharing the same localhost origin. A shared key makes two such
           // apps fight over the value through cross-tab storage events.
-          storageKey="itsaplan-theme"
+          storageKey="flightdeck-theme"
         >
           <NextIntlClientProvider>
             <Providers>

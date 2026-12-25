@@ -11,7 +11,7 @@ export interface RuntimeEnv {
 
 declare global {
   interface Window {
-    __ITSAPLAN_ENV__?: RuntimeEnv;
+    __FLIGHTDECK_ENV__?: RuntimeEnv;
   }
 }
 
@@ -50,6 +50,6 @@ export function browserApiUrl(configured: string, pageOrigin: string): string {
 
 export function runtimeEnv(): RuntimeEnv {
   if (typeof window === 'undefined') return serverRuntimeEnv();
-  const env = window.__ITSAPLAN_ENV__ ?? { apiUrl: '', privacyUrl: '', termsUrl: '' };
+  const env = window.__FLIGHTDECK_ENV__ ?? { apiUrl: '', privacyUrl: '', termsUrl: '' };
   return { ...env, apiUrl: browserApiUrl(env.apiUrl, window.location.origin) };
 }

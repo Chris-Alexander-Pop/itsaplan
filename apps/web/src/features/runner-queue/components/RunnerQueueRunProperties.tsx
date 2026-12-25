@@ -8,6 +8,8 @@ import { useRunFacts } from '../hooks/useRunFacts';
 import { useRunOriginFacts } from '../hooks/useRunOriginFacts';
 import { useRunTimeFacts } from '../hooks/useRunTimeFacts';
 import { useRunUsageFacts } from '../hooks/useRunUsageFacts';
+import { useUpdateRunExecutionMode } from '@/services/runnerQueue.service';
+import ExecutionModeToggle, { AgentExecutionModeControl } from './ExecutionModeToggle';
 import RunnerQueueRunFactList from './RunnerQueueRunFactList';
 
 // The run's properties in groups. The section and each group fold as an issue's properties
@@ -22,6 +24,7 @@ export default function RunnerQueueRunProperties({
   const t = useTranslations('issue.agentRuns');
   const details = usePersistedOpen('agent-run-details-open');
   const groupsOpen = usePersistedOpenGroups('agent-run-groups-closed');
+  const updateRunMode = useUpdateRunExecutionMode(run.id);
   const groups = [
     { key: 'groupRun', facts: useRunFacts(run) },
     { key: 'groupOrigin', facts: useRunOriginFacts(run, listPath) },
@@ -45,6 +48,28 @@ export default function RunnerQueueRunProperties({
       </button>
       {details.open && (
         <div className="mt-3 grid items-start gap-x-12 gap-y-5 @xl:grid-cols-2 @5xl:grid-cols-1">
+          {run.kind === 'external' && run.canReadSteps && (
+            <section className="space-y-3 border-b pb-4">
+              <div className="space-y-1.5">
+                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  Run mode
+                </p>
+                <ExecutionModeToggle
+                  value={run.executionMode ?? 'headless'}
+                  disabled={run.executionState !== 'queued' || updateRunMode.isPending}
+                  onChange={(executionMode) =>
+                    updateRunMode.mutate({ executionMode, harness: run.harness ?? null })
+                  }
+                />
+              </div>
+              <div className="space-y-1.5">
+                <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  Agent default
+                </p>
+                <AgentExecutionModeControl agentId={run.agentId} showTerminal />
+              </div>
+            </section>
+          )}
           {groups
             .filter((group) => group.facts.length > 0)
             .map((group) => {

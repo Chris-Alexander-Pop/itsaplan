@@ -6,6 +6,7 @@ import { useIssueAgentRunsQuery } from '@/services/issues.service';
 import { qk } from '@/services/queryKeys';
 import { revScope } from '@/utils/revScopes';
 import AgentRunItem from '@/components/common/agent-runs/AgentRunItem';
+import { AgentExecutionModeControl } from '@/features/runner-queue/components/ExecutionModeToggle';
 
 export default function IssueAgentRunsPanel({
   issueId,
@@ -29,9 +30,15 @@ export default function IssueAgentRunsPanel({
   });
   if (!canRead) return null;
   const runs = query.isError ? [] : (query.data?.pages.flatMap((page) => page.items) ?? []);
+  const externalAgentId = runs.find((run) => run.kind === 'external')?.agentId ?? null;
   return (
     <section>
-      <div className="flex justify-end">
+      <div className="flex items-center justify-between gap-2 pb-1">
+        <div>
+          {externalAgentId != null && (
+            <AgentExecutionModeControl agentId={externalAgentId} />
+          )}
+        </div>
         <Button
           variant="ghost"
           size="sm"

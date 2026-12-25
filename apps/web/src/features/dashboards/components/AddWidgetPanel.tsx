@@ -1,7 +1,6 @@
-import { Fragment, useState, type KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { SectionPreviewBanner } from '@/cloud';
 import type { WidgetType } from '@/utils/dashboardWidgets';
 import { WIDGET_GROUP_ORDER, type WidgetKind } from '@/utils/dashboardWidgetKinds';
 import { useExitOnEscape } from '@/hooks/useExitOnEscape';
@@ -54,7 +53,6 @@ export default function AddWidgetPanel({
   const tCommon = useTranslations('common');
   const text = useWidgetText();
   const [query, setQuery] = useState('');
-  const [openLocked, setOpenLocked] = useState<WidgetType | null>(null);
   useExitOnEscape(onClose);
 
   const moveFocus = (e: KeyboardEvent<HTMLElement>) => {
@@ -82,8 +80,7 @@ export default function AddWidgetPanel({
             (!q ||
               text.label(kind.type).toLowerCase().includes(q) ||
               text.description(kind.type).toLowerCase().includes(q)),
-        )
-        .sort((a, b) => Number(a.locked != null) - Number(b.locked != null)),
+        ),
     }))
     .filter((g) => g.kinds.length > 0);
 
@@ -131,28 +128,14 @@ export default function AddWidgetPanel({
             </h3>
             <div className="space-y-0.5">
               {g.kinds.map((kind) => (
-                <Fragment key={kind.type}>
-                  <AddWidgetPanelRow
-                    kind={kind}
-                    addedCount={addedTypes.filter((a) => a === kind.type).length}
-                    open={openLocked === kind.type}
-                    onPick={() => {
-                      if (!kind.locked) onAdd(kind);
-                      else setOpenLocked(openLocked === kind.type ? null : kind.type);
-                    }}
-                    onDragStart={() => onDragStart(kind)}
-                    onDragEnd={onDragEnd}
-                  />
-                  {kind.locked && openLocked === kind.type && (
-                    <div className="px-2 pt-1 pb-2">
-                      <SectionPreviewBanner
-                        feature={kind.locked}
-                        plan={kind.lockedPlan}
-                        className="border-0 bg-muted/50 px-3 py-2.5"
-                      />
-                    </div>
-                  )}
-                </Fragment>
+                <AddWidgetPanelRow
+                  key={kind.type}
+                  kind={kind}
+                  addedCount={addedTypes.filter((a) => a === kind.type).length}
+                  onPick={() => onAdd(kind)}
+                  onDragStart={() => onDragStart(kind)}
+                  onDragEnd={onDragEnd}
+                />
               ))}
             </div>
           </section>
