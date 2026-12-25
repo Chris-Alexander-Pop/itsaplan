@@ -41,6 +41,20 @@ export interface RunnerQueueRun extends IssueAgentRun {
   // What the last model call read and wrote; null when the agent reports no counts.
   inputTokens: number | null;
   outputTokens: number | null;
+  // Resolved execution mode for local dispatchers; optional for older responses/fixtures.
+  executionMode?: ExecutionMode;
+  harness?: string | null;
+}
+
+export type ExecutionMode = 'headless' | 'interactive';
+export type ExecutionTerminal = 'ghostty' | 'tmux' | 'kitty' | 'custom';
+
+export interface AgentExecutionModeConfig {
+  agentId: number;
+  executionMode: ExecutionMode;
+  harness: string | null;
+  terminal: ExecutionTerminal | null;
+  updatedAt: string | null;
 }
 
 // The counts follow every filter but the state, so each state can show how many runs it holds.
@@ -132,3 +146,31 @@ export const getRunInitiatorOptions = (api: string, projectIds?: number[]) =>
 
 export const getRunProjectOptions = (api: string) =>
   request<RunProjectOption[]>(`${api}/agent-runs/projects/options`);
+
+export const getAgentExecutionMode = (agentId: number) =>
+  request<AgentExecutionModeConfig>(`/agents/${agentId}/execution-mode`);
+
+export const updateAgentExecutionMode = (
+  agentId: number,
+  body: {
+    executionMode: ExecutionMode;
+    harness?: string | null;
+    terminal?: ExecutionTerminal | null;
+  },
+) =>
+  request<AgentExecutionModeConfig>(`/agents/${agentId}/execution-mode`, {
+    method: 'PATCH',
+    body: JSON.stringify(body),
+  });
+
+export const updateRunExecutionMode = (
+  runId: number,
+  body: { executionMode: ExecutionMode; harness?: string | null },
+) =>
+  request<{ runId: number; agentId: number; executionMode: ExecutionMode; harness: string | null }>(
+    `/agent-runs/${runId}/execution-mode`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    },
+  );

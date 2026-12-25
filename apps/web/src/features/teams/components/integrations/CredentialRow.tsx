@@ -1,10 +1,9 @@
-import { Pencil, Trash } from 'lucide-react';
+import { Lock, Pencil, Trash } from 'lucide-react';
 import type { IntegrationCredential, IntegrationMeta } from '@/lib/api/endpoints/integrations';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { IntegrationIcon } from '@/components/common/IntegrationIcon';
-import NeedsProLink from '@/components/common/NeedsProLink';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 
@@ -48,7 +47,13 @@ export function CredentialRow({
               <span className="truncate text-xs text-muted-foreground">{credential.label}</span>
             )}
             {integration.locked && (
-              <NeedsProLink feature="agent-tools" label={t('locked')} hint={t('lockedHint')} />
+              <span
+                title={t('lockedHint')}
+                className="inline-flex w-fit items-center gap-1 text-xs font-medium text-warning"
+              >
+                <Lock className="size-3.5" />
+                {t('locked')}
+              </span>
             )}
           </div>
         </div>

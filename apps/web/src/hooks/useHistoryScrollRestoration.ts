@@ -34,7 +34,7 @@ interface ScrollRestorationPosition {
 }
 
 interface ScrollRestorationHistoryState {
-  __itsaplanScrollRestoration?: ScrollRestorationPosition;
+  __flightdeckScrollRestoration?: ScrollRestorationPosition;
 }
 
 interface HistoryScrollRestorationOptions {
@@ -80,7 +80,7 @@ function validAnchor(value: unknown): value is ScrollRestorationAnchor {
 
 function replaceHistoryPosition(position: ScrollRestorationPosition) {
   window.history.replaceState(
-    { ...window.history.state, __itsaplanScrollRestoration: position },
+    { ...window.history.state, __flightdeckScrollRestoration: position },
     '',
     window.location.href,
   );
@@ -122,7 +122,7 @@ export function useHistoryScrollRestoration<T extends HTMLElement = HTMLDivEleme
 
     scrollPositions.set(activeEntryId, scrollTop);
     const historyState = window.history.state as ScrollRestorationHistoryState | null;
-    const historyPosition = historyState?.__itsaplanScrollRestoration;
+    const historyPosition = historyState?.__flightdeckScrollRestoration;
     if (window.location.pathname !== activePathname || historyPosition?.entryId !== activeEntryId) {
       clearPendingSave();
       return;
@@ -157,7 +157,7 @@ export function useHistoryScrollRestoration<T extends HTMLElement = HTMLDivEleme
     }
 
     const historyState = window.history.state as ScrollRestorationHistoryState | null;
-    const savedPosition = historyState?.__itsaplanScrollRestoration;
+    const savedPosition = historyState?.__flightdeckScrollRestoration;
     const ownsHistoryEntry =
       savedPosition?.pathname === pathname &&
       typeof savedPosition.entryId === 'string' &&
@@ -203,7 +203,7 @@ export function useHistoryScrollRestoration<T extends HTMLElement = HTMLDivEleme
           const currentState = window.history.state as ScrollRestorationHistoryState | null;
           if (
             window.location.pathname === pathname &&
-            currentState?.__itsaplanScrollRestoration?.entryId === entryId
+            currentState?.__flightdeckScrollRestoration?.entryId === entryId
           ) {
             replaceHistoryPosition({
               entryId,

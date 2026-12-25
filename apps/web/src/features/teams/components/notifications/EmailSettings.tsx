@@ -42,7 +42,7 @@ export default function EmailSettings({ form }: { form: EmailForm }) {
             id="email-from"
             value={form.from}
             onChange={(e) => form.setFrom(e.target.value)}
-            placeholder={"It's a Plan <noreply@example.com>"}
+            placeholder={"Flightdeck <noreply@example.com>"}
           />
           <p className="text-xs text-muted-foreground">{t('fromHint')}</p>
         </div>
