@@ -53,11 +53,11 @@ describe('shared view calendar feed', () => {
     expect(feed.contentType).toContain('text/calendar');
     expect(feed.body).toContain('BEGIN:VCALENDAR');
     expect(feed.body).toContain('X-WR-CALNAME:Board');
-    expect(feed.body).toContain(`UID:issue-${issueId}@itsaplan`);
+    expect(feed.body).toContain(`UID:issue-${issueId}@flightdeck`);
     expect(feed.body).toContain('DTSTART;VALUE=DATE:20261103');
     expect(feed.body).toContain('DTEND;VALUE=DATE:20261104');
     expect(feed.body).toContain('SUMMARY:MKT-1 Shared thing');
-    expect(feed.body).not.toContain(`issue-${undated.data!.id}@itsaplan`);
+    expect(feed.body).not.toContain(`issue-${undated.data!.id}@flightdeck`);
     expect(feed.body.endsWith('\r\n')).toBe(true);
   });
 
@@ -114,8 +114,8 @@ describe('shared view calendar feed', () => {
     const token = (await shareView(asOwner, view.data!.id)).data!.token;
 
     const feed = await getFeed(token);
-    expect(feed.body).toContain(`issue-${issueId}@itsaplan`);
-    expect(feed.body).not.toContain(`issue-${hidden.data!.id}@itsaplan`);
+    expect(feed.body).toContain(`issue-${issueId}@flightdeck`);
+    expect(feed.body).not.toContain(`issue-${hidden.data!.id}@flightdeck`);
   });
 
   it('escapes the title and folds long lines', async () => {

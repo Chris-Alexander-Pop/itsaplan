@@ -575,7 +575,7 @@ describe('project templates', () => {
       const { user, doc } = await exported();
 
       expect(doc).toMatchObject({
-        format: 'itsaplan.project-template',
+        format: 'flightdeck.project-template',
         version: 1,
         name: 'Shared',
       });
@@ -1014,7 +1014,7 @@ describe('project templates', () => {
       const url = published.data!.url;
       const [page] = [...gallery.pages.values()];
       expect(page).toEqual({
-        template: expect.objectContaining({ format: 'itsaplan.project-template', name: 'Public' }),
+        template: expect.objectContaining({ format: 'flightdeck.project-template', name: 'Public' }),
       });
       expect(JSON.stringify(page)).not.toContain(user.userId);
       const list = (await templates.get()).data!;

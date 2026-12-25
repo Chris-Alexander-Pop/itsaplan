@@ -47,7 +47,7 @@ describe('compareVersions', () => {
 });
 
 function feed(entries: string): string {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<title>Release notes from itsaplan</title>\n${entries}\n</feed>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<title>Release notes from flightdeck</title>\n${entries}\n</feed>`;
 }
 
 function entry(tag: string, updated: string, content: string): string {
