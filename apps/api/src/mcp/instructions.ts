@@ -5,7 +5,7 @@
 // Keep it short and true for every project: Claude Code cuts server instructions after
 // about 4,000 characters.
 export const SERVER_INSTRUCTIONS = `
-It's a Plan is a project tracker.
+Flightdeck is a project tracker.
 
 ## Ids
 
