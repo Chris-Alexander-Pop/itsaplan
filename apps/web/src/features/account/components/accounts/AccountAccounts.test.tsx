@@ -68,7 +68,7 @@ beforeEach(async () => {
     url: 'https://planner.test/account/accounts',
     pretendToBeVisual: true,
   });
-  dom.window.__ITSAPLAN_ENV__ = { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' };
+  dom.window.__FLIGHTDECK_ENV__ = { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' };
   const globals = {
     window: dom.window,
     document: dom.window.document,

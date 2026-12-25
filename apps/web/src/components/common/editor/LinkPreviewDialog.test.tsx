@@ -103,7 +103,7 @@ beforeEach(async () => {
       pretendToBeVisual: true,
     },
   );
-  dom.window.__ITSAPLAN_ENV__ = { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' };
+  dom.window.__FLIGHTDECK_ENV__ = { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' };
   const globals = {
     window: dom.window,
     document: dom.window.document,
@@ -235,7 +235,7 @@ describe('explicit link preview dialog', () => {
         signal?.addEventListener('abort', () => reject(signal.reason));
       });
     await render(links);
-    const titles = ['github.com', 'github.com', 'ItsAPlan page', 'The project plan'];
+    const titles = ['github.com', 'github.com', 'Flightdeck page', 'The project plan'];
     for (const [index, title] of titles.entries()) {
       const rows = [...document.querySelectorAll<HTMLButtonElement>('li button')];
       await click(rows[index]!);

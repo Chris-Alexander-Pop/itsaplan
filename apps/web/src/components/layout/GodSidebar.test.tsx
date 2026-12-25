@@ -96,7 +96,7 @@ beforeEach(async () => {
     fetch: { configurable: true, value: async () => Response.json(null) },
     IS_REACT_ACT_ENVIRONMENT: { configurable: true, value: true },
   });
-  Object.defineProperty(window, '__ITSAPLAN_ENV__', {
+  Object.defineProperty(window, '__FLIGHTDECK_ENV__', {
     value: { apiUrl: 'https://api.test', privacyUrl: '', termsUrl: '' },
   });
   const session = spyOn(auth, 'useSession').mockImplementation(

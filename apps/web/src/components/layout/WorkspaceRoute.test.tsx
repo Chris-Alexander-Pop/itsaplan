@@ -38,7 +38,7 @@ beforeEach(() => {
     globals.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]),
   );
   dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://example.test/' });
-  Object.assign(dom.window, { __ITSAPLAN_ENV__: { apiUrl: 'http://api.test' } });
+  Object.assign(dom.window, { __FLIGHTDECK_ENV__: { apiUrl: 'http://api.test' } });
   replaced = [];
   // The workspace is stored as the last one opened already, so the route saves nothing.
   lists = { '/workspaces': [workspace], '/account/preferences': { lastWorkspaceId: 1 } };

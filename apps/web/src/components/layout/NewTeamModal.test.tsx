@@ -34,7 +34,7 @@ beforeEach(() => {
     url: 'https://example.test/',
     pretendToBeVisual: true,
   });
-  Object.assign(dom.window, { __ITSAPLAN_ENV__: { apiUrl: 'http://api.test' } });
+  Object.assign(dom.window, { __FLIGHTDECK_ENV__: { apiUrl: 'http://api.test' } });
   posted = [];
   for (const name of fromWindow) {
     const value = dom.window[name];
