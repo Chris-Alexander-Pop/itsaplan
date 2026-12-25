@@ -1,11 +1,8 @@
 'use client';
 
+import { CUSTOM_DOCUMENT_BLOCK_VIEWS } from '@/features/documents/blocks/CustomDocumentBlocks';
 import type { DocumentBlockViews } from '@/utils/documentExtensions';
 
-const NONE: DocumentBlockViews = {};
-
-// A self-hosted instance draws no extension's block: a page shows each as unavailable and keeps
-// it. The hosted build can return the component of each kind it adds.
 export default function useDocumentBlockViews(): DocumentBlockViews {
-  return NONE;
+  return CUSTOM_DOCUMENT_BLOCK_VIEWS;
 }

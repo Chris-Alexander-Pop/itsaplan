@@ -2,7 +2,7 @@
 
 import { LayoutTemplate } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import DocumentTemplatesPreview from '@/features/documents/components/templates/DocumentTemplatesPreview';
+import DocumentTemplatesPage from '@/features/documents/templates/DocumentTemplatesPage';
 import { useCurrentWorkspace } from '@/hooks/useCurrentWorkspace';
 import type { DocumentPlaces, DocumentScope } from '@/utils/documentExtensions';
 
@@ -24,7 +24,7 @@ export default function useDocumentPlaces(_scope: DocumentScope): DocumentPlaces
         label: t('title'),
         icon: LayoutTemplate,
         position: 'top',
-        Component: DocumentTemplatesPreview,
+        Component: DocumentTemplatesPage,
       },
     ],
     pending: false,
