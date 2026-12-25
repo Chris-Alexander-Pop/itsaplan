@@ -291,9 +291,9 @@
       "title": "القوالب",
       "description": "قوالب الصفحات والكتل التي يمكن لكل مشروع في مساحة العمل البدء منها. لا يرى هذه الصفحة إلا مالك مساحة العمل ومديروها.",
       "pages": "قوالب الصفحات",
-      "pagesPlans": "في It's a Plan Pro ضمن خطتي Team وPro، وفي It's a Plan Cloud ضمن أي خطة.",
+      "pagesPlans": "في Flightdeck Pro ضمن خطتي Team وPro، وفي Flightdeck Cloud ضمن أي خطة.",
       "blocks": "الكتل",
-      "blocksPlans": "في It's a Plan Pro ضمن خطة Pro، وفي It's a Plan Cloud ضمن خطة Business.",
+      "blocksPlans": "في Flightdeck Pro ضمن خطة Pro، وفي Flightdeck Cloud ضمن خطة Business.",
       "columns": {
         "name": "الاسم",
         "offeredIn": "متاح في",

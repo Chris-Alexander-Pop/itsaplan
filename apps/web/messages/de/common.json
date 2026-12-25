@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, one {# offener Vorgang} other {# offene Vorgänge}}",
     "loadingPreview": "Vorschau wird geladen…",
     "previewUnavailable": "Eine Vorschau ist nicht verfügbar. Öffnen Sie den Link, um diese Seite anzuzeigen.",
-    "internalPage": "ItsAPlan-Seite",
+    "internalPage": "Flightdeck-Seite",
     "internalPreviewUnavailable": "Diese Seite ist nicht verfügbar oder Sie haben keinen Zugriff.",
     "previewNoteCount": "{count, plural, one {# Notiz} other {# Notizen}}",
     "previewCustomField": "Benutzerdefiniertes Feld",

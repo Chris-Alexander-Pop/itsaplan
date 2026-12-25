@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, zero {لا توجد مهام مفتوحة} one {مهمة مفتوحة واحدة} two {مهمتان مفتوحتان} few {# مهام مفتوحة} many {# مهمة مفتوحة} other {# مهمة مفتوحة}}",
     "loadingPreview": "جارٍ تحميل المعاينة…",
     "previewUnavailable": "المعاينة غير متاحة. افتح الرابط لعرض هذه الصفحة.",
-    "internalPage": "صفحة ItsAPlan",
+    "internalPage": "صفحة Flightdeck",
     "internalPreviewUnavailable": "هذه الصفحة غير متاحة أو ليس لديك إذن بالوصول إليها.",
     "previewNoteCount": "{count, plural, zero {لا ملاحظات} one {ملاحظة واحدة} two {ملاحظتان} few {# ملاحظات} many {# ملاحظة} other {# ملاحظة}}",
     "previewCustomField": "حقل مخصص",

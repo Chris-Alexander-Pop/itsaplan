@@ -186,7 +186,7 @@
     "workspaces": "Workspaces",
     "personalWorkspaces": "Persönliche Workspaces",
     "personalWorkspacesHint": "Jede Person erhält einen eigenen Workspace, der nach ihr benannt ist. Ausgeschaltet erhalten neue Konten keinen, und Personen arbeiten nur in Workspaces, zu denen sie hinzugefügt wurden. Bestehende Workspaces bleiben.",
-    "personalWorkspacesLocked": "Neue Konten erhalten keinen eigenen Workspace und arbeiten in den Teams, in die sie eingeladen werden. Vorhandene Workspaces bleiben. Ein Workspace für jede Person ist in It's a Plan Pro verfügbar.",
+    "personalWorkspacesLocked": "Neue Konten erhalten keinen eigenen Workspace und arbeiten in den Teams, in die sie eingeladen werden. Vorhandene Workspaces bleiben. Ein Workspace für jede Person ist in Flightdeck Pro verfügbar.",
     "invites": "Einladungen",
     "inviteSearch": "Beim Einladen Personen vorschlagen",
     "inviteSearchHint": "Teaminhaber und Manager können Konten aus jedem Workspace nach Name oder E-Mail finden. Treffer erscheinen beim Tippen im Einladungsdialog. Ausgeschaltet geben sie die vollständige Adresse ein.",

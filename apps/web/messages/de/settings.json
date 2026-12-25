@@ -17,7 +17,7 @@
       "cron": "Nach Zeitplan",
       "status": "Wenn ein Vorgang einen Status erreicht"
     },
-    "moreTypes": "Verfügbar in It's a Plan Pro",
+    "moreTypes": "Verfügbar in Flightdeck Pro",
     "taskOptional": "Aufgabe (optional)",
     "issueTaskPlaceholder": "Schreiben Sie die Akzeptanzkriterien in die Vorgangsbeschreibung.",
     "issueTaskHint": "Der Agent erhält den Vorgang und was damit passiert ist. Fügen Sie hinzu, was damit zu tun ist.",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "Aktiv",
     "statusPaused": "Pausiert",
-    "unavailable": "Benötigt It's a Plan Pro",
-    "unavailableHint": "Mit It's a Plan Pro eingerichtet. Er bleibt erhalten, läuft hier aber nicht.",
+    "unavailable": "Benötigt Flightdeck Pro",
+    "unavailableHint": "Mit Flightdeck Pro eingerichtet. Er bleibt erhalten, läuft hier aber nicht.",
     "viewTask": "Aufgabe ansehen",
     "noRunsShort": "Noch keine Läufe",
     "pause": "Zeitplan pausieren",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "Signatur-Secret",
     "showExample": "Beispiel für {event}",
-    "exampleSignature": "Jede Anfrage enthält <c>X-Itsaplan-Signature: t=…,v1=…</c>. <c>t</c> ist die Unix-Zeit in Sekunden. <c>v1</c> ist der hexadezimale HMAC-SHA256 aus <c>t</c>, einem Punkt und dem unveränderten Body, mit dem Signatur-Secret als Schlüssel.",
+    "exampleSignature": "Jede Anfrage enthält <c>X-Flightdeck-Signature: t=…,v1=…</c>. <c>t</c> ist die Unix-Zeit in Sekunden. <c>v1</c> ist der hexadezimale HMAC-SHA256 aus <c>t</c>, einem Punkt und dem unveränderten Body, mit dem Signatur-Secret als Schlüssel.",
     "eventGroups": {
       "issue": "Vorgänge",
       "comment": "Kommentare",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "Aus Jira importieren",
-      "description": "Übernehmen Sie ein Projekt aus Jira Cloud oder Data Center mit seinem Verlauf. Verfügbar in It's a Plan Pro.",
+      "description": "Übernehmen Sie ein Projekt aus Jira Cloud oder Data Center mit seinem Verlauf. Verfügbar in Flightdeck Pro.",
       "items": {
         "hierarchy": "Vorgangstypen, Unteraufgaben und Vorgangsverknüpfungen",
         "initiatives": "Epics als Initiativen, wenn Sie möchten",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "Aus Asana importieren",
-      "description": "Übernehmen Sie ein Asana-Projekt mit seinem Verlauf. Verfügbar in It's a Plan Pro.",
+      "description": "Übernehmen Sie ein Asana-Projekt mit seinem Verlauf. Verfügbar in Flightdeck Pro.",
       "items": {
         "hierarchy": "Unteraufgaben, Meilensteine, Genehmigungen und Abhängigkeiten",
         "sections": "Abschnitte als Labels oder Initiativen, wenn Sie möchten",
