@@ -1,0 +1,15 @@
+{{- if .Values.certificate.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "flightdeck.fullname" . }}-tls
+  labels:
+    {{- include "flightdeck.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "flightdeck.fullname" . }}-tls
+  dnsNames:
+    {{- toYaml .Values.certificate.dnsNames | nindent 4 }}
+  issuerRef:
+    name: {{ .Values.certificate.issuerName }}
+    kind: {{ .Values.certificate.issuerKind }}
+{{- end }}
