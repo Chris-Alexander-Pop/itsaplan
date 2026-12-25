@@ -26,20 +26,20 @@
 #   CUSTOM_TOOLS_TOKEN=<openssl rand -hex 32>
 # How to write one: https://www.npmjs.com/package/@itsaplan/tools
 # ─────────────────────────────────────────────────────────────
-name: itsaplan
+name: flightdeck
 
 services:
   postgres:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-itsaplan}
+      POSTGRES_USER: ${POSTGRES_USER:-flightdeck}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: ${POSTGRES_DB:-itsaplan}
+      POSTGRES_DB: ${POSTGRES_DB:-flightdeck}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-itsaplan} -d ${POSTGRES_DB:-itsaplan}']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-flightdeck} -d ${POSTGRES_DB:-flightdeck}']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -98,7 +98,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-itsaplan}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-itsaplan}
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
       # How long the dumps are kept, and the switch that upgrades without one.
       # BACKUP_DIR is not among them: the volume below pins it.
       BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-}
@@ -123,7 +123,7 @@ services:
     environment:
       NODE_ENV: production
       API_PORT: 3000
-      DATABASE_URL: postgres://${POSTGRES_USER:-itsaplan}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-itsaplan}
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
       # Encrypts stored provider credentials at rest (AES-256-GCM). Changing it
       # makes existing stored credentials undecryptable.
@@ -211,7 +211,7 @@ services:
         condition: service_completed_successfully
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://${POSTGRES_USER:-itsaplan}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-itsaplan}
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
       # Notification delivery sends email and Telegram messages itself, with the
       # provider credentials stored in the database — encrypted with this key, the
       # same value the api uses.
@@ -254,7 +254,7 @@ services:
         condition: service_completed_successfully
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://${POSTGRES_USER:-itsaplan}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-itsaplan}
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
       APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY in .env}
 
   # The origins are read at startup and handed to the browser by the server render,

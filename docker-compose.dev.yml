@@ -13,22 +13,22 @@
 # The self-hosting stack (every service, built from source) lives in
 # docker-compose.yml; the Coolify variant in docker-compose.coolify.yml.
 # ─────────────────────────────────────────────────────────────
-name: itsaplan-dev
+name: flightdeck-dev
 
 services:
   postgres:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-itsaplan}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-itsaplan}
-      POSTGRES_DB: ${POSTGRES_DB:-itsaplan}
+      POSTGRES_USER: ${POSTGRES_USER:-flightdeck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flightdeck}
+      POSTGRES_DB: ${POSTGRES_DB:-flightdeck}
     ports:
       - '${POSTGRES_PORT:-5432}:5432'
     volumes:
       - postgres-dev-data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-itsaplan} -d ${POSTGRES_DB:-itsaplan}']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-flightdeck} -d ${POSTGRES_DB:-flightdeck}']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -79,4 +79,6 @@ services:
 
 volumes:
   postgres-dev-data:
+    name: itsaplan-dev_postgres-dev-data
   minio-dev-data:
+    name: itsaplan-dev_minio-dev-data
