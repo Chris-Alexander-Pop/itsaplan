@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-const STORAGE_KEY = 'itsaplan:docs:editor-preferences:v1';
+const STORAGE_KEY = 'flightdeck:docs:editor-preferences:v1';
 
 interface DocumentEditorPreferences {
   stickyToolbar: boolean;

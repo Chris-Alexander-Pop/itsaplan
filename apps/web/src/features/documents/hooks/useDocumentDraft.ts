@@ -18,7 +18,7 @@ interface StoredDocumentDraft {
 }
 
 function draftStorageKey(spaceKey: string, documentId: number, userId: string) {
-  return `itsaplan:document-draft:${userId}:${spaceKey}:${documentId}`;
+  return `flightdeck:document-draft:${userId}:${spaceKey}:${documentId}`;
 }
 
 function storedDraft(value: string | null): StoredDocumentDraft | null {

@@ -100,7 +100,7 @@ export async function buildIssuePrompt(
   tags.push('</issue>');
 
   return [
-    `Work on Itsaplan issue ${issue.identifier}:`,
+    `Work on Flightdeck issue ${issue.identifier}:`,
     '',
     `Suggested branch name: ${branch}`,
     '',

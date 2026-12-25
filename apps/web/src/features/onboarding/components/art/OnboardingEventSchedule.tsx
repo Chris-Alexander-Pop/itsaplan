@@ -32,21 +32,9 @@ export default function OnboardingEventSchedule() {
       />
       <rect x="298" y="34" width="30" height="30" rx="9" className={GOLD_SOFT} />
       <Zap x={305} y={41} width={16} height={16} className={GOLD_ICON} />
-      <OnboardingArtText x={338} y={47} width={210} size={12} weight={600}>
+      <OnboardingArtText x={338} y={53} width={210} size={12} weight={600}>
         {t('triageBugs')}
       </OnboardingArtText>
-      <rect x="338" y="53" width="36" height="15" rx="7.5" className={GOLD} />
-      <text
-        x="356"
-        y="63.5"
-        textAnchor="middle"
-        fontSize="8.5"
-        fontWeight="700"
-        letterSpacing="1"
-        fill="#171717"
-      >
-        PRO
-      </text>
       <OnboardingArtText x={298} y={80} width={260} size={9} weight={600} className={SUB}>
         {t('when')}
       </OnboardingArtText>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-const ANCHORED_KEY = '__itsaplanCommentAnchor';
+const ANCHORED_KEY = '__flightdeckCommentAnchor';
 
 function hashCommentId(): number | null {
   const match = /^#comment-([1-9]\d{0,9})$/.exec(window.location.hash);

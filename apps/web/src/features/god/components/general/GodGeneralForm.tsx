@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import SettingsCard from '@/components/common/page/SettingsCard';
 import SettingsRow from '@/components/common/page/SettingsRow';
 import SettingsSection from '@/components/common/page/SettingsSection';
-import UpgradeToProButton from '@/components/common/UpgradeToProButton';
 import { Switch } from '@/components/ui/switch';
 import GodAgentsSection from './GodAgentsSection';
 import GodApiDocsSection from './GodApiDocsSection';
@@ -101,9 +100,7 @@ export default function GodGeneralForm({
                     disabled={updateAuth.isPending}
                     onCheckedChange={(checked) => void setPersonalWorkspaces(checked)}
                   />
-                ) : (
-                  <UpgradeToProButton feature="workspaces" />
-                )
+                ) : null
               }
             />
           </SettingsCard>
