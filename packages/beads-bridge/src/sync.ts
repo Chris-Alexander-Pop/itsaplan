@@ -16,6 +16,7 @@ import { gitRoot } from './git';
 import {
   formatExternalRef,
   isSystemLabel,
+  parseExternalRef,
   planPriorityToBeads,
   planStateToBeadsStatus,
   remoteMappedHash,
@@ -85,7 +86,53 @@ async function writeExternalRefs(
   return wrote;
 }
 
-function applyLinkedIssue(repoPath: string, bead: LocalBead, issue: PullIssue): void {
+function beadIdsByIssue(beads: LocalBead[], projectKey: string): Map<number, string> {
+  const map = new Map<number, string>();
+  for (const bead of beads) {
+    const parsed = parseExternalRef(bead.externalRef);
+    if (parsed?.key === projectKey) map.set(parsed.issueId, bead.id);
+  }
+  return map;
+}
+
+function resolvedParentBeadId(
+  issue: PullIssue,
+  beadByIssue: Map<number, string>,
+): string | null | undefined {
+  if (issue.depthClamped) return undefined;
+  if (!issue.parentIssueId) return null;
+  return issue.parentBeadId ?? beadByIssue.get(issue.parentIssueId) ?? undefined;
+}
+
+function linkTargetBeadId(
+  link: PullIssue['links'][number],
+  beadByIssue: Map<number, string>,
+): string | null {
+  return link.targetBeadId ?? beadByIssue.get(link.targetIssueId) ?? null;
+}
+
+function linksAlreadyApplied(
+  bead: LocalBead,
+  issue: PullIssue,
+  beadByIssue: Map<number, string>,
+): boolean {
+  for (const link of issue.links) {
+    const target = linkTargetBeadId(link, beadByIssue);
+    if (!target) continue;
+    const exists = bead.edges.some(
+      (edge) => edge.dependsOnId === target || edge.issueId === target,
+    );
+    if (!exists) return false;
+  }
+  return true;
+}
+
+function applyLinkedIssue(
+  repoPath: string,
+  bead: LocalBead,
+  issue: PullIssue,
+  beadByIssue: Map<number, string>,
+): void {
   const labels = issue.labels.filter((label) => !isSystemLabel(label));
   const missing = labels.filter(
     (label) => !bead.labels.some((current) => current.toLowerCase() === label.toLowerCase()),
@@ -98,14 +145,17 @@ function applyLinkedIssue(repoPath: string, bead: LocalBead, issue: PullIssue): 
     priority: planPriorityToBeads(issue.priority),
     type: issue.typeName?.toLowerCase() ?? bead.issueType,
     assignee: issue.delegateName ?? issue.assigneeName,
-    parent: issue.depthClamped ? undefined : issue.parentBeadId,
+    parent: resolvedParentBeadId(issue, beadByIssue),
     addLabels: missing,
   });
 
   const wanted = new Set(
     issue.links
-      .filter((link) => link.targetBeadId)
-      .map((link) => `${link.kind}:${link.targetBeadId}`),
+      .map((link) => {
+        const target = linkTargetBeadId(link, beadByIssue);
+        return target ? `${link.kind}:${target}` : null;
+      })
+      .filter((value): value is string => !!value),
   );
   for (const edge of bead.edges) {
     if (edge.type === 'parent-child' || edge.type === 'replies-to' || edge.type === 'until')
@@ -122,14 +172,15 @@ function applyLinkedIssue(repoPath: string, bead: LocalBead, issue: PullIssue): 
     }
   }
   for (const link of issue.links) {
-    if (!link.targetBeadId) continue;
+    const target = linkTargetBeadId(link, beadByIssue);
+    if (!target) continue;
     const exists = bead.edges.some(
-      (edge) => edge.dependsOnId === link.targetBeadId || edge.issueId === link.targetBeadId,
+      (edge) => edge.dependsOnId === target || edge.issueId === target,
     );
     if (exists) continue;
     const type =
       link.kind === 'blocks' ? 'blocks' : link.kind === 'duplicates' ? 'duplicates' : 'related';
-    addDep(repoPath, bead.id, link.targetBeadId, type);
+    addDep(repoPath, bead.id, target, type);
   }
 }
 
@@ -188,24 +239,35 @@ export async function syncRepo(opts: SyncOptions = {}) {
 
     if (!pull.unchanged) {
       beads = readBeads(repoPath);
-      const byId = new Map(beads.map((bead) => [bead.id, bead]));
+      let beadByIssue = beadIdsByIssue(beads, stored.projectKey);
+      let byId = new Map(beads.map((bead) => [bead.id, bead]));
       for (const issue of pull.issues) {
         if (!issue.beadId) continue;
         const bead = byId.get(issue.beadId);
         if (!bead) continue;
         const mapped = mappedRemoteHash(issue);
+        const parent = resolvedParentBeadId(issue, beadByIssue);
+        const parentMatches = parent === undefined || (bead.parent ?? null) === (parent ?? null);
         const alreadyApplied =
           bead.title === issue.title &&
           bead.description === issue.description &&
-          bead.priority === planPriorityToBeads(issue.priority);
-        if (alreadyApplied || isEcho(issue, { ...local, lastRemoteHashes: hashes })) {
+          bead.priority === planPriorityToBeads(issue.priority) &&
+          parentMatches &&
+          linksAlreadyApplied(bead, issue, beadByIssue);
+        if (
+          alreadyApplied ||
+          (isEcho(issue, { ...local, lastRemoteHashes: hashes }) &&
+            parentMatches &&
+            linksAlreadyApplied(bead, issue, beadByIssue))
+        ) {
           hashes[issue.beadId] = mapped;
           continue;
         }
-        applyLinkedIssue(repoPath, bead, issue);
+        applyLinkedIssue(repoPath, bead, issue, beadByIssue);
         hashes[issue.beadId] = mapped;
       }
 
+      const createdIds: string[] = [];
       if (pull.remoteCreate) {
         for (const issue of pull.unlinked) {
           const created = createBead(repoPath, {
@@ -219,9 +281,36 @@ export async function syncRepo(opts: SyncOptions = {}) {
             labels: issue.labels.filter((label) => !isSystemLabel(label)),
             externalRef: formatExternalRef(stored.projectKey, issue.issueId),
           });
-          await api.push(stored.bindingId, [toPushBead(created)]);
+          createdIds.push(created.id);
           hashes[created.id] = mappedRemoteHash(issue);
         }
+      }
+
+      if (createdIds.length > 0 || pull.issues.length > 0) {
+        beads = readBeads(repoPath);
+        beadByIssue = beadIdsByIssue(beads, stored.projectKey);
+        byId = new Map(beads.map((bead) => [bead.id, bead]));
+        for (const issue of [...pull.issues, ...pull.unlinked]) {
+          const beadId = issue.beadId ?? beadByIssue.get(issue.issueId);
+          if (!beadId) continue;
+          const bead = byId.get(beadId);
+          if (!bead) continue;
+          const parent = resolvedParentBeadId(issue, beadByIssue);
+          const parentMatches = parent === undefined || (bead.parent ?? null) === (parent ?? null);
+          if (parentMatches && linksAlreadyApplied(bead, issue, beadByIssue)) continue;
+          applyLinkedIssue(repoPath, bead, issue, beadByIssue);
+          hashes[beadId] = mappedRemoteHash(issue);
+        }
+      }
+
+      beads = readBeads(repoPath);
+      const linked = beads.filter((bead) => {
+        const parsed = parseExternalRef(bead.externalRef);
+        return parsed?.key === stored.projectKey;
+      });
+      if (linked.length > 0) {
+        const linkedResults = await api.push(stored.bindingId, linked.map(toPushBead));
+        await writeExternalRefs(repoPath, stored.projectKey, linked, linkedResults);
       }
 
       beads = readBeads(repoPath);
