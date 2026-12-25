@@ -133,9 +133,9 @@ const secrets = ['BETTER_AUTH_SECRET', 'APP_ENCRYPTION_KEY'];
 
 /** Every value the setup chooses, with the default to prefill when the file carries none. */
 const generated: Record<string, string> = {
-  POSTGRES_USER: 'itsaplan',
-  POSTGRES_PASSWORD: 'itsaplan',
-  POSTGRES_DB: 'itsaplan',
+  POSTGRES_USER: 'flightdeck',
+  POSTGRES_PASSWORD: 'flightdeck',
+  POSTGRES_DB: 'flightdeck',
   ...Object.fromEntries(secrets.map((key) => [key, ''])),
 };
 
@@ -238,7 +238,7 @@ const walk = async (env: EnvFile, fields: Record<string, string>) => {
   }
 };
 
-p.intro("It's a Plan setup");
+p.intro("Flightdeck setup");
 
 const mode = answer(
   await p.select({
@@ -294,7 +294,7 @@ if (mode === 'env') {
 
 if (mode === 'try') {
   const compose = ['docker', 'compose'];
-  const TRY_VOLUME = 'itsaplan_postgres-data';
+  const TRY_VOLUME = 'flightdeck_postgres-data';
   await stopOther(['docker', 'compose', '-f', 'docker-compose.dev.yml'], 'Develop');
 
   // Before writeSecrets, which generates new secrets only while the volume is absent.
@@ -393,7 +393,7 @@ if (mode === 'dev') {
   env.set('POSTGRES_PORT', String(dbPort));
   env.set('API_PORT', String(apiPort));
   env.set('API_URL', `http://localhost:${apiPort}`);
-  await writeSecrets(env, 'itsaplan-dev_postgres-dev-data');
+  await writeSecrets(env, 'flightdeck-dev_postgres-dev-data');
 
   const user = env.get('POSTGRES_USER');
   const database = env.get('POSTGRES_DB');
