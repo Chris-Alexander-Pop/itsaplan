@@ -10,7 +10,36 @@ import type { OutputFormat } from './config';
 // operator's, passed through `args` and the `--` tail.
 
 export type PresetName =
-  'claude' | 'codex' | 'opencode' | 'antigravity' | 'copilot' | 'pi' | 'omp' | 'mastracode';
+  | 'claude'
+  | 'codex'
+  | 'opencode'
+  | 'antigravity'
+  | 'copilot'
+  | 'pi'
+  | 'omp'
+  | 'mastracode'
+  | 'grok'
+  | 'gemini'
+  | 'aider'
+  | 'goose'
+  | 'amp';
+
+export interface InteractiveLaunchOptions {
+  sessionId: string | null;
+  systemPrompt: string;
+  systemFile?: string;
+  prompt: string;
+  promptFile?: string;
+  extraArgs: string[];
+  model?: string | null;
+  cwd: string;
+}
+
+export interface InteractiveLaunchSpec {
+  bin: string;
+  args: string[];
+  promptVia: 'stdin' | 'arg' | 'none';
+}
 
 export interface Preset {
   bin: string;
@@ -26,6 +55,26 @@ export interface Preset {
   // the prompt follows, or `--` so a prompt beginning with a hyphen is read as the task
   // and not as an option.
   tail: string[];
+  // Optional interactive TUI launch metadata for local dispatchers that open the harness
+  // in a terminal rather than running it headless.
+  interactive?: {
+    supported: boolean;
+    argv: (opts: InteractiveLaunchOptions) => InteractiveLaunchSpec;
+  };
+}
+
+// Prepends the system prompt to the task when starting a fresh session on a CLI that has
+// no dedicated system-prompt flag.
+function interactivePrompt(opts: InteractiveLaunchOptions, hasSystemFlag: boolean): string {
+  if (!opts.prompt) return '';
+  if (hasSystemFlag || !opts.systemPrompt || opts.sessionId != null) return opts.prompt;
+  return `${opts.systemPrompt}\n\n${opts.prompt}`;
+}
+
+// Keeps a very long prompt out of argv when a file holding it is available.
+function shortOrFilePrompt(prompt: string, promptFile?: string, limit = 100_000): string {
+  if (promptFile && prompt.length > limit) return `Read the task in ${promptFile} and do it.`;
+  return prompt;
 }
 
 export const PRESETS: Record<PresetName, Preset> = {
@@ -49,6 +98,20 @@ export const PRESETS: Record<PresetName, Preset> = {
       'auto',
     ],
     tail: [],
+    interactive: {
+      supported: true,
+      argv: (opts) => ({
+        bin: 'claude',
+        args: [
+          ...(opts.sessionId ? ['--resume', opts.sessionId] : []),
+          ...(opts.systemPrompt ? ['--append-system-prompt', opts.systemPrompt] : []),
+          ...opts.extraArgs,
+          ...(opts.model ? ['--model', opts.model] : []),
+          ...(opts.prompt ? ['--', opts.prompt] : []),
+        ],
+        promptVia: opts.prompt ? 'arg' : 'none',
+      }),
+    },
   },
 
   // Resuming is a subcommand, and it accepts a narrower set of options than plain `exec` —
@@ -66,6 +129,24 @@ export const PRESETS: Record<PresetName, Preset> = {
       'sandbox_mode="workspace-write"',
     ],
     tail: ['-'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, false);
+        return {
+          bin: 'codex',
+          args: [
+            ...(opts.sessionId ? ['resume', opts.sessionId] : []),
+            '-C',
+            opts.cwd,
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(prompt ? ['--', prompt] : []),
+          ],
+          promptVia: prompt ? 'arg' : 'none',
+        };
+      },
+    },
   },
 
   opencode: {
@@ -79,6 +160,23 @@ export const PRESETS: Record<PresetName, Preset> = {
       ...(sessionId ? ['--session', sessionId] : []),
     ],
     tail: ['--'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, false);
+        return {
+          bin: 'opencode',
+          args: [
+            opts.cwd,
+            ...(opts.sessionId ? ['--session', opts.sessionId] : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(prompt ? [`--prompt=${prompt}`] : []),
+          ],
+          promptVia: prompt ? 'arg' : 'none',
+        };
+      },
+    },
   },
 
   // --conversation resumes the conversation the stream names. --print-timeout is raised
@@ -97,6 +195,22 @@ export const PRESETS: Record<PresetName, Preset> = {
       '24h',
     ],
     tail: ['-p'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, false);
+        return {
+          bin: 'agy',
+          args: [
+            ...(opts.sessionId ? ['--conversation', opts.sessionId] : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(prompt ? [`--prompt-interactive=${prompt}`] : []),
+          ],
+          promptVia: prompt ? 'arg' : 'none',
+        };
+      },
+    },
   },
 
   // --allow-all-tools is required for a run nobody is watching, and --no-ask-user turns
@@ -115,6 +229,22 @@ export const PRESETS: Record<PresetName, Preset> = {
       ...(sessionId ? ['--session-id', sessionId] : []),
     ],
     tail: ['-p'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, false);
+        return {
+          bin: 'copilot',
+          args: [
+            ...(opts.sessionId ? ['--resume', opts.sessionId] : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(prompt ? (prompt.startsWith('-') ? [`-i=${prompt}`] : ['-i', prompt]) : []),
+          ],
+          promptVia: prompt ? 'arg' : 'none',
+        };
+      },
+    },
   },
 
   // --mode json writes one event per line. The opening `session` line names the id that
@@ -132,6 +262,32 @@ export const PRESETS: Record<PresetName, Preset> = {
       ...(sessionId ? ['--session-id', sessionId] : []),
     ],
     tail: [],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        // pi treats any hyphen-prefixed positional arg as a flag even after `--`, so fall
+        // back to stdin (or @promptFile) when the prompt starts with a hyphen.
+        const hyphenPrompt = opts.prompt.startsWith('-');
+        const promptArg = opts.prompt
+          ? hyphenPrompt
+            ? opts.promptFile
+              ? `@${opts.promptFile}`
+              : null
+            : opts.prompt
+          : null;
+        return {
+          bin: 'pi',
+          args: [
+            ...(opts.sessionId ? ['--session-id', opts.sessionId] : []),
+            ...(opts.systemPrompt ? ['--append-system-prompt', opts.systemPrompt] : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(promptArg ? [promptArg] : []),
+          ],
+          promptVia: !opts.prompt ? 'none' : promptArg ? 'arg' : 'stdin',
+        };
+      },
+    },
   },
 
   // Same JSON stream as pi. --auto-approve is required: without it a tool waits for a
@@ -149,6 +305,20 @@ export const PRESETS: Record<PresetName, Preset> = {
       ...(sessionId ? ['--resume', sessionId] : []),
     ],
     tail: ['--'],
+    interactive: {
+      supported: true,
+      argv: (opts) => ({
+        bin: 'omp',
+        args: [
+          ...(opts.sessionId ? ['--resume', opts.sessionId] : []),
+          ...(opts.systemPrompt ? ['--append-system-prompt', opts.systemPrompt] : []),
+          ...opts.extraArgs,
+          ...(opts.model ? ['--model', opts.model] : []),
+          ...(opts.prompt ? ['--', opts.prompt] : []),
+        ],
+        promptVia: opts.prompt ? 'arg' : 'none',
+      }),
+    },
   },
 
   // --prompt is what runs Mastra Code headless, and `-` makes it read the task from stdin.
@@ -167,13 +337,274 @@ export const PRESETS: Record<PresetName, Preset> = {
       ...(sessionId ? ['--thread', sessionId] : []),
     ],
     tail: ['--prompt', '-'],
+    interactive: {
+      supported: true,
+      argv: (opts) => ({
+        bin: 'mastracode',
+        args: [
+          ...(opts.sessionId ? ['--thread', opts.sessionId] : []),
+          ...opts.extraArgs,
+          ...(opts.model ? ['--model', opts.model] : []),
+        ],
+        promptVia: opts.prompt ? 'stdin' : 'none',
+      }),
+    },
   },
+
+  // Grok Build CLI (`agent`). `-p` runs headless, `--output-format plain` emits readable
+  // text, `--permission-mode auto` avoids blocking on approvals, and `--rules` appends the
+  // run's context. `--` keeps a hyphen-prefixed prompt from being parsed as an option.
+  grok: {
+    bin: 'agent',
+    outputFormat: 'grok-plain',
+    promptVia: 'arg',
+    systemPromptFlag: '--rules',
+    head: (sessionId) => [
+      '-p',
+      '--output-format',
+      'plain',
+      '--permission-mode',
+      'auto',
+      ...(sessionId ? ['--resume', sessionId] : []),
+    ],
+    tail: ['--'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const initial = shortOrFilePrompt(opts.prompt, opts.promptFile);
+        return {
+          bin: 'agent',
+          args: [
+            '--cwd',
+            opts.cwd,
+            ...(opts.systemFile
+              ? ['--system-prompt-file', opts.systemFile]
+              : opts.systemPrompt
+                ? ['--rules', opts.systemPrompt]
+                : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(opts.sessionId ? ['--resume', opts.sessionId] : []),
+            ...(initial ? ['--', initial] : []),
+          ],
+          promptVia: initial ? 'arg' : 'none',
+        };
+      },
+    },
+  },
+
+  // Gemini CLI (`gemini`). `--output-format stream-json` streams init/message/tool/result
+  // NDJSON events, `--yolo` approves tool actions unattended, and `--resume` resumes a
+  // session by id.
+  gemini: {
+    bin: 'gemini',
+    outputFormat: 'gemini-stream-json',
+    promptVia: 'arg',
+    head: (sessionId) => [
+      '--output-format',
+      'stream-json',
+      '--yolo',
+      ...(sessionId ? ['--resume', sessionId] : []),
+    ],
+    tail: ['-p'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, false);
+        return {
+          bin: 'gemini',
+          args: [
+            ...(opts.sessionId ? ['--resume', opts.sessionId] : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(prompt ? [`--prompt-interactive=${prompt}`] : []),
+          ],
+          promptVia: prompt ? 'arg' : 'none',
+        };
+      },
+    },
+  },
+
+  // Aider (`aider`). Runs headless with `--yes-always --no-auto-commits` and passes the
+  // task through `--message`.
+  aider: {
+    bin: 'aider',
+    outputFormat: 'aider-plain',
+    promptVia: 'arg',
+    head: () => ['--yes-always', '--no-auto-commits'],
+    tail: ['--message'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, Boolean(opts.systemFile));
+        const messageArg =
+          opts.promptFile && prompt.length > 100_000
+            ? ['--message-file', opts.promptFile]
+            : prompt
+              ? [`--message=${prompt}`]
+              : [];
+        return {
+          bin: 'aider',
+          args: [
+            '--no-auto-commits',
+            ...(opts.sessionId ? ['--restore-chat-history'] : []),
+            ...(opts.systemFile ? ['--read', opts.systemFile] : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...messageArg,
+          ],
+          promptVia: messageArg.length > 0 ? 'arg' : 'none',
+        };
+      },
+    },
+  },
+
+  // Goose (`goose`). Uses `run --no-session` for fresh headless runs or `run --name <id>`
+  // for named/resumed runs, with the prompt passed via `--text`.
+  goose: {
+    bin: 'goose',
+    outputFormat: 'goose-plain',
+    promptVia: 'arg',
+    head: (sessionId) => ['run', ...(sessionId ? ['--name', sessionId] : ['--no-session'])],
+    tail: ['--text'],
+    interactive: {
+      supported: true,
+      argv: (opts) => ({
+        bin: 'goose',
+        args: [
+          'session',
+          ...(opts.sessionId ? ['--name', opts.sessionId, '--resume'] : []),
+          ...opts.extraArgs,
+          ...(opts.model ? ['--model', opts.model] : []),
+        ],
+        promptVia: opts.prompt ? 'stdin' : 'none',
+      }),
+    },
+  },
+
+  // Sourcegraph Amp (`amp`). `-x --stream-json` runs headless with Claude-compatible NDJSON
+  // events, and `threads continue <id>` resumes an existing thread.
+  amp: {
+    bin: 'amp',
+    outputFormat: 'amp-stream-json',
+    promptVia: 'arg',
+    head: (sessionId) => [
+      ...(sessionId ? ['threads', 'continue', sessionId] : []),
+      '-x',
+      '--stream-json',
+    ],
+    tail: ['--'],
+    interactive: {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, false);
+        return {
+          bin: 'amp',
+          args: [
+            ...(opts.sessionId ? ['threads', 'continue', opts.sessionId] : []),
+            ...opts.extraArgs,
+            ...(opts.model ? ['--model', opts.model] : []),
+            ...(prompt ? ['--', prompt] : []),
+          ],
+          promptVia: prompt ? 'arg' : 'none',
+        };
+      },
+    },
+  },
+};
+
+export const HARNESS_ALIASES: Readonly<Record<string, PresetName>> = {
+  agy: 'antigravity',
+  agent: 'grok',
+  'grok-build': 'grok',
+  'claude-code': 'claude',
+  'gemini-cli': 'gemini',
+  'codex-cli': 'codex',
+  'github-copilot': 'copilot',
+  'oh-my-pi': 'omp',
+  'mastra-code': 'mastracode',
 };
 
 export const PRESET_NAMES = Object.keys(PRESETS) as PresetName[];
 
 export function isPresetName(value: string): value is PresetName {
   return value in PRESETS;
+}
+
+export function resolveHarnessName(cli: string): PresetName | null {
+  const normalized = cli.trim().toLowerCase();
+  if (!normalized) return null;
+  if (isPresetName(normalized)) return normalized;
+  return HARNESS_ALIASES[normalized] ?? null;
+}
+
+export interface CustomPresetOptions {
+  bin: string;
+  outputFormat?: OutputFormat;
+  promptVia?: 'stdin' | 'arg';
+  systemPromptFlag?: string;
+  head?: string[] | ((sessionId: string | null) => string[]);
+  resumeArgs?: (sessionId: string) => string[];
+  tail?: string[];
+  interactive?: {
+    supported: boolean;
+    argv: (opts: InteractiveLaunchOptions) => InteractiveLaunchSpec;
+  };
+}
+
+// Builds a Preset from a custom CLI template without registering it in PRESETS.
+export function createCustomPreset(options: CustomPresetOptions): Preset {
+  const baseHead = options.head;
+  const resumeArgs = options.resumeArgs;
+  return {
+    bin: options.bin,
+    outputFormat: options.outputFormat ?? 'plain',
+    promptVia: options.promptVia ?? 'stdin',
+    ...(options.systemPromptFlag ? { systemPromptFlag: options.systemPromptFlag } : {}),
+    head: (sessionId) => {
+      const prefix =
+        typeof baseHead === 'function' ? baseHead(sessionId) : [...(baseHead ?? [])];
+      if (sessionId && resumeArgs && typeof baseHead !== 'function') {
+        return [...prefix, ...resumeArgs(sessionId)];
+      }
+      return prefix;
+    },
+    tail: [...(options.tail ?? [])],
+    interactive: options.interactive ?? {
+      supported: true,
+      argv: (opts) => {
+        const prompt = interactivePrompt(opts, Boolean(options.systemPromptFlag));
+        const resume = opts.sessionId && resumeArgs ? resumeArgs(opts.sessionId) : [];
+        const sys =
+          options.systemPromptFlag && opts.systemPrompt
+            ? [options.systemPromptFlag, opts.systemPrompt]
+            : [];
+        const model = opts.model ? ['--model', opts.model] : [];
+        const promptVia = options.promptVia ?? 'stdin';
+        return {
+          bin: options.bin,
+          args: [
+            ...(typeof baseHead === 'function' ? baseHead(opts.sessionId) : (baseHead ?? [])),
+            ...resume,
+            ...sys,
+            ...opts.extraArgs,
+            ...model,
+            ...(options.tail ?? []),
+            ...(promptVia === 'arg' && prompt ? [prompt] : []),
+          ],
+          promptVia: prompt ? promptVia : 'none',
+        };
+      },
+    },
+  };
+}
+
+export function interactiveArgv(
+  preset: Preset,
+  opts: InteractiveLaunchOptions,
+): InteractiveLaunchSpec | null {
+  if (!preset.interactive?.supported) return null;
+  return preset.interactive.argv(opts);
 }
 
 // Without a flag for it, the run's context goes in front of the task, unless the session is
