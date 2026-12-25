@@ -127,7 +127,7 @@ beforeEach(async () => {
     replacedGlobals.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]),
   );
   dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://plan.example.test' });
-  dom.window.__ITSAPLAN_ENV__ = {
+  dom.window.__FLIGHTDECK_ENV__ = {
     apiUrl: 'https://api.example.test',
     privacyUrl: '',
     termsUrl: '',
@@ -214,7 +214,7 @@ describe('useDocumentDraft', () => {
     });
     act(() => controller!.setContent('Newer draft B', { type: 'doc', content: [] }));
 
-    const storageKey = 'itsaplan:document-draft:user-1:SEKTA:42';
+    const storageKey = 'flightdeck:document-draft:user-1:SEKTA:42';
     assert.equal(JSON.parse(window.localStorage.getItem(storageKey)!).baseVersion, 1);
 
     // Navigation may unmount the editor while its request is still in flight.
@@ -291,7 +291,7 @@ describe('useDocumentDraft', () => {
       savePromise = controller!.save();
     });
 
-    const storageKey = 'itsaplan:document-draft:user-1:SEKTA:42';
+    const storageKey = 'flightdeck:document-draft:user-1:SEKTA:42';
     window.localStorage.setItem(
       storageKey,
       JSON.stringify({
@@ -346,7 +346,7 @@ describe('useDocumentDraft', () => {
     });
     act(() => tabB.current!.setContent('Newer draft from tab B', { type: 'doc', content: [] }));
 
-    const storageKey = 'itsaplan:document-draft:user-1:SEKTA:42';
+    const storageKey = 'flightdeck:document-draft:user-1:SEKTA:42';
     const tabBDraft = JSON.parse(window.localStorage.getItem(storageKey)!);
     assert.equal(tabBDraft.content, 'Newer draft from tab B');
     assert.equal(typeof tabBDraft.writerId, 'string');
@@ -418,7 +418,7 @@ describe('collaborative document titles and legacy drafts', () => {
 
       assert.equal(controller!.version, source === 'session' ? 3 : 1);
       assert.deepEqual(queryClient.getQueryData(key), newer);
-      const draft = window.localStorage.getItem('itsaplan:document-draft:user-1:SEKTA:42');
+      const draft = window.localStorage.getItem('flightdeck:document-draft:user-1:SEKTA:42');
       if (title === 'Other title') {
         assert.equal(controller!.saveState, 'conflict');
         assert.equal(JSON.parse(draft!).baseVersion, 1);
@@ -451,13 +451,13 @@ describe('collaborative document titles and legacy drafts', () => {
     // Subsequent body updates have the same title as the reloaded server copy.
     render({ ...saved, version: 4 }, true, true);
     act(() => controller!.adoptServerDocument({ ...saved, version: 5 }));
-    const key = 'itsaplan:document-draft:user-1:SEKTA:42';
+    const key = 'flightdeck:document-draft:user-1:SEKTA:42';
     assert.equal(JSON.parse(window.localStorage.getItem(key)!).baseVersion, 1);
   });
 
   it('preserves a body draft made before collaborative editing was enabled', () => {
     window.localStorage.setItem(
-      'itsaplan:document-draft:user-1:SEKTA:42',
+      'flightdeck:document-draft:user-1:SEKTA:42',
       JSON.stringify({ title: 'Runbook', content: 'Unsaved old editor text', baseVersion: 1 }),
     );
     render(projectDocument(1, 'Initial'), true, true);
@@ -468,6 +468,6 @@ describe('collaborative document titles and legacy drafts', () => {
     act(() => controller!.replaceWith(projectDocument(2, 'Current')));
     assert.equal(controller!.legacyDraft, false);
     assert.equal(controller!.content, 'Current');
-    assert.equal(window.localStorage.getItem('itsaplan:document-draft:user-1:SEKTA:42'), null);
+    assert.equal(window.localStorage.getItem('flightdeck:document-draft:user-1:SEKTA:42'), null);
   });
 });

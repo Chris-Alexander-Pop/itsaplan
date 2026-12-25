@@ -78,7 +78,7 @@ beforeEach(async () => {
     configurable: true,
     value: true,
   });
-  dom.window.__ITSAPLAN_ENV__ = { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' };
+  dom.window.__FLIGHTDECK_ENV__ = { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' };
   saved = [];
   originalFetch = globalThis.fetch;
   globalThis.fetch = (async (input, init) => {

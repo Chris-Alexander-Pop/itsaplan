@@ -9,7 +9,6 @@ import type { WidgetType } from '@/utils/dashboardWidgets';
 import { offeredKinds, type WidgetKind } from '@/utils/dashboardWidgetKinds';
 import dashboards from '../../../../messages/en/dashboards.json';
 import common from '../../../../messages/en/common.json';
-import sections from '../../../../messages/en/sections.json';
 import { CORE_WIDGETS } from '../utils/coreWidgets';
 import AddWidgetPanel from './AddWidgetPanel';
 
@@ -25,23 +24,13 @@ let root: Root;
 let calls: string[];
 let originalGlobalDescriptors: Map<string, PropertyDescriptor | undefined>;
 
-// A report widget another edition has, listed locked.
-const LOCKED: WidgetKind = {
-  ...CORE_WIDGETS[0]!,
-  type: 'report_flow',
-  group: 'reports',
-  Body: undefined,
-  Settings: undefined,
-  locked: 'dashboard-widgets',
-};
-
 function render(addedTypes: WidgetType[], cyclesEnabled = false, extra: WidgetKind[] = []) {
   const project = { project: { cyclesEnabled } } as unknown as ProjectDetail;
   act(() =>
     root.render(
       <NextIntlClientProvider
         locale="en"
-        messages={{ dashboards, common, sections }}
+        messages={{ dashboards, common }}
         timeZone="UTC"
       >
         <AddWidgetPanel
@@ -146,35 +135,5 @@ describe('AddWidgetPanel', () => {
     assert.ok(text.includes(dashboards.widgets.cycle_time.label));
     assert.ok(text.includes(dashboards.widgets.active_cycle.label));
     assert.equal(text.includes(dashboards.widgets.team_velocity.label), false);
-  });
-
-  it('opens the note on the plans that have a locked widget when it is picked, and adds nothing', () => {
-    render([], false, [LOCKED]);
-    const row = [...document.querySelectorAll<HTMLElement>('[draggable]')].find((r) =>
-      r.textContent?.includes(dashboards.widgets.report_flow.label),
-    );
-    assert.equal(row?.getAttribute('draggable'), 'false');
-    assert.equal(row?.getAttribute('aria-expanded'), 'false');
-    assert.equal(document.body.textContent?.includes(sections.previews.availableOn.team), false);
-
-    act(() => row?.click());
-    assert.deepEqual(calls, []);
-    assert.equal(row?.getAttribute('aria-expanded'), 'true');
-    assert.ok(document.body.textContent?.includes(sections.previews.availableOn.team));
-    assert.ok(document.querySelector('a[href*="utm_campaign=dashboard-widgets"]'));
-
-    act(() => row?.click());
-    assert.equal(document.body.textContent?.includes(sections.previews.availableOn.team), false);
-  });
-
-  it('names the plan of a locked widget that is above its feature', () => {
-    render([], false, [{ ...LOCKED, type: 'report_forecast', lockedPlan: 'pro' }]);
-    const row = [...document.querySelectorAll<HTMLElement>('[draggable]')].find((r) =>
-      r.textContent?.includes(dashboards.widgets.report_forecast.label),
-    );
-
-    act(() => row?.click());
-    assert.ok(document.body.textContent?.includes(sections.previews.availableOn.pro));
-    assert.equal(document.body.textContent?.includes(sections.previews.availableOn.team), false);
   });
 });

@@ -96,7 +96,7 @@ beforeEach(async () => {
     },
     IS_REACT_ACT_ENVIRONMENT: { configurable: true, value: true },
   });
-  Object.defineProperty(window, '__ITSAPLAN_ENV__', {
+  Object.defineProperty(window, '__FLIGHTDECK_ENV__', {
     value: { apiUrl: 'https://api.test', privacyUrl: '', termsUrl: '' },
   });
   client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -433,7 +433,7 @@ describe('CommentComposer drafts', () => {
 
   it('ignores a draft older than 30 days', async () => {
     localStorage.setItem(
-      'itsaplan:comment-draft:u-ana:1:new',
+      'flightdeck:comment-draft:u-ana:1:new',
       JSON.stringify({ body: 'old text', savedAt: Date.now() - 31 * 24 * 60 * 60 * 1000 }),
     );
     await show({});
