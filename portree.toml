@@ -1,0 +1,32 @@
+[project]
+name = "flightdeck"
+block_size = 20
+
+[services.web]
+protocol = "http"
+subdomain = ""
+port_env = "WEB_PORT"
+
+[services.api]
+protocol = "http"
+subdomain = "api"
+port_env = "API_PORT"
+
+[services.postgres]
+protocol = "tcp"
+port_env = "POSTGRES_PORT"
+container_port = 5432
+
+[services.rustfs]
+protocol = "tcp"
+port_env = "RUSTFS_PORT"
+container_port = 9000
+
+[services.rustfs-console]
+protocol = "http"
+subdomain = "rustfs"
+port_env = "RUSTFS_CONSOLE_PORT"
+container_port = 9001
+
+[env]
+API_URL = "http://127.0.0.1:${api.port}"
