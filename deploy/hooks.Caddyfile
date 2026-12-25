@@ -1,0 +1,42 @@
+# Local webhook door. Published on 127.0.0.1 only.
+# POST /webhooks/git/* is forwarded to the API. Every other request is 404.
+{
+	auto_https off
+	admin off
+}
+
+:8080 {
+	request_body {
+		max_size 25MB
+	}
+	# Funnel mounts this listener at /webhooks/git and strips that prefix.
+	# A direct caller can still send the full path.
+	@full {
+		method POST
+		path /webhooks/git/*
+	}
+	@stripped {
+		method POST
+		path_regexp hook ^/[0-9a-fA-F]+$
+	}
+	handle @full {
+		reverse_proxy api:3000 {
+			header_up -X-Forwarded-For
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 20s
+			}
+		}
+	}
+	handle @stripped {
+		rewrite * /webhooks/git{http.request.uri.path}
+		reverse_proxy api:3000 {
+			header_up -X-Forwarded-For
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 20s
+			}
+		}
+	}
+	respond "not found" 404
+}
