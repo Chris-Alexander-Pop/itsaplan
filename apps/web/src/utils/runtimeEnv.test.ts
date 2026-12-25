@@ -5,11 +5,11 @@ import { browserApiUrl } from './runtimeEnv';
 describe('browserApiUrl', () => {
   it('calls the API on the host that served the page', () => {
     assert.equal(
-      browserApiUrl('https://plan.example:8443/api', 'https://itsaplan.example'),
-      'https://itsaplan.example/api',
+      browserApiUrl('https://plan.example:8443/api', 'https://flightdeck.example'),
+      'https://flightdeck.example/api',
     );
     assert.equal(
-      browserApiUrl('https://itsaplan.example/api', 'https://plan.example:8443'),
+      browserApiUrl('https://flightdeck.example/api', 'https://plan.example:8443'),
       'https://plan.example:8443/api',
     );
   });
@@ -23,8 +23,8 @@ describe('browserApiUrl', () => {
 
   it('keeps the configured URL when the page is already on that host', () => {
     assert.equal(
-      browserApiUrl('https://itsaplan.example/api', 'https://itsaplan.example'),
-      'https://itsaplan.example/api',
+      browserApiUrl('https://flightdeck.example/api', 'https://flightdeck.example'),
+      'https://flightdeck.example/api',
     );
   });
 });
