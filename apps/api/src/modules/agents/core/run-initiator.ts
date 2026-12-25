@@ -28,8 +28,8 @@ export function actFor<T>(work: AgentWork | null, call: () => Promise<T>): Promi
 }
 
 // The header an external agent's MCP client sends with the run it works on, the
-// ITSAPLAN_RUN_ID the runner sets for the command it starts.
-const RUN_HEADER = 'x-itsaplan-run-id';
+// FLIGHTDECK_RUN_ID the runner sets for the command it starts.
+const RUN_HEADER = 'x-flightdeck-run-id';
 
 // The work of the run an external agent names, when that run is the agent's and runs now.
 // Any other run names no work, so an agent cannot act for the person of a run not its own.
