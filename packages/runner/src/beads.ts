@@ -78,7 +78,7 @@ export function projectKeyFromIssue(identifier: string | null | undefined): stri
 }
 
 export function externalRefOf(projectKey: string, issueId: number): string {
-  return `itsaplan:${projectKey}:${issueId}`;
+  return `flightdeck:${projectKey}:${issueId}`;
 }
 
 function parseBeads(text: string): BeadRow[] {
@@ -155,5 +155,5 @@ export function pushIssueBeads(cwd: string): void {
 }
 
 export function beadsActorOf(name: string): string {
-  return name.trim() || process.env.BEADS_ACTOR || process.env.USER || 'itsaplan-runner';
+  return name.trim() || process.env.BEADS_ACTOR || process.env.USER || 'flightdeck-runner';
 }

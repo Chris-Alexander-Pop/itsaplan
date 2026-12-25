@@ -1,9 +1,9 @@
 {
-  "name": "@itsaplan/runner",
+  "name": "@flightdeck/runner",
   "version": "0.12.0",
-  "description": "Runs an Itsaplan external agent's queued tasks and answers its chat on your own machine",
+  "description": "Runs an Flightdeck external agent's queued tasks and answers its chat on your own machine",
   "keywords": [
-    "itsaplan",
+    "flightdeck",
     "ai-agents",
     "agentic",
     "agent",
@@ -33,7 +33,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "bin": {
-    "itsaplan-runner": "./dist/cli.js"
+    "flightdeck-runner": "./dist/cli.js"
   },
   "files": [
     "dist"

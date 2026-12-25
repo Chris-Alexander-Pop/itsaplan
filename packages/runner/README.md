@@ -1,6 +1,6 @@
-# @itsaplan/runner
+# @flightdeck/runner
 
-[It's a Plan](https://itsaplan.dev) is a self-hosted, open-source issue tracker. An AI
+[Flightdeck](https://itsaplan.dev) is a self-hosted, open-source issue tracker. An AI
 agent in it is a project member: it has a role, permissions, and its own issues.
 
 This package runs such agents on your own machine — one, or several at once.
@@ -32,24 +32,24 @@ the other CLIs, see
 ```json
 {
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "http://localhost:3000/mcp",
       "headers": {
-        "Authorization": "Bearer ${ITSAPLAN_API_KEY}",
-        "X-Itsaplan-Run-Id": "${ITSAPLAN_RUN_ID}"
+        "Authorization": "Bearer ${FLIGHTDECK_API_KEY}",
+        "X-Flightdeck-Run-Id": "${FLIGHTDECK_RUN_ID}"
       }
     }
   }
 }
 ```
 
-The runner sets `ITSAPLAN_API_KEY` and `ITSAPLAN_RUN_ID` for the command that it starts. The
+The runner sets `FLIGHTDECK_API_KEY` and `FLIGHTDECK_RUN_ID` for the command that it starts. The
 key thus stays in one file. The run id tells the instance which run a call belongs to. A run the
 agent starts, such as by delegating an issue, then works for the same person. Without it, that run
 is the project's work.
 
-**4. Write `itsaplan-runner.json`** in the same folder:
+**4. Write `flightdeck-runner.json`** in the same folder:
 
 ```json
 {
@@ -62,7 +62,7 @@ is the project's work.
 **5. Start it:**
 
 ```bash
-npx -y @itsaplan/runner
+npx -y @flightdeck/runner
 ```
 
 The project shows the agent as online in a few seconds. Delegate an issue to the agent,
@@ -93,7 +93,7 @@ that names its own. The runner appends the arguments after `--` to the ones from
 preset:
 
 ```bash
-npx -y @itsaplan/runner --agent claude -- --model opus
+npx -y @flightdeck/runner --agent claude -- --model opus
 ```
 
 Write the same arguments in the file if a service manager starts the runner:
@@ -127,7 +127,7 @@ separately, and every agent uses the `agent`, `cwd` and `args` from the file.
 }
 ```
 
-The runner gives each command its own `ITSAPLAN_API_KEY`, so one MCP config in that
+The runner gives each command its own `FLIGHTDECK_API_KEY`, so one MCP config in that
 folder works for all agents.
 
 Use `agents` instead of `apiKeys` when an agent needs its own settings. Each entry sets
@@ -159,8 +159,8 @@ If the instance refuses the key of an agent, that agent stops. The other agents 
 
 ## Beads mode
 
-`beadsMode` is off by default. Set it in `itsaplan-runner.json`, or set
-`ITSAPLAN_BEADS_MODE=1`, when the working directory is a Git repo bound with
+`beadsMode` is off by default. Set it in `flightdeck-runner.json`, or set
+`FLIGHTDECK_BEADS_MODE=1`, when the working directory is a Git repo bound with
 `beads-bridge`.
 
 On an issue run the runner then:
@@ -197,7 +197,7 @@ chat claim waits on the server until a message comes.
 HTTPS address of the runner's port (see [Reaching the port](#reaching-the-port)), and
 save. Copy the signing secret.
 
-**2.** Add `listen` and `signingSecret` to `itsaplan-runner.json`:
+**2.** Add `listen` and `signingSecret` to `flightdeck-runner.json`:
 
 ```json
 {
@@ -270,11 +270,11 @@ another machine reaches the port only after you click **Allow**.
 
 ## Settings
 
-The runner reads `./itsaplan-runner.json`. For a different file, give the path as an
-argument or in `ITSAPLAN_RUNNER_CONFIG`:
+The runner reads `./flightdeck-runner.json`. For a different file, give the path as an
+argument or in `FLIGHTDECK_RUNNER_CONFIG`:
 
 ```bash
-npx -y @itsaplan/runner /path/to/config.json
+npx -y @flightdeck/runner /path/to/config.json
 ```
 
 The environment variables have priority over the file. The command-line options have
@@ -282,27 +282,27 @@ priority over both. An `agents` entry has priority over all three, for the field
 
 | Field            | Environment variable        | Default            | What it does                                                           |
 | ---------------- | --------------------------- | ------------------ | ---------------------------------------------------------------------- |
-| `url`            | `ITSAPLAN_URL`              | required           | Your Itsaplan instance                                                 |
-| `apiKey`         | `ITSAPLAN_API_KEY`          | required           | The external agent's key. Replaced by `apiKeys` or `agents`            |
+| `url`            | `FLIGHTDECK_URL`              | required           | Your Flightdeck instance                                                 |
+| `apiKey`         | `FLIGHTDECK_API_KEY`          | required           | The external agent's key. Replaced by `apiKeys` or `agents`            |
 | `apiKeys`        |                             | —                  | Several keys, all with these settings. Not with `agents`               |
 | `agents`         |                             | —                  | Several agents, each with its own key and settings. Not with `apiKeys` |
-| `agent`          | `ITSAPLAN_AGENT`            | —                  | The coding agent to run                                                |
+| `agent`          | `FLIGHTDECK_AGENT`            | —                  | The coding agent to run                                                |
 | `args`           |                             | `[]`               | Arguments added after the preset's                                     |
-| `command`        | `ITSAPLAN_COMMAND`          | —                  | Your own command, instead of `agent`                                   |
-| `cwd`            | `ITSAPLAN_CWD`              | where you start it | Working directory for the command                                      |
+| `command`        | `FLIGHTDECK_COMMAND`          | —                  | Your own command, instead of `agent`                                   |
+| `cwd`            | `FLIGHTDECK_CWD`              | where you start it | Working directory for the command                                      |
 | `env`            |                             | `{}`               | Extra variables for the command                                        |
-| `concurrency`    | `ITSAPLAN_CONCURRENCY`      | `1`                | Tasks at once, per agent. Queued runs and chat answers count apart     |
-| `pollIntervalMs` | `ITSAPLAN_POLL_INTERVAL_MS` | `3000`             | Wait after an empty queue. Minimum 1000                                |
-| `timeoutMs`      | `ITSAPLAN_TIMEOUT_MS`       | `1800000`          | Time before the runner stops a task                                    |
-| `outputFormat`   | `ITSAPLAN_OUTPUT_FORMAT`    | the preset's       | How the runner reads the output. See [The output](#the-output)         |
-| `listen`         | `ITSAPLAN_LISTEN`           | —                  | Port that receives the tasks. The runner does not poll for the agent   |
-| `signingSecret`  | `ITSAPLAN_SIGNING_SECRET`   | —                  | The agent's signing secret. Required with `listen`                     |
+| `concurrency`    | `FLIGHTDECK_CONCURRENCY`      | `1`                | Tasks at once, per agent. Queued runs and chat answers count apart     |
+| `pollIntervalMs` | `FLIGHTDECK_POLL_INTERVAL_MS` | `3000`             | Wait after an empty queue. Minimum 1000                                |
+| `timeoutMs`      | `FLIGHTDECK_TIMEOUT_MS`       | `1800000`          | Time before the runner stops a task                                    |
+| `outputFormat`   | `FLIGHTDECK_OUTPUT_FORMAT`    | the preset's       | How the runner reads the output. See [The output](#the-output)         |
+| `listen`         | `FLIGHTDECK_LISTEN`           | —                  | Port that receives the tasks. The runner does not poll for the agent   |
+| `signingSecret`  | `FLIGHTDECK_SIGNING_SECRET`   | —                  | The agent's signing secret. Required with `listen`                     |
 
 Set `agent` or `command`. With the environment you need no file at all:
 
 ```bash
-export ITSAPLAN_API_KEY=…
-npx -y @itsaplan/runner --agent claude
+export FLIGHTDECK_API_KEY=…
+npx -y @flightdeck/runner --agent claude
 ```
 
 ## What the coding agent receives
@@ -314,8 +314,8 @@ the result as a comment on the issue. Your own `command` receives the text on **
 preset gives it to its CLI in the way that CLI accepts it: on stdin for `claude`, `codex`,
 `pi` and `mastracode`, as an argument for `antigravity`, `copilot`, `opencode` and `omp`.
 
-The agent reads all other data through the MCP server at `$ITSAPLAN_URL/mcp`. The agent
-sends `$ITSAPLAN_API_KEY` as a bearer token, and acts as its own user with its role.
+The agent reads all other data through the MCP server at `$FLIGHTDECK_URL/mcp`. The agent
+sends `$FLIGHTDECK_API_KEY` as a bearer token, and acts as its own user with its role.
 
 ### The environment
 
@@ -323,13 +323,13 @@ Every run holds these variables:
 
 | Variable                 | What it holds                                                               |
 | ------------------------ | --------------------------------------------------------------------------- |
-| `ITSAPLAN_URL`           | the instance that sent the task                                             |
-| `ITSAPLAN_API_KEY`       | the agent's key, for the API and the MCP server                             |
-| `ITSAPLAN_TRIGGER`       | `mention`, `delegation`, `field`, `schedule`, `manual`, `status`, `api`, or `chat` |
-| `ITSAPLAN_SYSTEM_PROMPT` | the context of the run, for a command that takes a system prompt            |
-| `ITSAPLAN_TIMEOUT_MS`    | the task timeout in milliseconds                                            |
+| `FLIGHTDECK_URL`           | the instance that sent the task                                             |
+| `FLIGHTDECK_API_KEY`       | the agent's key, for the API and the MCP server                             |
+| `FLIGHTDECK_TRIGGER`       | `mention`, `delegation`, `field`, `schedule`, `manual`, `status`, `api`, or `chat` |
+| `FLIGHTDECK_SYSTEM_PROMPT` | the context of the run, for a command that takes a system prompt            |
+| `FLIGHTDECK_TIMEOUT_MS`    | the task timeout in milliseconds                                            |
 
-A command can read `ITSAPLAN_TIMEOUT_MS` to set its own timeout. The value is the
+A command can read `FLIGHTDECK_TIMEOUT_MS` to set its own timeout. The value is the
 `timeoutMs` of that agent, and it replaces a value from the environment or from `env`.
 The time starts when the command starts.
 
@@ -337,17 +337,17 @@ A queued run adds three more:
 
 | Variable            | What it holds                                                   |
 | ------------------- | --------------------------------------------------------------- |
-| `ITSAPLAN_RUN_ID`   | the run's id, which the MCP config sends as `X-Itsaplan-Run-Id` |
-| `ITSAPLAN_ISSUE`    | the issue key, for example `MKT-42`. Empty if there is no issue |
-| `ITSAPLAN_ISSUE_ID` | the numeric id of the issue. Empty if there is no issue         |
+| `FLIGHTDECK_RUN_ID`   | the run's id, which the MCP config sends as `X-Flightdeck-Run-Id` |
+| `FLIGHTDECK_ISSUE`    | the issue key, for example `MKT-42`. Empty if there is no issue |
+| `FLIGHTDECK_ISSUE_ID` | the numeric id of the issue. Empty if there is no issue         |
 
-A chat message adds three others in their place, and `ITSAPLAN_TRIGGER` is `chat`:
+A chat message adds three others in their place, and `FLIGHTDECK_TRIGGER` is `chat`:
 
 | Variable              | What it holds                                                     |
 | --------------------- | ----------------------------------------------------------------- |
-| `ITSAPLAN_THREAD_ID`  | the conversation's id                                             |
-| `ITSAPLAN_MESSAGE_ID` | the id of the message to answer                                   |
-| `ITSAPLAN_SESSION_ID` | the coding agent's session to resume. Empty for the first message |
+| `FLIGHTDECK_THREAD_ID`  | the conversation's id                                             |
+| `FLIGHTDECK_MESSAGE_ID` | the id of the message to answer                                   |
+| `FLIGHTDECK_SESSION_ID` | the coding agent's session to resume. Empty for the first message |
 
 The task text of a chat message includes the conversation, unless a session holds it. See
 [Sessions](#sessions).
@@ -431,7 +431,7 @@ Without a session the server sends the last 20 messages of the conversation as p
 ## Requirements
 
 - **Node 20 or later.**
-- **An It's a Plan instance 1.7.0 or later.**
+- **An Flightdeck instance 1.7.0 or later.**
 - **An external agent in your project.** The runner authenticates with its API key.
 - **The coding agent, installed and signed in on the same machine.** The runner starts the
   CLI as you, but it cannot sign in for you.
