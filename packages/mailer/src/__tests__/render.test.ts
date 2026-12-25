@@ -18,7 +18,7 @@ import {
 } from '../index';
 
 const site = {
-  name: "It's a Plan",
+  name: "Flightdeck",
   url: 'https://plan.test',
   logoUrl: 'https://plan.test/logo.png',
 };
@@ -242,7 +242,7 @@ describe('renderEmail', () => {
   });
 
   it("fills the instance's name in any email, unless the template has a variable of that name", () => {
-    expect(render({ subject: 'Hello from {site_name}' }).subject).toBe("Hello from It's a Plan");
+    expect(render({ subject: 'Hello from {site_name}' }).subject).toBe("Hello from Flightdeck");
     const own = render({ subject: '{site_name}' }, { vars: { site_name: 'Own' } });
     expect(own.subject).toBe('Own');
     expect(unknownEmailVariables({ subject: '{site_name}', body: 'x', button: '' }, [])).toEqual(

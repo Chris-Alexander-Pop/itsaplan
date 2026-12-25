@@ -46,7 +46,7 @@ describe('keenable', () => {
     const { url, init } = lastCall();
     expect(url).toBe('https://api.keenable.ai/v1/search/public');
     expect(init.method).toBe('POST');
-    expect(init.headers).toMatchObject({ 'X-Keenable-Title': 'itsaplan' });
+    expect(init.headers).toMatchObject({ 'X-Keenable-Title': 'flightdeck' });
     expect(JSON.parse(String(init.body))).toEqual({
       query: 'api rate limits',
       max_results: 3,
@@ -59,8 +59,8 @@ describe('keenable', () => {
 
   it('asks for five results and no site by default', async () => {
     respond(200, { results: [] });
-    const result = await keenableSearch.execute({}, { query: 'itsaplan' });
-    expect(JSON.parse(String(lastCall().init.body))).toEqual({ query: 'itsaplan', max_results: 5 });
+    const result = await keenableSearch.execute({}, { query: 'flightdeck' });
+    expect(JSON.parse(String(lastCall().init.body))).toEqual({ query: 'flightdeck', max_results: 5 });
     expect(result).toEqual({ results: [] });
   });
 
@@ -79,7 +79,7 @@ describe('keenable', () => {
     );
     expect(init.method).toBe('GET');
     expect(init.body).toBeUndefined();
-    expect(init.headers).toMatchObject({ 'X-Keenable-Title': 'itsaplan' });
+    expect(init.headers).toMatchObject({ 'X-Keenable-Title': 'flightdeck' });
     expect(result).toEqual({
       title: 'Example',
       url: 'https://example.com/a?b=1',
@@ -89,7 +89,7 @@ describe('keenable', () => {
 
   it('sends a key to the keyed endpoints instead of the public ones', async () => {
     respond(200, { results: [] });
-    await keenableSearch.execute({ apiKey: 'keen_test' }, { query: 'itsaplan' });
+    await keenableSearch.execute({ apiKey: 'keen_test' }, { query: 'flightdeck' });
     let call = lastCall();
     expect(call.url).toBe('https://api.keenable.ai/v1/search');
     expect(call.init.headers).toMatchObject({ 'X-API-Key': 'keen_test' });

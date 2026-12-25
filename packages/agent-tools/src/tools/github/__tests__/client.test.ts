@@ -31,7 +31,7 @@ describe('github client', () => {
     expect(init?.headers).toMatchObject({
       Accept: 'application/vnd.github+json',
       Authorization: 'Bearer github_pat_test',
-      'User-Agent': 'itsaplan',
+      'User-Agent': 'flightdeck',
       'X-GitHub-Api-Version': '2022-11-28',
     });
   });
