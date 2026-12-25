@@ -116,7 +116,7 @@ beforeEach(async () => {
     pretendToBeVisual: true,
   });
   Object.assign(dom.window, {
-    __ITSAPLAN_ENV__: { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' },
+    __FLIGHTDECK_ENV__: { apiUrl: 'http://api.test', privacyUrl: '', termsUrl: '' },
   });
   for (const name of replacedGlobals) {
     if (name in dom.window) {
@@ -213,7 +213,7 @@ describe('AgentSheetForm', () => {
     await render(agent(true));
     await openSection(teams.agents.toolsHint);
     await waitForText('GitHub Create Issue');
-    await act(async () => byLabel('Turn off all in github · Itsaplan')?.click());
+    await act(async () => byLabel('Turn off all in github · Flightdeck')?.click());
     assert.ok(byLabel('Turn off GitHub Create Issue'));
 
     await waitForText(teams.agents.turnOffConfirmHint);
@@ -237,7 +237,7 @@ describe('AgentSheetForm', () => {
     await render(agent(true));
     await openSection(teams.agents.toolsHint);
     await waitForText('GitHub Comment Issue');
-    const more = byLabel('1 more in github · Itsaplan');
+    const more = byLabel('1 more in github · Flightdeck');
     assert.equal(more?.textContent, '1');
 
     await act(async () => more?.click());
@@ -257,7 +257,7 @@ describe('AgentSheetForm', () => {
     await waitForText('GitHub Comment Issue');
 
     const groups = document.querySelectorAll(
-      'button[aria-label="Turn off all in github · Itsaplan"]',
+      'button[aria-label="Turn off all in github · Flightdeck"]',
     );
     assert.equal(groups.length, 2);
   });
@@ -288,10 +288,10 @@ describe('AgentSheetForm', () => {
     await openSection(teams.agents.toolsHint);
     await openSection(teams.agents.chooseTools);
     await waitForText(teams.agents.selectAll);
-    await act(async () => byLabel('Select all in github · Itsaplan')?.click());
+    await act(async () => byLabel('Select all in github · Flightdeck')?.click());
 
     assert.ok(byLabel('Turn off GitHub Create Issue'));
-    assert.ok(byLabel('Clear all in github · Itsaplan'));
+    assert.ok(byLabel('Clear all in github · Flightdeck'));
   });
 
   it('offers adding a tool when the team has none', async () => {
@@ -384,7 +384,7 @@ function configuredTool(id: number, label: string): ConfiguredTool {
     toolKey: `github_${id}`,
     credentialId: 3,
     integrationKey: 'github',
-    credentialLabel: 'Itsaplan',
+    credentialLabel: 'Flightdeck',
     label,
     description: null,
     source: null,

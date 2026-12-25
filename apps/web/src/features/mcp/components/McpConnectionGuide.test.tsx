@@ -35,7 +35,7 @@ it('names the app in the OAuth guide in every language', () => {
   for (const locale of locales) {
     const html = markup(locale, <McpConnectionGuide method="oauth" />);
     assert.ok(html.includes(appName), locale);
-    assert.doesNotMatch(html, /Itsaplan/, locale);
+    assert.doesNotMatch(html, /Flightdeck/, locale);
   }
 });
 

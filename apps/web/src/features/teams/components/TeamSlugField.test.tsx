@@ -28,7 +28,7 @@ beforeEach(() => {
     globals.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]),
   );
   dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://example.test/' });
-  Object.assign(dom.window, { __ITSAPLAN_ENV__: { apiUrl: 'http://api.test' } });
+  Object.assign(dom.window, { __FLIGHTDECK_ENV__: { apiUrl: 'http://api.test' } });
   asked = [];
   Object.defineProperties(globalThis, {
     window: { configurable: true, value: dom.window },

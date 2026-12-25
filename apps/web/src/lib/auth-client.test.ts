@@ -160,7 +160,7 @@ describe('signOut', () => {
       configurable: true,
       value: dom.window.localStorage,
     });
-    const draftKey = 'itsaplan:comment-draft:u-ana:1:new';
+    const draftKey = 'flightdeck:comment-draft:u-ana:1:new';
     dom.window.localStorage.setItem(
       draftKey,
       JSON.stringify({ body: 'half a reply', savedAt: Date.now() }),

@@ -40,10 +40,10 @@ function markup(meta: IntegrationMeta) {
   );
 }
 
-it('shows the tools of an integration of another edition with the way to it, and no selection', () => {
+it('shows the tools of a locked integration without selection or Pro upgrade links', () => {
   const html = markup(exa);
-  assert.match(html, /Exa is available in It&#x27;s a Plan Pro/);
-  assert.match(html, /utm_campaign=agent-tools/);
+  assert.doesNotMatch(html, /utm_campaign=agent-tools/);
+  assert.doesNotMatch(html, /flightdeck\.dev\/pro/);
   assert.match(html, /Search/);
   assert.doesNotMatch(html, /role="checkbox"/);
   assert.doesNotMatch(html, /No Exa credential yet/);

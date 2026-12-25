@@ -16,7 +16,7 @@ interface SavedScrollPosition {
 }
 
 interface TestHistoryState {
-  __itsaplanScrollRestoration?: SavedScrollPosition;
+  __flightdeckScrollRestoration?: SavedScrollPosition;
 }
 
 interface ResizeObserverHarness {
@@ -72,8 +72,8 @@ function ScrollContainer({
 
 function currentPosition(): SavedScrollPosition {
   const state = window.history.state as TestHistoryState;
-  assert.ok(state.__itsaplanScrollRestoration);
-  return state.__itsaplanScrollRestoration;
+  assert.ok(state.__flightdeckScrollRestoration);
+  return state.__flightdeckScrollRestoration;
 }
 
 function render(pathname: string, anchorKey?: string | null): HTMLDivElement {
@@ -218,7 +218,7 @@ describe('useHistoryScrollRestoration', () => {
   it('retries restoration as asynchronous content increases the scroll range', () => {
     window.history.replaceState(
       {
-        __itsaplanScrollRestoration: {
+        __flightdeckScrollRestoration: {
           entryId: 'asynchronous-entry',
           pathname: parentPath,
           scrollTop: 1800,
@@ -365,7 +365,7 @@ describe('useHistoryScrollRestoration', () => {
   it('cancels a pending restoration when the user scrolls', () => {
     window.history.replaceState(
       {
-        __itsaplanScrollRestoration: {
+        __flightdeckScrollRestoration: {
           entryId: 'interrupted-entry',
           pathname: parentPath,
           scrollTop: 1800,

@@ -123,7 +123,7 @@ async function until(check: () => boolean) {
 }
 
 const tabAndHighlightedId = () => document.querySelector('[data-testid="state"]')?.textContent;
-const anchoredId = () => window.history.state?.__itsaplanCommentAnchor;
+const anchoredId = () => window.history.state?.__flightdeckCommentAnchor;
 
 beforeEach(async () => {
   feeds = {};
