@@ -1,3 +1,18 @@
+import type { MultigitSnapshot } from './multigit';
+import type { RemoteGitExecutionResult } from './remote-git';
+
+export type RemoteGitCommandDto = {
+  id: number;
+  workspaceId: number;
+  repoBindingId: number;
+  projectId: number;
+  machineId: string;
+  action: string;
+  payload: Record<string, unknown>;
+  status: string;
+  createdAt: string;
+};
+
 export type FetchLike = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
 
 export type BindingResponse = {
@@ -117,7 +132,7 @@ export class PlanApi {
     }
     if (response.status === 401) {
       console.error(
-        "It's a Plan rejected the API key (HTTP 401). Rotate the key and update ITSAPLAN_API_KEY or the beads-bridge config file.",
+        "Flightdeck rejected the API key (HTTP 401). Rotate the key and update FLIGHTDECK_API_KEY or the beads-bridge config file.",
       );
       throw new ApiError(401, 'Unauthorized');
     }
@@ -155,6 +170,24 @@ export class PlanApi {
     });
   }
 
+  pushMultigitSnapshot(
+    bindingId: number,
+    snapshot: MultigitSnapshot,
+  ): Promise<{
+    id: number;
+    workspaceId: number;
+    repoBindingId: number;
+    projectId: number;
+    machineId: string;
+    snapshotHash: string | null;
+    scannedAt: string;
+  }> {
+    return this.request(`/beads/multigit/${bindingId}`, {
+      method: 'POST',
+      body: JSON.stringify(snapshot),
+    });
+  }
+
   pull(bindingId: number, sinceRev?: string): Promise<PullResponse> {
     const query = sinceRev ? `?sinceRev=${encodeURIComponent(sinceRev)}` : '';
     return this.request(`/beads/sync/${bindingId}/pull${query}`);
@@ -165,5 +198,22 @@ export class PlanApi {
       `/sync/rev?scopes=${encodeURIComponent(`board:${projectId}`)}`,
     );
     return body.revs[`board:${projectId}`] ?? '0';
+  }
+
+  async pollRemoteGitCommands(machineId: string): Promise<RemoteGitCommandDto[]> {
+    const body = await this.request<{ commands: RemoteGitCommandDto[] }>(
+      `/beads/remote-git/poll?machineId=${encodeURIComponent(machineId)}`,
+    );
+    return body.commands ?? [];
+  }
+
+  reportRemoteGitResult(
+    commandId: number,
+    result: RemoteGitExecutionResult,
+  ): Promise<{ id: number; status: string; completedAt: string | null }> {
+    return this.request(`/beads/remote-git/${commandId}/result`, {
+      method: 'POST',
+      body: JSON.stringify(result),
+    });
   }
 }
