@@ -17,7 +17,7 @@
       "cron": "Por agendamento",
       "status": "Quando uma issue entra em um estado"
     },
-    "moreTypes": "Disponível no It's a Plan Pro",
+    "moreTypes": "Disponível no Flightdeck Pro",
     "taskOptional": "Tarefa (opcional)",
     "issueTaskPlaceholder": "Escreva os critérios de aceitação na descrição da issue.",
     "issueTaskHint": "O agente recebe a issue e o que aconteceu com ela. Diga o que fazer com ela.",
@@ -50,8 +50,8 @@
     "runsSuffix": "{description} UTC",
     "statusActive": "Ativo",
     "statusPaused": "Pausado",
-    "unavailable": "Requer It's a Plan Pro",
-    "unavailableHint": "Criado com It's a Plan Pro. Mantido como está, mas não roda aqui.",
+    "unavailable": "Requer Flightdeck Pro",
+    "unavailableHint": "Criado com Flightdeck Pro. Mantido como está, mas não roda aqui.",
     "viewTask": "Ver tarefa",
     "noRunsShort": "Nenhuma execução ainda",
     "pause": "Pausar agendamento",
@@ -445,7 +445,7 @@
     },
     "signingSecret": "Segredo de assinatura",
     "showExample": "Exemplo de {event}",
-    "exampleSignature": "Cada requisição traz <c>X-Itsaplan-Signature: t=…,v1=…</c>. <c>t</c> é o horário Unix em segundos. <c>v1</c> é o HMAC-SHA256 em hex de <c>t</c>, um ponto e o corpo bruto, com o segredo de assinatura como chave.",
+    "exampleSignature": "Cada requisição traz <c>X-Flightdeck-Signature: t=…,v1=…</c>. <c>t</c> é o horário Unix em segundos. <c>v1</c> é o HMAC-SHA256 em hex de <c>t</c>, um ponto e o corpo bruto, com o segredo de assinatura como chave.",
     "eventGroups": {
       "issue": "Itens de trabalho",
       "comment": "Comentários",
@@ -669,7 +669,7 @@
   "importExport": {
     "jiraPreview": {
       "title": "Importar do Jira",
-      "description": "Traga um projeto do Jira Cloud ou Data Center com o histórico. Disponível no It's a Plan Pro.",
+      "description": "Traga um projeto do Jira Cloud ou Data Center com o histórico. Disponível no Flightdeck Pro.",
       "items": {
         "hierarchy": "Tipos de issue, subtarefas e vínculos entre issues",
         "initiatives": "Épicos como iniciativas, se você quiser",
@@ -682,7 +682,7 @@
     },
     "asanaPreview": {
       "title": "Importar do Asana",
-      "description": "Traga um projeto do Asana com o histórico. Disponível no It's a Plan Pro.",
+      "description": "Traga um projeto do Asana com o histórico. Disponível no Flightdeck Pro.",
       "items": {
         "hierarchy": "Subtarefas, marcos, aprovações e dependências",
         "sections": "Seções como etiquetas ou iniciativas, se você quiser",

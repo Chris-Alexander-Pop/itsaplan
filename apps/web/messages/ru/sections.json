@@ -291,9 +291,9 @@
       "title": "Шаблоны",
       "description": "Шаблоны страниц и блоки, с которых может начать любой проект воркспейса. Эту страницу видят только владелец и менеджеры воркспейса.",
       "pages": "Шаблоны страниц",
-      "pagesPlans": "В It's a Plan Pro на тарифах Team и Pro, в It's a Plan Cloud на любом тарифе.",
+      "pagesPlans": "В Flightdeck Pro на тарифах Team и Pro, в Flightdeck Cloud на любом тарифе.",
       "blocks": "Блоки",
-      "blocksPlans": "В It's a Plan Pro на тарифе Pro, в It's a Plan Cloud на тарифе Business.",
+      "blocksPlans": "В Flightdeck Pro на тарифе Pro, в Flightdeck Cloud на тарифе Business.",
       "columns": {
         "name": "Название",
         "offeredIn": "Где доступен",

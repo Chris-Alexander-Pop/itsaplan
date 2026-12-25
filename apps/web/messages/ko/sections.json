@@ -291,9 +291,9 @@
       "title": "템플릿",
       "description": "워크스페이스의 모든 프로젝트가 시작점으로 쓸 수 있는 페이지 템플릿과 블록입니다. 워크스페이스 소유자와 관리자만 이 페이지를 볼 수 있습니다.",
       "pages": "페이지 템플릿",
-      "pagesPlans": "It's a Plan Pro에서는 Team과 Pro 플랜, It's a Plan Cloud에서는 모든 플랜에 포함됩니다.",
+      "pagesPlans": "Flightdeck Pro에서는 Team과 Pro 플랜, Flightdeck Cloud에서는 모든 플랜에 포함됩니다.",
       "blocks": "블록",
-      "blocksPlans": "It's a Plan Pro에서는 Pro 플랜, It's a Plan Cloud에서는 Business 플랜에 포함됩니다.",
+      "blocksPlans": "Flightdeck Pro에서는 Pro 플랜, Flightdeck Cloud에서는 Business 플랜에 포함됩니다.",
       "columns": {
         "name": "이름",
         "offeredIn": "사용 범위",

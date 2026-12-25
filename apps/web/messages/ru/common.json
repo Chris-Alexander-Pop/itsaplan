@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, one {# открытая задача} few {# открытые задачи} many {# открытых задач} other {# открытой задачи}}",
     "loadingPreview": "Загрузка предпросмотра…",
     "previewUnavailable": "Предпросмотр недоступен. Откройте ссылку, чтобы посмотреть страницу.",
-    "internalPage": "Страница ItsAPlan",
+    "internalPage": "Страница Flightdeck",
     "internalPreviewUnavailable": "Страница недоступна, или у вас нет к ней доступа.",
     "previewNoteCount": "{count, plural, one {# заметка} few {# заметки} many {# заметок} other {# заметки}}",
     "previewCustomField": "Пользовательское поле",

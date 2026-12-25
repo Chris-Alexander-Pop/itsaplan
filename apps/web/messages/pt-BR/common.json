@@ -253,7 +253,7 @@
     "openIssues": "{count, plural, one {# tarefa aberta} other {# tarefas abertas}}",
     "loadingPreview": "Carregando prévia…",
     "previewUnavailable": "Não há prévia disponível. Abra o link para ver esta página.",
-    "internalPage": "Página do ItsAPlan",
+    "internalPage": "Página do Flightdeck",
     "internalPreviewUnavailable": "Esta página não está disponível ou você não tem acesso.",
     "previewNoteCount": "{count, plural, one {# nota} other {# notas}}",
     "previewCustomField": "Campo personalizado",

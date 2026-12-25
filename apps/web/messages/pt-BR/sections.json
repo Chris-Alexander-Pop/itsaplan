@@ -291,9 +291,9 @@
       "title": "Modelos",
       "description": "Modelos de página e blocos que todo projeto do workspace pode usar como ponto de partida. Só o dono e os gestores do workspace veem esta página.",
       "pages": "Modelos de página",
-      "pagesPlans": "No It's a Plan Pro nos planos Team e Pro, e no It's a Plan Cloud em qualquer plano.",
+      "pagesPlans": "No Flightdeck Pro nos planos Team e Pro, e no Flightdeck Cloud em qualquer plano.",
       "blocks": "Blocos",
-      "blocksPlans": "No It's a Plan Pro no plano Pro, e no It's a Plan Cloud no plano Business.",
+      "blocksPlans": "No Flightdeck Pro no plano Pro, e no Flightdeck Cloud no plano Business.",
       "columns": {
         "name": "Nome",
         "offeredIn": "Disponível em",
