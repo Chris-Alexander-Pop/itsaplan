@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { IntegrationIcon } from '@/components/common/IntegrationIcon';
-import NeedsProLink from '@/components/common/NeedsProLink';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 import type { ToolRowProps } from '../../types/toolSource';
@@ -50,22 +49,14 @@ export function ToolConfigRow({
               <ClampedDescription text={tool.description} className="pe-10 text-xs" />
             )}
             <span className="truncate text-xs text-subtle-foreground">{on}</span>
-            {!tool.supported &&
-              (locked ? (
-                <NeedsProLink
-                  feature={tool.source ? 'http-tools' : 'agent-tools'}
-                  label={t('locked')}
-                  hint={t('lockedHint')}
-                  className="mt-1"
-                />
-              ) : (
-                <span
-                  title={t('unavailableHint')}
-                  className="mt-1 text-xs font-medium text-warning"
-                >
-                  {t('unavailable')}
-                </span>
-              ))}
+            {!tool.supported && (
+              <span
+                title={t(locked ? 'lockedHint' : 'unavailableHint')}
+                className="mt-1 text-xs font-medium text-warning"
+              >
+                {t(locked ? 'locked' : 'unavailable')}
+              </span>
+            )}
           </div>
         </div>
       </TableCell>

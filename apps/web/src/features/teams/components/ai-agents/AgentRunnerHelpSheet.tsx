@@ -23,25 +23,25 @@ import { AgentRunnerHelpStep } from './AgentRunnerHelpStep';
 // runner knows how to invoke each of these CLIs, so the config only names one; a tab
 // differs from the next in where that CLI reads its MCP server from. Where the key
 // itself has to be written out, the placeholder is `the-agent-key` rather than
-// `$ITSAPLAN_API_KEY`, which on the same screen means the variable the runner sets.
+// `$FLIGHTDECK_API_KEY`, which on the same screen means the variable the runner sets.
 
 // The MCP server for a client that takes a JSON config file. The key comes from the
 // environment the runner sets, so it is not duplicated in a second file.
 const MCP_JSON = `{
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "${API_URL}/mcp",
-      "headers": { "Authorization": "Bearer \${ITSAPLAN_API_KEY}" }
+      "headers": { "Authorization": "Bearer \${FLIGHTDECK_API_KEY}" }
     }
   }
 }`;
 
 // Codex takes its MCP servers from config.toml only; bearer_token_env_var reads the
 // key from the environment the runner already sets.
-const CODEX_TOML = `[mcp_servers.itsaplan]
+const CODEX_TOML = `[mcp_servers.flightdeck]
 url = "${API_URL}/mcp"
-bearer_token_env_var = "ITSAPLAN_API_KEY"`;
+bearer_token_env_var = "FLIGHTDECK_API_KEY"`;
 
 // Copilot CLI reads the same .mcp.json as Claude Code, but its headers take no
 // variable interpolation, so the key is written in as it stands. It picks the file up on
@@ -49,7 +49,7 @@ bearer_token_env_var = "ITSAPLAN_API_KEY"`;
 // config below names it.
 const COPILOT_MCP = `{
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "http",
       "url": "${API_URL}/mcp",
       "headers": { "Authorization": "Bearer the-agent-key" },
@@ -65,11 +65,11 @@ const OPENCODE_JSON = `{
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5",
   "mcp": {
-    "itsaplan": {
+    "flightdeck": {
       "type": "remote",
       "url": "${API_URL}/mcp",
       "enabled": true,
-      "headers": { "Authorization": "Bearer {env:ITSAPLAN_API_KEY}" }
+      "headers": { "Authorization": "Bearer {env:FLIGHTDECK_API_KEY}" }
     }
   }
 }`;
@@ -79,7 +79,7 @@ const OPENCODE_JSON = `{
 // the key is written in as it stands.
 const ANTIGRAVITY_MCP = `{
   "mcpServers": {
-    "itsaplan": {
+    "flightdeck": {
       "serverUrl": "${API_URL}/mcp",
       "headers": { "Authorization": "Bearer the-agent-key" }
     }
@@ -188,7 +188,7 @@ function configFile(preset: {
   );
 }
 
-export const RUN_COMMAND = 'npx -y @itsaplan/runner';
+export const RUN_COMMAND = 'npx -y @flightdeck/runner';
 
 export function AgentRunnerHelpSheet() {
   const t = useTranslations('teams.agents');
@@ -266,7 +266,7 @@ export function AgentRunnerHelpSheet() {
                     </div>
                   ))}
                   <div className="space-y-1.5">
-                    <p className="font-mono text-xs text-muted-foreground">itsaplan-runner.json</p>
+                    <p className="font-mono text-xs text-muted-foreground">flightdeck-runner.json</p>
                     <AgentRunnerCodeBlock code={configFile(a)} />
                   </div>
                   <AgentRunnerCodeBlock code={RUN_COMMAND} />

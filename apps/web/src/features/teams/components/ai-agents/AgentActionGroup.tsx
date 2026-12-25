@@ -15,7 +15,6 @@ import type { AgentTool } from '@/lib/api/endpoints/agents';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { MatrixCheckbox } from '@/components/common/permissions/MatrixCheckbox';
-import NeedsProLink from '@/components/common/NeedsProLink';
 import { agentActionGroupIcons } from '@/cloud';
 import { AgentActionRow } from './AgentActionRow';
 
@@ -131,12 +130,13 @@ export function AgentActionGroup({
           />
         )}
         {optIn.length > 0 && grantable.length === 0 && (
-          <NeedsProLink
-            feature="agent-actions"
-            label={tools('locked')}
-            hint={tools('lockedHint')}
-            className="mx-2"
-          />
+          <span
+            title={tools('lockedHint')}
+            className="mx-2 inline-flex w-fit items-center gap-1 text-xs font-medium text-warning"
+          >
+            <Lock className="size-3.5" />
+            {tools('locked')}
+          </span>
         )}
         {optIn.length === 0 && (
           <Tooltip>

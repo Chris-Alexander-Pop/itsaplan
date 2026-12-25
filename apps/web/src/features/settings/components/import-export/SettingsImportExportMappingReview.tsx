@@ -20,7 +20,7 @@ import SettingsImportExportTrelloOptions from './SettingsImportExportTrelloOptio
 import type { StateCategory, UnmatchedUserPolicy } from '@/lib/api/endpoints/importExport';
 
 // Shown once a source project is picked, before the job is created: the states
-// the source reports for it, each pre-filled with the category itsaplan would map it
+// the source reports for it, each pre-filled with the category flightdeck would map it
 // to automatically, and how people are matched. Only a state row the user actually
 // changes from its default is sent as an override.
 export default function SettingsImportExportMappingReview({

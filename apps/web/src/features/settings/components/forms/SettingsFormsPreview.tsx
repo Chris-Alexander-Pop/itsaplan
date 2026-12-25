@@ -2,7 +2,6 @@
 
 import PageHeader from '@/components/common/page/PageHeader';
 import { SECTION_PREVIEW_CONTENT_CLASS } from '@/components/common/page/SectionPreview';
-import { SectionPreviewBanner } from '@/cloud';
 import { useSettingsSectionText } from '@/hooks/useSectionLabels';
 import { cn } from '@/lib/utils';
 import SettingsFormsPreviewChannels from './SettingsFormsPreviewChannels';
@@ -19,7 +18,6 @@ export default function SettingsFormsPreview() {
         <PageHeader
           title={text.label}
           description={text.description}
-          actions={<SectionPreviewBanner feature="forms" />}
           className="mb-5"
         />
         <div

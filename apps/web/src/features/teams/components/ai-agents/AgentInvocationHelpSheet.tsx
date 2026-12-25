@@ -13,7 +13,7 @@ import { AgentRunnerHelpStep } from './AgentRunnerHelpStep';
 
 const VERIFY = `import { createHmac, timingSafeEqual } from 'node:crypto';
 
-// header: the X-Itsaplan-Signature value; rawBody: the body exactly as it arrived.
+// header: the X-Flightdeck-Signature value; rawBody: the body exactly as it arrived.
 function verify(secret, header, rawBody) {
   const { t, v1 } = Object.fromEntries(header.split(',').map((part) => part.split('=')));
   if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
@@ -71,7 +71,7 @@ const PAYLOADS = [
 const REPORT = `const api = (path, body = {}) =>
   fetch(\`${API_URL}\${path}\`, {
     method: 'POST',
-    headers: { 'x-api-key': process.env.ITSAPLAN_API_KEY, 'content-type': 'application/json' },
+    headers: { 'x-api-key': process.env.FLIGHTDECK_API_KEY, 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
 

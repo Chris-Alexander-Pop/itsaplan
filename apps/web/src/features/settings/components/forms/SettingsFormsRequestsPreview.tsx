@@ -10,7 +10,7 @@ export default function SettingsFormsRequestsPreview() {
   const t = useTranslations('sections.previews.requests');
 
   return (
-    <SectionPreviewPage feature="forms" title={tNav('allRequests')} description={t('description')}>
+    <SectionPreviewPage title={tNav('allRequests')} description={t('description')}>
       <SettingsFormsRequestsPreviewQueue />
     </SectionPreviewPage>
   );

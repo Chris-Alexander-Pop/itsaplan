@@ -1,7 +1,7 @@
+import { Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { AgentTool } from '@/lib/api/endpoints/agents';
 import { Checkbox } from '@/components/ui/checkbox';
-import NeedsProLink from '@/components/common/NeedsProLink';
 import { AgentItemInfo } from './AgentItemInfo';
 
 // One action in an open group of the Actions section, with what it does behind an "i". A
@@ -33,12 +33,13 @@ export function AgentActionRow({
         <span className="min-w-0 truncate">{tool.label}</span>
       </label>
       {tool.locked && (
-        <NeedsProLink
-          feature="agent-actions"
-          label={t('locked')}
-          hint={t('lockedHint')}
-          className="shrink-0"
-        />
+        <span
+          title={t('lockedHint')}
+          className="inline-flex w-fit shrink-0 items-center gap-1 text-xs font-medium text-warning"
+        >
+          <Lock className="size-3.5" />
+          {t('locked')}
+        </span>
       )}
       <AgentItemInfo name={tool.label} description={tool.description} />
     </div>

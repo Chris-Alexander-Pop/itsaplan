@@ -6,7 +6,6 @@ import { manageTeamsPath, teamPath } from '@/utils/paths';
 import { usePersistedOpen } from '@/hooks/usePersistedOpen';
 import { useTeamsQuery } from '@/services/teams.service';
 import { useWorkspacesQuery } from '@/services/workspaces.service';
-import { WorkspaceLocked } from '@/cloud';
 import WorkspaceGroupRail from './components/workspace/WorkspaceGroupRail';
 import { useRouteWorkspaceId } from './hooks/useRouteWorkspaceId';
 
@@ -31,7 +30,7 @@ export default function WorkspaceLayout({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {workspace && !workspace.locked && (
+      {workspace && (
         <WorkspaceGroupRail
           workspace={workspace}
           collapsed={!sections.open}
@@ -39,7 +38,7 @@ export default function WorkspaceLayout({ children }: { children: ReactNode }) {
         />
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        {workspace && (workspace.locked ? <WorkspaceLocked /> : children)}
+        {workspace && children}
       </div>
     </>
   );

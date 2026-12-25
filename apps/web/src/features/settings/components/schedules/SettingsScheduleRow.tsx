@@ -25,7 +25,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
-import NeedsProLink from '@/components/common/NeedsProLink';
 import TeamMark from '@/components/common/TeamMark';
 import AgentIcon from '@/components/common/agent-chat/AgentIcon';
 import SettingsIconButton from '../SettingsIconButton';
@@ -138,12 +137,9 @@ export function SettingsScheduleRow({
       <TableCell className="px-3 py-3 whitespace-normal">
         <SettingsScheduleWhen schedule={schedule} columnName={columnName} />
         {!schedule.supported && (
-          <NeedsProLink
-            feature="schedules"
-            label={t('unavailable')}
-            hint={t('unavailableHint')}
-            className="mt-1.5"
-          />
+          <span title={t('unavailableHint')} className="mt-1.5 block text-xs font-medium text-warning">
+            {t('unavailable')}
+          </span>
         )}
       </TableCell>
       <TableCell className="px-3 py-3 text-sm whitespace-normal tabular-nums">

@@ -21,7 +21,7 @@ export default function SettingsWorkflowsPreview() {
   const t = useTranslations('sections.previews.workflows');
 
   return (
-    <SectionPreviewPage feature="workflows" title={text.label} description={text.description}>
+    <SectionPreviewPage title={text.label} description={text.description}>
       <div
         className="flex min-h-[320px] flex-1 items-center justify-center overflow-hidden bg-sidebar px-8"
         style={DOTS}
