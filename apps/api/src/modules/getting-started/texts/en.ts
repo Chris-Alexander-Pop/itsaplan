@@ -3,10 +3,10 @@ import type { GuideTexts } from './types';
 export const en: GuideTexts = {
   project: {
     name: 'Getting started',
-    description: "A short guide to It's a Plan. Delete this project when you no longer need it.",
+    description: "A short guide to Flightdeck. Delete this project when you no longer need it.",
   },
   initiative: {
-    title: "Set up It's a Plan",
+    title: "Set up Flightdeck",
     description: [
       'What to do before your team starts working here.',
       'This is a sample initiative. Its progress grows as you complete the issues in it.',
@@ -21,10 +21,10 @@ export const en: GuideTexts = {
     board: {
       title: 'Get to know the board',
       description: [
-        "This project is a short guide to It's a Plan. Each issue is one step, and you can do them in any order.",
+        "This project is a short guide to Flightdeck. Each issue is one step, and you can do them in any order.",
         'You are looking at an issue. It has a description, a checklist, and properties such as state, priority and due date. Tick off the steps below as you go.',
         'Some issues have a Docs page attached that explains more. This one has **How everything fits together**: what workspaces, teams and projects are, and where to find their settings.',
-        `You can delete this project when you no longer need it. First delete the sample initiative [Set up It's a Plan](${links.initiative}), because it isn't deleted with the project. Then open [your team's projects](${links.teamProjects}) and choose **Delete project**.`,
+        `You can delete this project when you no longer need it. First delete the sample initiative [Set up Flightdeck](${links.initiative}), because it isn't deleted with the project. Then open [your team's projects](${links.teamProjects}) and choose **Delete project**.`,
       ],
       steps: [
         'Drag this issue to In Progress on the board',
@@ -49,7 +49,7 @@ export const en: GuideTexts = {
     email: {
       title: 'Set up email',
       description: [
-        "It's a Plan sends email for password resets and invites. Until you set it up, people can't reset a forgotten password, and you have to send invite links yourself.",
+        "Flightdeck sends email for password resets and invites. Until you set it up, people can't reset a forgotten password, and you have to send invite links yourself.",
         `Open [Email provider](${links.emailProvider}) to add one.`,
       ],
       steps: ['Add an SMTP server or Resend', 'Send a test email'],
@@ -83,7 +83,7 @@ export const en: GuideTexts = {
       title: 'See how initiatives work',
       description: [
         'An initiative groups issues that lead to one goal, such as a launch. The issues can come from different projects. The initiative shows how much is done and whether you are on time.',
-        `This issue belongs to a sample initiative, [Set up It's a Plan](${links.initiative}).`,
+        `This issue belongs to a sample initiative, [Set up Flightdeck](${links.initiative}).`,
       ],
       steps: [
         'Open the initiative this issue belongs to',
@@ -218,7 +218,7 @@ export const en: GuideTexts = {
           '- **Mention:** write @ and its name in a comment on an issue or a page.',
           '- **Chat:** write to it on Home or in a project.',
           '- **Schedule:** give it a task that repeats, in **Schedules** in the menu of the project.',
-          "- **Workflow** (in It's a Plan Pro): several agents work in turn, and each passes its result to the next. Set it up in **Workflows** in the menu of the project.",
+          "- **Workflow** (in Flightdeck Pro): several agents work in turn, and each passes its result to the next. Set it up in **Workflows** in the menu of the project.",
         ],
         '## What an agent can do',
         'Its role in the project sets the limits, as it does for people. You can also give it:',
@@ -277,7 +277,7 @@ export const en: GuideTexts = {
     hosting: {
       title: 'Your own server or Cloud',
       content: [
-        "You can run It's a Plan on your own server, or we can run it for you in It's a Plan Cloud. You work in the same app either way. The difference is who looks after it.",
+        "You can run Flightdeck on your own server, or we can run it for you in Flightdeck Cloud. You work in the same app either way. The difference is who looks after it.",
         [
           '|  | Your own server | Cloud |',
           '| --- | --- | --- |',

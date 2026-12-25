@@ -4,10 +4,10 @@ export const ptBR: GuideTexts = {
   project: {
     name: 'Primeiros passos',
     description:
-      "Um guia rápido do It's a Plan. Exclua este projeto quando não precisar mais dele.",
+      "Um guia rápido do Flightdeck. Exclua este projeto quando não precisar mais dele.",
   },
   initiative: {
-    title: "Configurar o It's a Plan",
+    title: "Configurar o Flightdeck",
     description: [
       'O que fazer antes de o time começar a trabalhar aqui.',
       'Esta é uma iniciativa de exemplo. O progresso dela aumenta conforme você conclui as issues.',
@@ -22,10 +22,10 @@ export const ptBR: GuideTexts = {
     board: {
       title: 'Conheça o quadro',
       description: [
-        "Este projeto é um guia rápido do It's a Plan. Cada issue é um passo, e você pode fazê-los em qualquer ordem.",
+        "Este projeto é um guia rápido do Flightdeck. Cada issue é um passo, e você pode fazê-los em qualquer ordem.",
         'Você está vendo uma issue. Ela tem uma descrição, uma checklist e propriedades como estado, prioridade e data de vencimento. Marque os passos abaixo conforme os conclui.',
         'Algumas issues têm uma página dos Documentos anexada que explica mais. Esta tem **Como tudo se organiza**: o que são workspaces, times e projetos e onde ficam as configurações deles.',
-        `Você pode excluir este projeto quando não precisar mais dele. Exclua primeiro a iniciativa de exemplo [Configurar o It's a Plan](${links.initiative}), porque ela não é excluída junto com o projeto. Depois abra os [projetos do seu time](${links.teamProjects}) e escolha **Excluir projeto**.`,
+        `Você pode excluir este projeto quando não precisar mais dele. Exclua primeiro a iniciativa de exemplo [Configurar o Flightdeck](${links.initiative}), porque ela não é excluída junto com o projeto. Depois abra os [projetos do seu time](${links.teamProjects}) e escolha **Excluir projeto**.`,
       ],
       steps: [
         'Arraste esta issue para In Progress no quadro',
@@ -50,7 +50,7 @@ export const ptBR: GuideTexts = {
     email: {
       title: 'Configure o e-mail',
       description: [
-        "O It's a Plan envia e-mails para redefinir senhas e para convites. Até você configurar isso, ninguém consegue redefinir uma senha esquecida, e os links de convite precisam ser enviados por você.",
+        "O Flightdeck envia e-mails para redefinir senhas e para convites. Até você configurar isso, ninguém consegue redefinir uma senha esquecida, e os links de convite precisam ser enviados por você.",
         `Abra [Provedor de e-mail](${links.emailProvider}) para adicionar um.`,
       ],
       steps: ['Adicione um servidor SMTP ou o Resend', 'Envie um e-mail de teste'],
@@ -84,7 +84,7 @@ export const ptBR: GuideTexts = {
       title: 'Veja como funcionam as iniciativas',
       description: [
         'Uma iniciativa agrupa as issues que levam a um mesmo objetivo, como um lançamento. As issues podem vir de projetos diferentes. A iniciativa mostra quanto já foi feito e se você está no prazo.',
-        `Esta issue faz parte de uma iniciativa de exemplo: [Configurar o It's a Plan](${links.initiative}).`,
+        `Esta issue faz parte de uma iniciativa de exemplo: [Configurar o Flightdeck](${links.initiative}).`,
       ],
       steps: [
         'Abra a iniciativa da qual esta issue faz parte',
@@ -219,7 +219,7 @@ export const ptBR: GuideTexts = {
           '- **Menção:** escreva @ e o nome dele em um comentário de uma issue ou página.',
           '- **Chat:** escreva para ele no Início ou em um projeto.',
           '- **Agendamento:** dê a ele uma tarefa que se repete, em **Agendamentos**, no menu do projeto.',
-          "- **Fluxo** (no It's a Plan Pro): vários agentes trabalham em sequência, e cada um passa o resultado para o próximo. Configure em **Fluxos**, no menu do projeto.",
+          "- **Fluxo** (no Flightdeck Pro): vários agentes trabalham em sequência, e cada um passa o resultado para o próximo. Configure em **Fluxos**, no menu do projeto.",
         ],
         '## O que um agente pode fazer',
         'A função dele no projeto define os limites, como acontece com as pessoas. Você também pode dar a ele:',
@@ -278,7 +278,7 @@ export const ptBR: GuideTexts = {
     hosting: {
       title: 'Seu servidor ou Cloud',
       content: [
-        "Você pode rodar o It's a Plan no seu próprio servidor, ou nós cuidamos disso no It's a Plan Cloud. O aplicativo é o mesmo. A diferença é quem cuida dele.",
+        "Você pode rodar o Flightdeck no seu próprio servidor, ou nós cuidamos disso no Flightdeck Cloud. O aplicativo é o mesmo. A diferença é quem cuida dele.",
         [
           '|  | Seu servidor | Cloud |',
           '| --- | --- | --- |',

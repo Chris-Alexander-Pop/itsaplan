@@ -4,10 +4,10 @@ export const de: GuideTexts = {
   project: {
     name: 'Erste Schritte',
     description:
-      "Eine kurze Anleitung für It's a Plan. Löschen Sie dieses Projekt, wenn Sie es nicht mehr brauchen.",
+      "Eine kurze Anleitung für Flightdeck. Löschen Sie dieses Projekt, wenn Sie es nicht mehr brauchen.",
   },
   initiative: {
-    title: "It's a Plan einrichten",
+    title: "Flightdeck einrichten",
     description: [
       'Was zu tun ist, bevor Ihr Team hier mit der Arbeit beginnt.',
       'Dies ist eine Beispielinitiative. Ihr Fortschritt wächst, wenn Sie die Vorgänge darin abschließen.',
@@ -22,10 +22,10 @@ export const de: GuideTexts = {
     board: {
       title: 'Lernen Sie das Board kennen',
       description: [
-        "Dieses Projekt ist eine kurze Anleitung für It's a Plan. Jeder Vorgang ist ein Schritt, die Reihenfolge ist frei.",
+        "Dieses Projekt ist eine kurze Anleitung für Flightdeck. Jeder Vorgang ist ein Schritt, die Reihenfolge ist frei.",
         'Sie sehen gerade einen Vorgang. Er hat eine Beschreibung, eine Checkliste und Eigenschaften wie Status, Priorität und Fälligkeitsdatum. Haken Sie die Schritte unten ab, wenn sie erledigt sind.',
         'An einigen Vorgängen hängt eine Seite aus den Dokumenten, die mehr erklärt. An diesem ist es **Wie alles zusammenhängt**: was Workspaces, Teams und Projekte sind und wo Sie ihre Einstellungen finden.',
-        `Wenn Sie das Projekt nicht mehr brauchen, können Sie es löschen. Löschen Sie zuerst die Beispielinitiative [It's a Plan einrichten](${links.initiative}), denn sie wird nicht zusammen mit dem Projekt gelöscht. Öffnen Sie dann die [Projekte Ihres Teams](${links.teamProjects}) und wählen Sie **Projekt löschen**.`,
+        `Wenn Sie das Projekt nicht mehr brauchen, können Sie es löschen. Löschen Sie zuerst die Beispielinitiative [Flightdeck einrichten](${links.initiative}), denn sie wird nicht zusammen mit dem Projekt gelöscht. Öffnen Sie dann die [Projekte Ihres Teams](${links.teamProjects}) und wählen Sie **Projekt löschen**.`,
       ],
       steps: [
         'Ziehen Sie diesen Vorgang auf dem Board nach In Progress',
@@ -50,7 +50,7 @@ export const de: GuideTexts = {
     email: {
       title: 'E-Mail einrichten',
       description: [
-        "It's a Plan verschickt E-Mails zum Zurücksetzen von Passwörtern und für Einladungen. Solange E-Mail nicht eingerichtet ist, lässt sich ein vergessenes Passwort nicht zurücksetzen, und Einladungslinks müssen Sie selbst verschicken.",
+        "Flightdeck verschickt E-Mails zum Zurücksetzen von Passwörtern und für Einladungen. Solange E-Mail nicht eingerichtet ist, lässt sich ein vergessenes Passwort nicht zurücksetzen, und Einladungslinks müssen Sie selbst verschicken.",
         `Öffnen Sie [E-Mail-Anbieter](${links.emailProvider}), um einen hinzuzufügen.`,
       ],
       steps: ['Fügen Sie einen SMTP-Server oder Resend hinzu', 'Senden Sie eine Test-E-Mail'],
@@ -84,7 +84,7 @@ export const de: GuideTexts = {
       title: 'So funktionieren Initiativen',
       description: [
         'Eine Initiative bündelt Vorgänge, die zu einem Ziel führen, zum Beispiel zu einem Produktstart. Die Vorgänge können aus verschiedenen Projekten stammen. Die Initiative zeigt, wie viel erledigt ist und ob Sie im Zeitplan liegen.',
-        `Dieser Vorgang gehört zu einer Beispielinitiative: [It's a Plan einrichten](${links.initiative}).`,
+        `Dieser Vorgang gehört zu einer Beispielinitiative: [Flightdeck einrichten](${links.initiative}).`,
       ],
       steps: [
         'Öffnen Sie die Initiative, zu der dieser Vorgang gehört',
@@ -219,7 +219,7 @@ export const de: GuideTexts = {
           '- **Erwähnung:** Schreiben Sie @ und seinen Namen in einen Kommentar zu einem Vorgang oder einer Seite.',
           '- **Chat:** Schreiben Sie ihm auf der Startseite oder in einem Projekt.',
           '- **Zeitplan:** Geben Sie ihm eine wiederkehrende Aufgabe, unter **Zeitpläne** im Menü des Projekts.',
-          "- **Workflow** (in It's a Plan Pro): Mehrere Agenten arbeiten nacheinander, und jeder gibt sein Ergebnis an den nächsten weiter. Richten Sie ihn unter **Workflows** im Menü des Projekts ein.",
+          "- **Workflow** (in Flightdeck Pro): Mehrere Agenten arbeiten nacheinander, und jeder gibt sein Ergebnis an den nächsten weiter. Richten Sie ihn unter **Workflows** im Menü des Projekts ein.",
         ],
         '## Was ein Agent darf',
         'Die Grenzen setzt seine Rolle im Projekt, wie bei Personen. Zusätzlich können Sie ihm geben:',
@@ -278,7 +278,7 @@ export const de: GuideTexts = {
     hosting: {
       title: 'Eigener Server oder Cloud',
       content: [
-        "Sie können It's a Plan auf Ihrem eigenen Server betreiben, oder wir betreiben es für Sie in It's a Plan Cloud. Die App ist in beiden Fällen dieselbe. Der Unterschied ist, wer sich darum kümmert.",
+        "Sie können Flightdeck auf Ihrem eigenen Server betreiben, oder wir betreiben es für Sie in Flightdeck Cloud. Die App ist in beiden Fällen dieselbe. Der Unterschied ist, wer sich darum kümmert.",
         [
           '|  | Eigener Server | Cloud |',
           '| --- | --- | --- |',

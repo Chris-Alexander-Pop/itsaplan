@@ -4,10 +4,10 @@ export const id: GuideTexts = {
   project: {
     name: 'Langkah awal',
     description:
-      "Panduan singkat It's a Plan. Hapus proyek ini jika Anda sudah tidak membutuhkannya.",
+      "Panduan singkat Flightdeck. Hapus proyek ini jika Anda sudah tidak membutuhkannya.",
   },
   initiative: {
-    title: "Menyiapkan It's a Plan",
+    title: "Menyiapkan Flightdeck",
     description: [
       'Yang perlu dilakukan sebelum tim Anda mulai bekerja di sini.',
       'Ini inisiatif contoh. Kemajuannya bertambah saat Anda menyelesaikan issue di dalamnya.',
@@ -22,10 +22,10 @@ export const id: GuideTexts = {
     board: {
       title: 'Kenali board',
       description: [
-        "Proyek ini adalah panduan singkat It's a Plan. Setiap issue adalah satu langkah, dan Anda bisa mengerjakannya dalam urutan apa pun.",
+        "Proyek ini adalah panduan singkat Flightdeck. Setiap issue adalah satu langkah, dan Anda bisa mengerjakannya dalam urutan apa pun.",
         'Anda sedang melihat sebuah issue. Issue memiliki deskripsi, daftar periksa, dan properti seperti status, prioritas, dan tenggat waktu. Centang langkah di bawah setelah Anda melakukannya.',
         'Beberapa issue memiliki halaman Dokumen terlampir yang menjelaskan lebih banyak. Pada issue ini terlampir **Bagaimana semuanya tersusun**: apa itu workspace, tim, dan proyek, serta di mana pengaturannya.',
-        `Anda bisa menghapus proyek ini jika sudah tidak membutuhkannya. Hapus dulu inisiatif contoh [Menyiapkan It's a Plan](${links.initiative}), karena inisiatif itu tidak ikut terhapus bersama proyek. Lalu buka [proyek tim Anda](${links.teamProjects}) dan pilih **Hapus proyek**.`,
+        `Anda bisa menghapus proyek ini jika sudah tidak membutuhkannya. Hapus dulu inisiatif contoh [Menyiapkan Flightdeck](${links.initiative}), karena inisiatif itu tidak ikut terhapus bersama proyek. Lalu buka [proyek tim Anda](${links.teamProjects}) dan pilih **Hapus proyek**.`,
       ],
       steps: [
         'Seret issue ini ke In Progress di board',
@@ -50,7 +50,7 @@ export const id: GuideTexts = {
     email: {
       title: 'Siapkan email',
       description: [
-        "It's a Plan mengirim email untuk mengatur ulang kata sandi dan untuk undangan. Selama email belum disiapkan, kata sandi yang terlupa tidak bisa diatur ulang, dan tautan undangan harus Anda kirim sendiri.",
+        "Flightdeck mengirim email untuk mengatur ulang kata sandi dan untuk undangan. Selama email belum disiapkan, kata sandi yang terlupa tidak bisa diatur ulang, dan tautan undangan harus Anda kirim sendiri.",
         `Buka [Penyedia email](${links.emailProvider}) untuk menambahkannya.`,
       ],
       steps: ['Tambahkan server SMTP atau Resend', 'Kirim email uji'],
@@ -84,7 +84,7 @@ export const id: GuideTexts = {
       title: 'Lihat cara kerja inisiatif',
       description: [
         'Inisiatif mengelompokkan issue yang menuju satu tujuan, misalnya sebuah peluncuran. Issue-nya bisa berasal dari proyek yang berbeda. Inisiatif menunjukkan seberapa banyak yang sudah selesai dan apakah Anda tepat waktu.',
-        `Issue ini termasuk dalam inisiatif contoh: [Menyiapkan It's a Plan](${links.initiative}).`,
+        `Issue ini termasuk dalam inisiatif contoh: [Menyiapkan Flightdeck](${links.initiative}).`,
       ],
       steps: [
         'Buka inisiatif yang memuat issue ini',
@@ -219,7 +219,7 @@ export const id: GuideTexts = {
           '- **Sebutan:** tulis @ dan namanya di komentar pada issue atau halaman.',
           '- **Obrolan:** kirim pesan kepadanya di Beranda atau di proyek.',
           '- **Jadwal:** beri tugas yang berulang, di **Jadwal** pada menu proyek.',
-          "- **Alur** (di It's a Plan Pro): beberapa agen bekerja bergiliran, dan masing-masing meneruskan hasilnya ke agen berikutnya. Atur di **Alur** pada menu proyek.",
+          "- **Alur** (di Flightdeck Pro): beberapa agen bekerja bergiliran, dan masing-masing meneruskan hasilnya ke agen berikutnya. Atur di **Alur** pada menu proyek.",
         ],
         '## Apa yang bisa dilakukan agen',
         'Perannya di proyek menentukan batasnya, sama seperti orang. Anda juga bisa memberinya:',
@@ -278,7 +278,7 @@ export const id: GuideTexts = {
     hosting: {
       title: 'Server sendiri atau Cloud',
       content: [
-        "Anda bisa menjalankan It's a Plan di server sendiri, atau kami menjalankannya untuk Anda di It's a Plan Cloud. Aplikasinya sama. Bedanya adalah siapa yang mengurusnya.",
+        "Anda bisa menjalankan Flightdeck di server sendiri, atau kami menjalankannya untuk Anda di Flightdeck Cloud. Aplikasinya sama. Bedanya adalah siapa yang mengurusnya.",
         [
           '|  | Server sendiri | Cloud |',
           '| --- | --- | --- |',

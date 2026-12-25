@@ -3,10 +3,10 @@ import type { GuideTexts } from './types';
 export const tr: GuideTexts = {
   project: {
     name: 'İlk adımlar',
-    description: "It's a Plan için kısa bir rehber. İhtiyacınız kalmadığında bu projeyi silin.",
+    description: "Flightdeck için kısa bir rehber. İhtiyacınız kalmadığında bu projeyi silin.",
   },
   initiative: {
-    title: "It's a Plan kurulumu",
+    title: "Flightdeck kurulumu",
     description: [
       'Takımınız burada çalışmaya başlamadan önce yapılacaklar.',
       'Bu örnek bir girişimdir. İçindeki işleri tamamladıkça ilerlemesi artar.',
@@ -21,10 +21,10 @@ export const tr: GuideTexts = {
     board: {
       title: 'Panoyu tanıyın',
       description: [
-        "Bu proje, It's a Plan için kısa bir rehberdir. Her iş bir adımdır ve adımları istediğiniz sırayla yapabilirsiniz.",
+        "Bu proje, Flightdeck için kısa bir rehberdir. Her iş bir adımdır ve adımları istediğiniz sırayla yapabilirsiniz.",
         'Şu anda bir işe bakıyorsunuz. Açıklaması, kontrol listesi ve durum, öncelik, bitiş tarihi gibi özellikleri var. Aşağıdaki adımları yaptıkça işaretleyin.',
         'Bazı işlere, konuyu daha ayrıntılı anlatan bir Belgeler sayfası eklenmiştir. Bu işte **Her şey nasıl düzenlenir** sayfası var: çalışma alanları, takımlar ve projeler nedir, ayarları nerededir.',
-        `İhtiyacınız kalmadığında bu projeyi silebilirsiniz. Önce örnek girişimi silin: [It's a Plan kurulumu](${links.initiative}). Girişim projeyle birlikte silinmez. Ardından [takımınızın projelerini](${links.teamProjects}) açın ve **Projeyi sil** seçeneğini seçin.`,
+        `İhtiyacınız kalmadığında bu projeyi silebilirsiniz. Önce örnek girişimi silin: [Flightdeck kurulumu](${links.initiative}). Girişim projeyle birlikte silinmez. Ardından [takımınızın projelerini](${links.teamProjects}) açın ve **Projeyi sil** seçeneğini seçin.`,
       ],
       steps: [
         'Panoda bu işi In Progress sütununa sürükleyin',
@@ -49,7 +49,7 @@ export const tr: GuideTexts = {
     email: {
       title: 'E-postayı ayarlayın',
       description: [
-        "It's a Plan, parola sıfırlama ve davetler için e-posta gönderir. E-posta ayarlanana kadar unutulan parolalar sıfırlanamaz ve davet bağlantılarını sizin göndermeniz gerekir.",
+        "Flightdeck, parola sıfırlama ve davetler için e-posta gönderir. E-posta ayarlanana kadar unutulan parolalar sıfırlanamaz ve davet bağlantılarını sizin göndermeniz gerekir.",
         `Eklemek için [E-posta Sağlayıcısı](${links.emailProvider}) sayfasını açın.`,
       ],
       steps: ['Bir SMTP sunucusu veya Resend ekleyin', 'Test e-postası gönderin'],
@@ -83,7 +83,7 @@ export const tr: GuideTexts = {
       title: 'Girişimlerin nasıl çalıştığını görün',
       description: [
         'Bir girişim, lansman gibi tek bir hedefe götüren işleri bir araya getirir. İşler farklı projelerden gelebilir. Girişim, ne kadarının bittiğini ve zamanında ilerleyip ilerlemediğinizi gösterir.',
-        `Bu iş örnek bir girişime ait: [It's a Plan kurulumu](${links.initiative}).`,
+        `Bu iş örnek bir girişime ait: [Flightdeck kurulumu](${links.initiative}).`,
       ],
       steps: [
         'Bu işin ait olduğu girişimi açın',
@@ -218,7 +218,7 @@ export const tr: GuideTexts = {
           '- **Bahsetme:** bir işteki veya sayfadaki yoruma @ ve ajanın adını yazın.',
           '- **Sohbet:** ona Ana sayfada veya bir projede yazın.',
           '- **Zamanlama:** proje menüsündeki **Zamanlamalar** bölümünde ona tekrarlanan bir görev verin.',
-          "- **Akış** (It's a Plan Pro sürümünde): birkaç ajan sırayla çalışır ve her biri sonucunu bir sonrakine aktarır. Proje menüsündeki **Akışlar** bölümünde ayarlayın.",
+          "- **Akış** (Flightdeck Pro sürümünde): birkaç ajan sırayla çalışır ve her biri sonucunu bir sonrakine aktarır. Proje menüsündeki **Akışlar** bölümünde ayarlayın.",
         ],
         '## Ajan neler yapabilir',
         'Sınırlarını, kişilerde olduğu gibi projedeki rolü belirler. Ona ayrıca şunları verebilirsiniz:',
@@ -277,7 +277,7 @@ export const tr: GuideTexts = {
     hosting: {
       title: 'Kendi sunucunuz veya Cloud',
       content: [
-        "It's a Plan uygulamasını kendi sunucunuzda çalıştırabilirsiniz veya It's a Plan Cloud ile bunu sizin için biz yaparız. Uygulama aynıdır. Fark, onunla kimin ilgilendiğidir.",
+        "Flightdeck uygulamasını kendi sunucunuzda çalıştırabilirsiniz veya Flightdeck Cloud ile bunu sizin için biz yaparız. Uygulama aynıdır. Fark, onunla kimin ilgilendiğidir.",
         [
           '|  | Kendi sunucunuz | Cloud |',
           '| --- | --- | --- |',

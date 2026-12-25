@@ -4,10 +4,10 @@ export const fr: GuideTexts = {
   project: {
     name: 'Premiers pas',
     description:
-      "Un petit guide d'It's a Plan. Supprimez ce projet quand vous n'en avez plus besoin.",
+      "Un petit guide d'Flightdeck. Supprimez ce projet quand vous n'en avez plus besoin.",
   },
   initiative: {
-    title: "Configurer It's a Plan",
+    title: "Configurer Flightdeck",
     description: [
       "Ce qu'il faut faire avant que votre équipe commence à travailler ici.",
       "Ceci est un exemple d'initiative. Son avancement progresse à mesure que vous terminez ses tickets.",
@@ -22,10 +22,10 @@ export const fr: GuideTexts = {
     board: {
       title: 'Découvrir le tableau',
       description: [
-        "Ce projet est un petit guide d'It's a Plan. Chaque ticket est une étape, à faire dans l'ordre que vous voulez.",
+        "Ce projet est un petit guide d'Flightdeck. Chaque ticket est une étape, à faire dans l'ordre que vous voulez.",
         "Vous regardez un ticket. Il a une description, une checklist et des propriétés comme l'état, la priorité et l'échéance. Cochez les étapes ci-dessous au fur et à mesure.",
         "Certains tickets ont une page des Documents en pièce jointe, qui en dit plus. Celui-ci a **Comment tout s'organise** : ce que sont les espaces de travail, les équipes et les projets, et où trouver leurs paramètres.",
-        `Vous pouvez supprimer ce projet quand vous n'en avez plus besoin. Supprimez d'abord l'exemple d'initiative [Configurer It's a Plan](${links.initiative}), car il n'est pas supprimé avec le projet. Ouvrez ensuite les [projets de votre équipe](${links.teamProjects}) et choisissez **Supprimer le projet**.`,
+        `Vous pouvez supprimer ce projet quand vous n'en avez plus besoin. Supprimez d'abord l'exemple d'initiative [Configurer Flightdeck](${links.initiative}), car il n'est pas supprimé avec le projet. Ouvrez ensuite les [projets de votre équipe](${links.teamProjects}) et choisissez **Supprimer le projet**.`,
       ],
       steps: [
         'Faites glisser ce ticket vers In Progress sur le tableau',
@@ -50,7 +50,7 @@ export const fr: GuideTexts = {
     email: {
       title: "Configurer l'e-mail",
       description: [
-        "It's a Plan envoie des e-mails pour réinitialiser les mots de passe et pour les invitations. Sans cette configuration, personne ne peut réinitialiser un mot de passe oublié, et vous devez envoyer vous-même les liens d'invitation.",
+        "Flightdeck envoie des e-mails pour réinitialiser les mots de passe et pour les invitations. Sans cette configuration, personne ne peut réinitialiser un mot de passe oublié, et vous devez envoyer vous-même les liens d'invitation.",
         `Ouvrez [Fournisseur d'e-mail](${links.emailProvider}) pour en ajouter un.`,
       ],
       steps: ['Ajoutez un serveur SMTP ou Resend', 'Envoyez un e-mail de test'],
@@ -84,7 +84,7 @@ export const fr: GuideTexts = {
       title: 'Comprendre les initiatives',
       description: [
         "Une initiative regroupe les tickets qui mènent à un même objectif, comme un lancement. Les tickets peuvent venir de différents projets. L'initiative montre ce qui est fait et si vous êtes dans les temps.",
-        `Ce ticket fait partie d'un exemple d'initiative : [Configurer It's a Plan](${links.initiative}).`,
+        `Ce ticket fait partie d'un exemple d'initiative : [Configurer Flightdeck](${links.initiative}).`,
       ],
       steps: [
         "Ouvrez l'initiative dont ce ticket fait partie",
@@ -219,7 +219,7 @@ export const fr: GuideTexts = {
           '- **Mention :** écrivez @ et son nom dans un commentaire sur un ticket ou une page.',
           "- **Chat :** écrivez-lui depuis l'Accueil ou dans un projet.",
           '- **Planification :** donnez-lui une tâche qui se répète, dans **Planifications** dans le menu du projet.',
-          "- **Flux** (dans It's a Plan Pro) : plusieurs agents travaillent à tour de rôle, et chacun transmet son résultat au suivant. Configurez-le dans **Flux** dans le menu du projet.",
+          "- **Flux** (dans Flightdeck Pro) : plusieurs agents travaillent à tour de rôle, et chacun transmet son résultat au suivant. Configurez-le dans **Flux** dans le menu du projet.",
         ],
         "## Ce qu'un agent peut faire",
         'Son rôle dans le projet fixe les limites, comme pour les personnes. Vous pouvez aussi lui donner :',
@@ -278,7 +278,7 @@ export const fr: GuideTexts = {
     hosting: {
       title: 'Votre serveur ou Cloud',
       content: [
-        "Vous pouvez faire tourner It's a Plan sur votre serveur, ou nous pouvons nous en charger dans It's a Plan Cloud. L'application est la même. La différence, c'est qui s'en occupe.",
+        "Vous pouvez faire tourner Flightdeck sur votre serveur, ou nous pouvons nous en charger dans Flightdeck Cloud. L'application est la même. La différence, c'est qui s'en occupe.",
         [
           '|  | Votre serveur | Cloud |',
           '| --- | --- | --- |',

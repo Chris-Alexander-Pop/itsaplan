@@ -3,10 +3,10 @@ import type { GuideTexts } from './types';
 export const zhTW: GuideTexts = {
   project: {
     name: '快速入門',
-    description: "It's a Plan 簡明指南。不再需要時，可以刪除此專案。",
+    description: "Flightdeck 簡明指南。不再需要時，可以刪除此專案。",
   },
   initiative: {
-    title: "設定 It's a Plan",
+    title: "設定 Flightdeck",
     description: [
       '團隊開始在這裡工作之前要做的事。',
       '這是一個範例計畫。完成其中的工作項目後，它的進度會隨之增加。',
@@ -21,10 +21,10 @@ export const zhTW: GuideTexts = {
     board: {
       title: '認識看板',
       description: [
-        "此專案是 It's a Plan 的簡明指南。每個工作項目是一個步驟，可以依任意順序完成。",
+        "此專案是 Flightdeck 的簡明指南。每個工作項目是一個步驟，可以依任意順序完成。",
         '你正在檢視一個工作項目。它有描述、檢查清單，以及狀態、優先順序和截止日期等屬性。完成下面的步驟後，請逐一勾選。',
         '部分工作項目附有一個文件頁面，介紹更多內容。此工作項目附有**整體架構**：工作區、團隊和專案是什麼，以及在哪裡找到它們的設定。',
-        `不再需要此專案時，可以將其刪除。請先刪除範例計畫[設定 It's a Plan](${links.initiative})，因為它不會隨專案一起刪除。然後開啟[團隊的專案](${links.teamProjects})，選擇**刪除專案**。`,
+        `不再需要此專案時，可以將其刪除。請先刪除範例計畫[設定 Flightdeck](${links.initiative})，因為它不會隨專案一起刪除。然後開啟[團隊的專案](${links.teamProjects})，選擇**刪除專案**。`,
       ],
       steps: [
         '在看板上將此工作項目拖到 In Progress',
@@ -46,7 +46,7 @@ export const zhTW: GuideTexts = {
     email: {
       title: '設定電子郵件',
       description: [
-        "It's a Plan 透過電子郵件重設密碼和傳送邀請。完成設定之前，忘記密碼的人無法重設密碼，邀請連結也需要你自己傳送。",
+        "Flightdeck 透過電子郵件重設密碼和傳送邀請。完成設定之前，忘記密碼的人無法重設密碼，邀請連結也需要你自己傳送。",
         `開啟[郵件服務供應商](${links.emailProvider})進行新增。`,
       ],
       steps: ['新增 SMTP 伺服器或 Resend', '傳送一封測試郵件'],
@@ -73,7 +73,7 @@ export const zhTW: GuideTexts = {
       title: '了解計畫的用法',
       description: [
         '計畫匯集通往同一目標的工作項目，例如一次發布。這些工作項目可以來自不同的專案。計畫會顯示已完成多少，以及是否按時推進。',
-        `此工作項目屬於一個範例計畫：[設定 It's a Plan](${links.initiative})。`,
+        `此工作項目屬於一個範例計畫：[設定 Flightdeck](${links.initiative})。`,
       ],
       steps: ['開啟此工作項目所屬的計畫', '檢視它的進度和進展狀態', '為自己的目標建立一個計畫'],
     },
@@ -194,7 +194,7 @@ export const zhTW: GuideTexts = {
           '- **提及**：在工作項目或頁面的留言中輸入 @ 和它的名稱。',
           '- **聊天**：在首頁或專案中傳訊息給它。',
           '- **排程**：在專案選單的**排程**中為它安排重複執行的任務。',
-          "- **工作流程**（It's a Plan Pro）：多個代理依序工作，每個代理把結果交給下一個。在專案選單的**工作流程**中設定。",
+          "- **工作流程**（Flightdeck Pro）：多個代理依序工作，每個代理把結果交給下一個。在專案選單的**工作流程**中設定。",
         ],
         '## 代理能做什麼',
         '與人一樣，代理的權限由它在專案中的角色決定。你還可以給它：',
@@ -253,7 +253,7 @@ export const zhTW: GuideTexts = {
     hosting: {
       title: '自己的伺服器或 Cloud',
       content: [
-        "你可以在自己的伺服器上執行 It's a Plan，也可以由我們在 It's a Plan Cloud 中為你執行。應用程式是相同的，差別在於由誰來維護。",
+        "你可以在自己的伺服器上執行 Flightdeck，也可以由我們在 Flightdeck Cloud 中為你執行。應用程式是相同的，差別在於由誰來維護。",
         [
           '|  | 自己的伺服器 | Cloud |',
           '| --- | --- | --- |',

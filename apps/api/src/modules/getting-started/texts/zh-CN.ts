@@ -3,10 +3,10 @@ import type { GuideTexts } from './types';
 export const zhCN: GuideTexts = {
   project: {
     name: '快速入门',
-    description: "It's a Plan 简明指南。不再需要时，可以删除此项目。",
+    description: "Flightdeck 简明指南。不再需要时，可以删除此项目。",
   },
   initiative: {
-    title: "设置 It's a Plan",
+    title: "设置 Flightdeck",
     description: [
       '团队开始在这里工作之前要做的事。',
       '这是一个示例计划。完成其中的工作项后，它的进度会随之增加。',
@@ -21,10 +21,10 @@ export const zhCN: GuideTexts = {
     board: {
       title: '认识看板',
       description: [
-        "此项目是 It's a Plan 的简明指南。每个工作项是一个步骤，可以按任意顺序完成。",
+        "此项目是 Flightdeck 的简明指南。每个工作项是一个步骤，可以按任意顺序完成。",
         '你正在查看一个工作项。它有描述、检查清单，以及状态、优先级和截止日期等属性。完成下面的步骤后，请逐一勾选。',
         '部分工作项附有一个文档页面，介绍更多内容。此工作项附有**整体结构**：工作区、团队和项目是什么，以及在哪里找到它们的设置。',
-        `不再需要此项目时，可以将其删除。请先删除示例计划[设置 It's a Plan](${links.initiative})，因为它不会随项目一起删除。然后打开[团队的项目](${links.teamProjects})，选择**删除项目**。`,
+        `不再需要此项目时，可以将其删除。请先删除示例计划[设置 Flightdeck](${links.initiative})，因为它不会随项目一起删除。然后打开[团队的项目](${links.teamProjects})，选择**删除项目**。`,
       ],
       steps: [
         '在看板上将此工作项拖到 In Progress',
@@ -46,7 +46,7 @@ export const zhCN: GuideTexts = {
     email: {
       title: '设置邮件',
       description: [
-        "It's a Plan 通过邮件重置密码和发送邀请。完成设置之前，忘记密码的人无法重置密码，邀请链接也需要你自己发送。",
+        "Flightdeck 通过邮件重置密码和发送邀请。完成设置之前，忘记密码的人无法重置密码，邀请链接也需要你自己发送。",
         `打开[邮件服务商](${links.emailProvider})进行添加。`,
       ],
       steps: ['添加 SMTP 服务器或 Resend', '发送一封测试邮件'],
@@ -73,7 +73,7 @@ export const zhCN: GuideTexts = {
       title: '了解计划的用法',
       description: [
         '计划汇集通向同一目标的工作项，例如一次发布。这些工作项可以来自不同的项目。计划会显示已完成多少，以及是否按时推进。',
-        `此工作项属于一个示例计划：[设置 It's a Plan](${links.initiative})。`,
+        `此工作项属于一个示例计划：[设置 Flightdeck](${links.initiative})。`,
       ],
       steps: ['打开此工作项所属的计划', '查看它的进度和进展状态', '为自己的目标创建一个计划'],
     },
@@ -194,7 +194,7 @@ export const zhCN: GuideTexts = {
           '- **提及**：在工作项或页面的评论中输入 @ 和它的名称。',
           '- **聊天**：在首页或项目中给它发消息。',
           '- **定时任务**：在项目菜单的**定时任务**中为它安排重复执行的任务。',
-          "- **工作流**（It's a Plan Pro）：多个代理依次工作，每个代理把结果交给下一个。在项目菜单的**工作流**中设置。",
+          "- **工作流**（Flightdeck Pro）：多个代理依次工作，每个代理把结果交给下一个。在项目菜单的**工作流**中设置。",
         ],
         '## 代理能做什么',
         '与人一样，代理的权限由它在项目中的角色决定。你还可以给它：',
@@ -253,7 +253,7 @@ export const zhCN: GuideTexts = {
     hosting: {
       title: '自己的服务器或 Cloud',
       content: [
-        "你可以在自己的服务器上运行 It's a Plan，也可以由我们在 It's a Plan Cloud 中为你运行。应用是相同的，区别在于由谁来维护。",
+        "你可以在自己的服务器上运行 Flightdeck，也可以由我们在 Flightdeck Cloud 中为你运行。应用是相同的，区别在于由谁来维护。",
         [
           '|  | 自己的服务器 | Cloud |',
           '| --- | --- | --- |',
