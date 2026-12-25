@@ -1,0 +1,21 @@
+# flightdeck — Tailscale IP, tls internal
+# The api is mounted at /api and the prefix is stripped before it reaches api:3000.
+https://100.85.88.36 { # gitleaks:allow
+	tls internal
+	handle /api* {
+		uri strip_prefix /api
+		reverse_proxy flightdeck-api:3000
+	}
+	handle /.well-known/oauth-authorization-server* {
+		reverse_proxy flightdeck-api:3000
+	}
+	handle /.well-known/oauth-protected-resource* {
+		reverse_proxy flightdeck-api:3000
+	}
+	handle /.well-known/openid-configuration* {
+		reverse_proxy flightdeck-api:3000
+	}
+	handle {
+		reverse_proxy flightdeck-web:3001
+	}
+}

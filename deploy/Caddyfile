@@ -1,0 +1,26 @@
+# HTTPS front door for the production stack.
+# The certificate is a file because browsers send no SNI for a bare IP,
+# and Caddy's internal issuer then has no name to match.
+{
+	auto_https disable_redirects
+}
+
+:8443 {
+	tls /certs/cert.pem /certs/key.pem
+	handle /api* {
+		uri strip_prefix /api
+		reverse_proxy api:3000
+	}
+	handle /.well-known/oauth-authorization-server* {
+		reverse_proxy api:3000
+	}
+	handle /.well-known/oauth-protected-resource* {
+		reverse_proxy api:3000
+	}
+	handle /.well-known/openid-configuration* {
+		reverse_proxy api:3000
+	}
+	handle {
+		reverse_proxy web:3001
+	}
+}

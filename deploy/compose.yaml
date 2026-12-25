@@ -1,0 +1,256 @@
+# Production stack for the personal-cloud VM.
+# Built from ./src, which just ship copies from the workspace root.
+# Postgres and RustFS stay on the internal network. The edge Caddy publishes
+# HTTPS on the Tailscale IP only.
+name: flightdeck
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-flightdeck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-flightdeck}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-flightdeck} -d ${POSTGRES_DB:-flightdeck}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+
+  minio:
+    image: rustfs/rustfs:1.0.0
+    restart: unless-stopped
+    user: '0:0'
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID in .env}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY in .env}
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', '-o', '/dev/null', 'http://127.0.0.1:9000/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - internal
+
+  minio-init:
+    image: rustfs/rustfs:1.0.0
+    restart: 'no'
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY}
+      S3_BUCKET: ${S3_BUCKET:-planner-attachments}
+    entrypoint: >
+      /bin/sh -c "
+      curl -fsS -X PUT --aws-sigv4 aws:amz:us-east-1:s3 --user \"$$S3_ACCESS_KEY_ID:$$S3_SECRET_ACCESS_KEY\" http://minio:9000/\"$$S3_BUCKET\" &&
+      echo 'bucket ready: '\"$$S3_BUCKET\"
+      "
+    networks:
+      - internal
+
+  migrate:
+    image: flightdeck-api:${IMAGE_TAG:-local}
+    build:
+      context: ./src
+      dockerfile: apps/api/Dockerfile
+    restart: 'no'
+    command: ['bun', 'run', 'packages/db/src/migrate.ts']
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-}
+      SKIP_PRE_MIGRATION_BACKUP: ${SKIP_PRE_MIGRATION_BACKUP:-}
+    volumes:
+      - db-backups:/backups
+    networks:
+      - internal
+
+  api:
+    image: flightdeck-api:${IMAGE_TAG:-local}
+    container_name: flightdeck-api
+    build:
+      context: ./src
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    command: ['bun', 'run', 'apps/api/src/index.ts']
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      API_PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY in .env}
+      API_URL: ${API_URL:?public origin of the api}
+      APP_URL: ${APP_URL:?public origin of the web app}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      GIT_WEBHOOK_BASE_URL: ${GIT_WEBHOOK_BASE_URL:-}
+      S3_ENDPOINT: ${S3_EXTERNAL_ENDPOINT:-http://minio:9000}
+      S3_BUCKET: ${S3_BUCKET:-planner-attachments}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+      SSRF_ALLOWED_HOSTS: ${SSRF_ALLOWED_HOSTS:-100.85.88.36} # gitleaks:allow
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      WEB_PUSH_VAPID_PUBLIC_KEY: ${WEB_PUSH_VAPID_PUBLIC_KEY:-}
+      WEB_PUSH_VAPID_PRIVATE_KEY: ${WEB_PUSH_VAPID_PRIVATE_KEY:-}
+      WEB_PUSH_SUBJECT: ${WEB_PUSH_SUBJECT:-}
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3000/']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+    networks:
+      - internal
+
+  worker:
+    image: flightdeck-worker:${IMAGE_TAG:-local}
+    build:
+      context: ./src
+      dockerfile: apps/worker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY in .env}
+      TELEMETRY_DISABLED: ${TELEMETRY_DISABLED:-}
+      DO_NOT_TRACK: ${DO_NOT_TRACK:-}
+      TELEMETRY_DEBUG: ${TELEMETRY_DEBUG:-}
+      SSRF_ALLOWED_HOSTS: ${SSRF_ALLOWED_HOSTS:-100.85.88.36} # gitleaks:allow
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      WEB_PUSH_VAPID_PUBLIC_KEY: ${WEB_PUSH_VAPID_PUBLIC_KEY:-}
+      WEB_PUSH_VAPID_PRIVATE_KEY: ${WEB_PUSH_VAPID_PRIVATE_KEY:-}
+      WEB_PUSH_SUBJECT: ${WEB_PUSH_SUBJECT:-}
+      S3_ENDPOINT: ${S3_EXTERNAL_ENDPOINT:-http://minio:9000}
+      S3_BUCKET: ${S3_BUCKET:-planner-attachments}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+    networks:
+      - internal
+
+  hooks:
+    image: caddy:2-alpine
+    container_name: flightdeck-hooks
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:18080:8080'
+    volumes:
+      - ./hooks.Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - internal
+
+  bot:
+    image: flightdeck-bot:${IMAGE_TAG:-local}
+    build:
+      context: ./src
+      dockerfile: apps/bot/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-flightdeck}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-flightdeck}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY in .env}
+    networks:
+      - internal
+
+  web:
+    image: flightdeck-web:${IMAGE_TAG:-local}
+    container_name: flightdeck-web
+    build:
+      context: ./src
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HOSTNAME: 0.0.0.0
+      API_URL: ${API_URL:?public origin of the api}
+      SERVICE_URL_API: http://api:3000
+      PRIVACY_URL: ${PRIVACY_URL:-}
+      TERMS_URL: ${TERMS_URL:-}
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3001/login']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - internal
+
+  edge:
+    image: caddy:2-alpine
+    container_name: flightdeck-edge
+    restart: unless-stopped
+    ports:
+      - '100.85.88.36:8443:8443' # gitleaks:allow
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+      - edge-data:/data
+      - edge-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks:
+      - internal
+
+volumes:
+  postgres-data:
+    name: itsaplan_postgres-data
+    external: true
+  minio-data:
+    name: itsaplan_minio-data
+    external: true
+  db-backups:
+    name: itsaplan_db-backups
+    external: true
+  edge-data:
+    name: itsaplan_edge-data
+    external: true
+  edge-config:
+    name: itsaplan_edge-config
+    external: true
+
+networks:
+  internal:
+    name: flightdeck_internal
